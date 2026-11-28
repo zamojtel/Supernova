@@ -155,14 +155,14 @@ public:
 	MyContextSuperClass(ParserRuleContext* parent, size_t invoking_state) : ParserRuleContext{ parent,invoking_state } {}
 };
 
-#include "GeneratedCLikeLanguage/GrammarBaseListener.h"
-#include "GeneratedCLikeLanguage/GrammarLexer.h"
-#include "GeneratedCLikeLanguage/GrammarListener.h"
-#include "GeneratedCLikeLanguage/GrammarParser.h"
+#include "grammar/generated/GrammarBaseListener.h"
+#include "grammar/generated/GrammarLexer.h"
+#include "grammar/generated/GrammarListener.h"
+#include "grammar/generated/GrammarParser.h"
 
-#include "GeneratedCLikeLanguage/GrammarBaseListener.cpp"
-#include "GeneratedCLikeLanguage/GrammarLexer.cpp"
-#include "GeneratedCLikeLanguage/GrammarParser.cpp"
+#include "grammar/generated/GrammarBaseListener.cpp"
+#include "grammar/generated/GrammarLexer.cpp"
+#include "grammar/generated/GrammarParser.cpp"
 
 #include <Tree/ParseTreeListener.h>
 #include <Tree/IterativeParseTreeWalker.h>
@@ -636,7 +636,7 @@ void win64_abi_tests(const fs::path& source_file) {
 
 void check_asserts() {
 	std::string line;
-	std::ifstream myfile("auto_assert_1.txt");
+	std::ifstream myfile("auto_assert_1.sn");
 
 	std::string entire_file;
 	if (myfile.is_open())
@@ -875,7 +875,7 @@ void check_prints(const std::string& file_name, const std::vector<std::string>& 
 }
 
 int main(int argc, char* argv[]) {
-	const fs::path tests_path = argc > 1 ? fs::path{ argv[1] } : fs::path{ "SourceTests" };
+	const fs::path tests_path = argc > 1 ? fs::path{ argv[1] } : fs::path{ "tests" };
 
 	if (!fs::is_directory(tests_path)) {
 		std::cout << "test directory not found: " << fs::absolute(tests_path) << '\n';
@@ -1076,8 +1076,8 @@ int main(int argc, char* argv[]) {
 	interpreter_tester.run_all_tests(test_names, {});
 	jit_tester.run_all_tests(test_names, {});
 	SupernovaCompiler supernova_compiler;
-	supernova_jit_tests(tests_path / "supernova_tests.txt");
-	win64_abi_tests(tests_path/ "win64_abi_tests.txt");
+	supernova_jit_tests(tests_path / "supernova_tests.sn");
+	win64_abi_tests(tests_path/ "win64_abi_tests.sn");
 
 	BenchmarkSuite benchmark;
 	benchmark.run_all(tests_path, "benchmark_results.csv");

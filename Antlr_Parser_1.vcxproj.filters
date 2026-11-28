@@ -1,1538 +1,497 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
-    <Filter Include="Generated">
-      <UniqueIdentifier>{10310286-14a6-4ff1-a366-7ec3bec84ca7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="GeneratedCLikeLanguage">
-      <UniqueIdentifier>{5950d1d4-5358-4512-96b2-01529c8c7cee}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\AbstractSyntaxtTreeNodeTypes">
-      <UniqueIdentifier>{774f1476-1be2-411b-a700-a396744f654c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Includes">
-      <UniqueIdentifier>{9d2de3c0-ec11-4ec7-86ee-52ba1b140393}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Enums">
-      <UniqueIdentifier>{6f810af3-9a5b-4aee-a343-86c17ec3a149}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Printer">
-      <UniqueIdentifier>{e6138188-c61f-4961-9b30-cc833641c856}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\ExampleProgramms">
-      <UniqueIdentifier>{2946b895-5f35-443d-a3de-4eea01c7848a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\IR">
-      <UniqueIdentifier>{bd7f64d4-d123-4469-9d0d-6e30b556ec23}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Converter">
-      <UniqueIdentifier>{41c3c7c7-c5d6-4586-81bd-a5a882240b9c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Error">
-      <UniqueIdentifier>{c85eb868-999d-40f7-9769-954f40da8c8d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\IR\IREnumTypes">
-      <UniqueIdentifier>{650874d2-c5b5-439d-b282-8b8e3adbc2a7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests">
-      <UniqueIdentifier>{807c63a6-0106-4813-a145-85dacc30edfa}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Checker">
-      <UniqueIdentifier>{9c194f6d-abfb-4e18-9c32-689195c8216b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\errors">
-      <UniqueIdentifier>{0b72d998-f196-4716-9b28-3a014e968f37}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\DataValues">
-      <UniqueIdentifier>{78445ba7-b660-4e5e-ac26-d1dcb8479aeb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\IRToLLVMIR">
-      <UniqueIdentifier>{76ce0fdc-17f9-4674-b9dc-add998d9de16}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\Cast">
-      <UniqueIdentifier>{fff703b6-ffbe-49b7-8c49-0f9d7a5e8f64}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\Function">
-      <UniqueIdentifier>{ef6a96dd-096c-47bb-ac53-a5cec1f3e119}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\FunctionCalls">
-      <UniqueIdentifier>{25112549-563c-49ac-a8bc-be847d33f79b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Coder">
-      <UniqueIdentifier>{492a733c-4942-4b14-bddd-e2b9e8c506ea}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\WhileLoop">
-      <UniqueIdentifier>{b64cc851-33f9-4fa0-9cce-3ab03c8e5d4d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\BreakContinue">
-      <UniqueIdentifier>{34c859db-37e8-45a5-aad6-8eff80818811}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\DoWhileLoop">
-      <UniqueIdentifier>{107d0c5c-53cc-4b28-955f-2a15a385a36a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\IncrementationDecrementation">
-      <UniqueIdentifier>{1e57a21c-87fb-4bb0-8a2b-885c0a76df79}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\control_flow_statements">
-      <UniqueIdentifier>{b79c7f0d-c23d-4b08-a17a-42690d4c4e1c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\boolAssignmentAndExpressions">
-      <UniqueIdentifier>{795dc1e2-cdd9-45fd-9308-b213c36bbb5f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\GlobalVariables">
-      <UniqueIdentifier>{9f3780c4-9e71-432d-a792-08498fa24b71}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\IR\IRDataTypes">
-      <UniqueIdentifier>{8e781b54-ec44-4c5d-beee-9f765e237ce5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\Array">
-      <UniqueIdentifier>{52c15f53-99a9-400e-ab8b-a730850d16ba}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\SimpleExamples">
-      <UniqueIdentifier>{21424beb-b270-40c9-8f74-aa6d5be2c2c3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\FreshTest">
-      <UniqueIdentifier>{71e9fcc2-427d-413d-a73b-bef4b87c1841}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\TypeComparison">
-      <UniqueIdentifier>{78cf0687-10a9-4c64-a00a-7399b08ac13e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\Struct">
-      <UniqueIdentifier>{fc21e6d9-fca8-4cdd-a6f7-5fc5fbc64f5b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\Union">
-      <UniqueIdentifier>{26153a7a-a5d4-4667-9c3d-9942fc2d49a3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\MemberAccess">
-      <UniqueIdentifier>{3edabd5e-c246-4a18-826c-44d833c22e35}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\ReferenceAccess">
-      <UniqueIdentifier>{5dd78765-451a-4400-ba70-093925a623a0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\VectorOperations">
-      <UniqueIdentifier>{873663c5-6781-4c4f-b9c1-fea21e4b3da6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\TestsForCalculatingSizes">
-      <UniqueIdentifier>{71132f49-9aaa-4538-9522-d00d1c503338}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\TestForSizeOf">
-      <UniqueIdentifier>{86fdeda5-ac1a-474b-8b74-a55b06dc0432}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Interpreter">
-      <UniqueIdentifier>{2ed9a40b-d51e-4617-9c0b-6838e375ae92}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\Assert">
-      <UniqueIdentifier>{96c0f99b-acd9-4f82-911d-80cfe20d03fc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\DifferentDataTypes">
-      <UniqueIdentifier>{7ec168e0-b588-4cc2-b265-6c44ecba237c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\ForLoops">
-      <UniqueIdentifier>{49cac1d3-7aeb-4a2d-9d48-61ad828a4234}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\InterpreterChecker">
-      <UniqueIdentifier>{a9522f76-83c9-4a77-95cf-d13e5b1ac9ab}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\AssertAutomaticTests">
-      <UniqueIdentifier>{602b3081-e313-46ee-ba73-7493cc12fff4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\Printing">
-      <UniqueIdentifier>{3793a7ae-1767-48d4-97ab-ef7a06d2a050}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\RecursiveCalls">
-      <UniqueIdentifier>{63820ccb-259a-4e02-a82d-f842fbfed786}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\FunctionCallSimple">
-      <UniqueIdentifier>{f80874d2-6abd-4cf0-9833-2bcd792dbf4a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\CalculatingStackSize">
-      <UniqueIdentifier>{d72c823c-ab79-4447-8888-14c69dc90d7a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\StructMemoryLayout">
-      <UniqueIdentifier>{58f162c9-bf7e-4470-98aa-974b3742576d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\Pointers">
-      <UniqueIdentifier>{8dc5a729-7633-465a-b352-1c6f8b212985}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tester">
-      <UniqueIdentifier>{b6e60b52-42f0-4bea-bf79-568f4f569164}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\simple">
-      <UniqueIdentifier>{9e4f0110-907d-4a10-8960-497d74f699d7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\BitwiseOperations">
-      <UniqueIdentifier>{11d9786f-9388-4b46-a8d3-ad935b7cb54b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\MallocAndFree">
-      <UniqueIdentifier>{bf869b98-c998-4904-9900-a263b6c19634}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\IR\IRInliner">
-      <UniqueIdentifier>{45d7ad53-4903-41ac-b95d-ef26c0e32b38}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\IR\IRUnreachableBlockFinder">
-      <UniqueIdentifier>{861f1095-ab8d-415a-9795-c0e4bc2e7e1f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Tests\UnreachableBlocks">
-      <UniqueIdentifier>{39aa9b3e-65bb-495c-8c32-9589ca0f2779}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\IR\IRUsed">
-      <UniqueIdentifier>{89e8e7cb-7024-4883-b260-502029b37413}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\IRFunctionReturnChecker">
-      <UniqueIdentifier>{78cdec45-f0e1-4fc0-a79e-2ccd855a745a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\UselessControlFlowEliminator">
-      <UniqueIdentifier>{0c735c2a-ff0c-499f-ba36-3b82b7f77aaa}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\IR\IROptimizer">
-      <UniqueIdentifier>{5978ab3e-bd64-4bf2-afa1-8e7d6dc60994}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\IR\IROperationExecutor">
-      <UniqueIdentifier>{ae39dd6b-cc66-41cd-a5bf-372f91aa6dce}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\OverloadResolver">
-      <UniqueIdentifier>{24770acd-c3dd-45b3-9aa7-95bf384e7bac}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Runtime">
-      <UniqueIdentifier>{9ba72e94-d2eb-4c26-902d-e711ea60d8fc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\IR\IRFunctions">
-      <UniqueIdentifier>{0b828a56-371d-4d6e-8625-64b7e1c3ab16}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\FunctionNames">
-      <UniqueIdentifier>{e2a42d5f-3a84-435a-beea-3aa53296b2c1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Listener">
-      <UniqueIdentifier>{4fad87b8-4af5-4dd7-9a23-996187ded7a3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Supernova">
-      <UniqueIdentifier>{6ea8804a-dbb0-4cfd-83e7-b9292cead512}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Stopwatch">
-      <UniqueIdentifier>{cc8ebc21-b540-4a45-b00f-190c1b3614f9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Benchmarker">
-      <UniqueIdentifier>{689f6093-7c82-41da-8acc-73105318e05c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Test3">
-      <UniqueIdentifier>{ad2e4e8a-ce85-4514-98aa-e07da7f51896}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\RandomNumberGenerator">
-      <UniqueIdentifier>{98bfb83d-c90b-494e-9096-964f67f87ad6}</UniqueIdentifier>
-    </Filter>
+    <Filter Include="examples"><UniqueIdentifier>{4bdc3adc-2b1e-44b4-bb0c-5f4d4b8223e7}</UniqueIdentifier></Filter>
+    <Filter Include="src"><UniqueIdentifier>{9340553b-46fd-4afb-9acd-4560502cabc2}</UniqueIdentifier></Filter>
+    <Filter Include="src\ast"><UniqueIdentifier>{5f6eda9e-f795-401c-aeb0-46f4c21c08d4}</UniqueIdentifier></Filter>
+    <Filter Include="src\benchmarks"><UniqueIdentifier>{74d9207e-4655-43ce-94a2-bddb73bdb28d}</UniqueIdentifier></Filter>
+    <Filter Include="src\codegen"><UniqueIdentifier>{4c62978c-99fb-481c-bba3-b38114269c7a}</UniqueIdentifier></Filter>
+    <Filter Include="src\compiler"><UniqueIdentifier>{62b55509-e85a-4790-875a-ed6b96f73658}</UniqueIdentifier></Filter>
+    <Filter Include="src\frontend"><UniqueIdentifier>{de8686f6-c2e4-4d5e-8ac0-dc202a34db46}</UniqueIdentifier></Filter>
+    <Filter Include="src\grammar"><UniqueIdentifier>{40cae8a4-37ca-441a-b46c-1598051c5285}</UniqueIdentifier></Filter>
+    <Filter Include="src\grammar\generated"><UniqueIdentifier>{4bab184b-746b-4171-b36c-d39489e6af8c}</UniqueIdentifier></Filter>
+    <Filter Include="src\grammar\generated\Grammar.g4"><UniqueIdentifier>{30adccb3-82d5-4dde-a1ab-7f05c664a2d9}</UniqueIdentifier></Filter>
+    <Filter Include="src\ir"><UniqueIdentifier>{d38168e5-7fd0-49cf-b754-650c0ba7c0a2}</UniqueIdentifier></Filter>
+    <Filter Include="src\testing"><UniqueIdentifier>{cf2b6a43-32d2-4873-9937-09028c6615a3}</UniqueIdentifier></Filter>
+    <Filter Include="tests"><UniqueIdentifier>{7fbfffa6-5c04-4523-9cd6-0ab254c61662}</UniqueIdentifier></Filter>
+    <Filter Include="tests\benchmarks"><UniqueIdentifier>{074a6bbf-e10a-4dd9-89f5-36e5de1bd380}</UniqueIdentifier></Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Generated\ExprBaseListener.cpp">
-      <Filter>Generated</Filter>
-    </ClCompile>
-    <ClCompile Include="Generated\ExprLexer.cpp">
-      <Filter>Generated</Filter>
-    </ClCompile>
-    <ClCompile Include="Generated\ExprListener.cpp">
-      <Filter>Generated</Filter>
-    </ClCompile>
-    <ClCompile Include="Generated\ExprParser.cpp">
-      <Filter>Generated</Filter>
-    </ClCompile>
-    <ClCompile Include="AbstractSyntaxTree.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="GeneratedCLikeLanguage\GrammarBaseListener.cpp">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </ClCompile>
-    <ClCompile Include="GeneratedCLikeLanguage\GrammarLexer.cpp">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </ClCompile>
-    <ClCompile Include="GeneratedCLikeLanguage\GrammarListener.cpp">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </ClCompile>
-    <ClCompile Include="GeneratedCLikeLanguage\GrammarParser.cpp">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </ClCompile>
-    <ClCompile Include="TreePrinter.cpp">
-      <Filter>Source Files\Printer</Filter>
-    </ClCompile>
-    <ClCompile Include="ListNode.cpp">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="ASTConverter.cpp">
-      <Filter>Source Files\Converter</Filter>
-    </ClCompile>
-    <ClCompile Include="ASTConvIncludes.cpp">
-      <Filter>Source Files\Converter</Filter>
-    </ClCompile>
-    <ClCompile Include="IRIncludes.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="AbstractSyntaxTreeNode.cpp">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="Includes.cpp">
-      <Filter>Source Files\Includes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRTriple.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="IRVariable.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="IROperand.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="IRError.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="IRConstant.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="IRPrinter.cpp">
-      <Filter>Source Files\Printer</Filter>
-    </ClCompile>
-    <ClCompile Include="ErrorIncludes.cpp">
-      <Filter>Source Files\Error</Filter>
-    </ClCompile>
-    <ClCompile Include="IRBasicBlock.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="IRChecker.cpp">
-      <Filter>Source Files\Checker</Filter>
-    </ClCompile>
-    <ClCompile Include="IRErrorCollector.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="DataType.h">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="IRDataTypeTraits.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="IRToLLVMIRConverter.cpp">
-      <Filter>Source Files\IRToLLVMIR</Filter>
-    </ClCompile>
-    <ClCompile Include="ConstantValue.cpp">
-      <Filter>Source Files\DataValues</Filter>
-    </ClCompile>
-    <ClCompile Include="IRArgument.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="Layer.cpp">
-      <Filter>Source Files\Converter</Filter>
-    </ClCompile>
-    <ClCompile Include="SymbolTable.cpp">
-      <Filter>Source Files\Converter</Filter>
-    </ClCompile>
-    <ClCompile Include="IRProgram.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="IRCoder.cpp">
-      <Filter>Source Files\Coder</Filter>
-    </ClCompile>
-    <ClCompile Include="TypeRef.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRArrayNode.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRPointerNode.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRDataTypeNode.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRBasicTypeNode.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRQualifiersNode.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRReferenceNode.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRDataTypeManager.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRErrorTypeNode.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRUnion.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRStruct.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRCompositeTypeNode.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="IRMember.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="Interpreter.cpp">
-      <Filter>Source Files\Interpreter</Filter>
-    </ClCompile>
-    <ClCompile Include="IRInterpreterForTests.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="IRStackFrame.cpp">
-      <Filter>Source Files\IR</Filter>
-    </ClCompile>
-    <ClCompile Include="Tester.cpp">
-      <Filter>Source Files\Tester</Filter>
-    </ClCompile>
-    <ClCompile Include="ArrayIterator.cpp">
-      <Filter>Source Files\Interpreter</Filter>
-    </ClCompile>
-    <ClCompile Include="ErrorTraits.cpp">
-      <Filter>Source Files\Error</Filter>
-    </ClCompile>
-    <ClCompile Include="IRInliner.cpp">
-      <Filter>Source Files\IR\IRInliner</Filter>
-    </ClCompile>
-    <ClCompile Include="IRUnreachableBlockFinder.cpp">
-      <Filter>Source Files\IR\IRUnreachableBlockFinder</Filter>
-    </ClCompile>
-    <ClCompile Include="IRUsedObject.cpp">
-      <Filter>Source Files\IR\IRUsed</Filter>
-    </ClCompile>
-    <ClCompile Include="IRUseSite.cpp">
-      <Filter>Source Files\IR\IRUsed</Filter>
-    </ClCompile>
-    <ClCompile Include="FunctionReturnChecker.cpp">
-      <Filter>Source Files\IRFunctionReturnChecker</Filter>
-    </ClCompile>
-    <ClCompile Include="UselessControlFlowEliminator.cpp">
-      <Filter>Source Files\UselessControlFlowEliminator</Filter>
-    </ClCompile>
-    <ClCompile Include="IROptimizer.cpp">
-      <Filter>Source Files\IR\IROptimizer</Filter>
-    </ClCompile>
-    <ClCompile Include="IROperationExecutor.cpp">
-      <Filter>Source Files\IR\IROperationExecutor</Filter>
-    </ClCompile>
-    <ClCompile Include="IRNullptrNode.cpp">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClCompile>
-    <ClCompile Include="OverloadResolver.cpp">
-      <Filter>Source Files\OverloadResolver</Filter>
-    </ClCompile>
-    <ClCompile Include="OverloadMatch.cpp">
-      <Filter>Source Files\OverloadResolver</Filter>
-    </ClCompile>
-    <ClCompile Include="StringRef.cpp">
-      <Filter>Source Files\Runtime</Filter>
-    </ClCompile>
-    <ClCompile Include="StringStorage.cpp">
-      <Filter>Source Files\Runtime</Filter>
-    </ClCompile>
-    <ClCompile Include="StringLiteralPool.cpp">
-      <Filter>Source Files\Runtime</Filter>
-    </ClCompile>
-    <ClCompile Include="StringTests\StringTests.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="IRFunction.cpp">
-      <Filter>Source Files\IR\IRFunctions</Filter>
-    </ClCompile>
-    <ClCompile Include="IRBaseFunction.cpp">
-      <Filter>Source Files\IR\IRFunctions</Filter>
-    </ClCompile>
-    <ClCompile Include="IRExternalFunction.cpp">
-      <Filter>Source Files\IR\IRFunctions</Filter>
-    </ClCompile>
-    <ClCompile Include="PrintMessageCollector.cpp">
-      <Filter>Source Files\Listener</Filter>
-    </ClCompile>
-    <ClCompile Include="SupernovaCompiler.cpp">
-      <Filter>Source Files\Supernova</Filter>
-    </ClCompile>
-    <ClCompile Include="Stopwatch.cpp">
-      <Filter>Source Files\Stopwatch</Filter>
-    </ClCompile>
-    <ClCompile Include="Benchmarker.cpp">
-      <Filter>Source Files\Benchmarker</Filter>
-    </ClCompile>
-    <ClCompile Include="BenchmarkAlgorithms.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="BenchmarkSuite.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ClangAOTBenchmarks.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Test1.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Test2.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Test3.cpp">
-      <Filter>Source Files\Test3</Filter>
-    </ClCompile>
-    <ClCompile Include="Biquad.cpp">
-      <Filter>Source Files\Test3</Filter>
-    </ClCompile>
-    <ClCompile Include="RandomNumberGenerator.cpp">
-      <Filter>Source Files\RandomNumberGenerator</Filter>
-    </ClCompile>
-    <ClCompile Include="Test4.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Expr.g4">
-      <Filter>Source Files</Filter>
-    </None>
-    <None Include="Generated\Expr.interp">
-      <Filter>Generated</Filter>
-    </None>
-    <None Include="Generated\Expr.tokens">
-      <Filter>Generated</Filter>
-    </None>
-    <None Include="Generated\ExprLexer.interp">
-      <Filter>Generated</Filter>
-    </None>
-    <None Include="Generated\ExprLexer.tokens">
-      <Filter>Generated</Filter>
-    </None>
-    <None Include="Grammar.g4">
-      <Filter>Source Files</Filter>
-    </None>
-    <None Include="GeneratedCLikeLanguage\Grammar.interp">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </None>
-    <None Include="GeneratedCLikeLanguage\Grammar.tokens">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </None>
-    <None Include="GeneratedCLikeLanguage\GrammarLexer.interp">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </None>
-    <None Include="GeneratedCLikeLanguage\GrammarLexer.tokens">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </None>
-    <None Include=".gitignore" />
-    <None Include="SourceTestsJIT\functions.sn" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Generated\ExprBaseListener.h">
-      <Filter>Generated</Filter>
-    </ClInclude>
-    <ClInclude Include="Generated\ExprLexer.h">
-      <Filter>Generated</Filter>
-    </ClInclude>
-    <ClInclude Include="Generated\ExprListener.h">
-      <Filter>Generated</Filter>
-    </ClInclude>
-    <ClInclude Include="Generated\ExprParser.h">
-      <Filter>Generated</Filter>
-    </ClInclude>
-    <ClInclude Include="AbstractSyntaxTree.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TreeNodeType.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="BasicTypeNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IdentifierNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="AssignmentNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="Includes.h">
-      <Filter>Source Files\Includes</Filter>
-    </ClInclude>
-    <ClInclude Include="DeclarationNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ListNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="FunctionNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ReturnNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="BinaryOperatorNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="OperationType.h">
-      <Filter>Source Files\Enums</Filter>
-    </ClInclude>
-    <ClInclude Include="ConstantNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="GeneratedCLikeLanguage\GrammarBaseListener.h">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </ClInclude>
-    <ClInclude Include="GeneratedCLikeLanguage\GrammarLexer.h">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </ClInclude>
-    <ClInclude Include="GeneratedCLikeLanguage\GrammarListener.h">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </ClInclude>
-    <ClInclude Include="GeneratedCLikeLanguage\GrammarParser.h">
-      <Filter>GeneratedCLikeLanguage</Filter>
-    </ClInclude>
-    <ClInclude Include="TreePrinter.h">
-      <Filter>Source Files\Printer</Filter>
-    </ClInclude>
-    <ClInclude Include="ReferencePtr.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="IRTriple.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IROperand.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRIncludes.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRConstant.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRVariable.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="ASTConverter.h">
-      <Filter>Source Files\Converter</Filter>
-    </ClInclude>
-    <ClInclude Include="ASTConvIncludes.h">
-      <Filter>Source Files\Converter</Filter>
-    </ClInclude>
-    <ClInclude Include="AbstractSyntaxTreeNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRPrinter.h">
-      <Filter>Source Files\Printer</Filter>
-    </ClInclude>
-    <ClInclude Include="Error.h">
-      <Filter>Source Files\Error</Filter>
-    </ClInclude>
-    <ClInclude Include="IRError.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRBasicType.h">
-      <Filter>Source Files\IR\IREnumTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IROperandType.h">
-      <Filter>Source Files\IR\IREnumTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IROperation.h">
-      <Filter>Source Files\IR\IREnumTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ErrorType.h">
-      <Filter>Source Files\Enums</Filter>
-    </ClInclude>
-    <ClInclude Include="ErrorList.h">
-      <Filter>Source Files\Error</Filter>
-    </ClInclude>
-    <ClInclude Include="ASTConverterError.h">
-      <Filter>Source Files\Converter</Filter>
-    </ClInclude>
-    <ClInclude Include="ErrorIncludes.h">
-      <Filter>Source Files\Error</Filter>
-    </ClInclude>
-    <ClInclude Include="ASTConverterListener.h">
-      <Filter>Source Files\Converter</Filter>
-    </ClInclude>
-    <ClInclude Include="CastNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IfNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="BlockNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRBasicBlock.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRChecker.h">
-      <Filter>Source Files\Checker</Filter>
-    </ClInclude>
-    <ClInclude Include="IRCheckerListener.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRErrorCollector.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="WhileNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ConstantValue.h">
-      <Filter>Source Files\DataValues</Filter>
-    </ClInclude>
-    <ClInclude Include="ReinterpretNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRDataTypeTraits.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRToLLVMIRConverter.h">
-      <Filter>Source Files\IRToLLVMIR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRToLLVMIRIncludes.h">
-      <Filter>Source Files\IRToLLVMIR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRArgument.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="FunctionParameterNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="FunctionDefNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ProgNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="SymbolTable.h">
-      <Filter>Source Files\Converter</Filter>
-    </ClInclude>
-    <ClInclude Include="Layer.h">
-      <Filter>Source Files\Converter</Filter>
-    </ClInclude>
-    <ClInclude Include="IRProgram.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="FunctionCallNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRCoder.h">
-      <Filter>Source Files\Coder</Filter>
-    </ClInclude>
-    <ClInclude Include="DoWhileNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ForNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="DeclarationListItemNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="BreakNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ContinueNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IncrementationNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="DecrementationNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="AndNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="OrNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="BooleanNotNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRLocalVariable.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRGlobalVariable.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRDataTypeNode.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRQualifiersNode.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRArrayNode.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="TypeRef.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRPointerNode.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRReferenceNode.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRDataTypeNodeType.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRBasicTypeNode.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRDataTypeManager.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRUnion.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRStruct.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ArrayKeyHasher.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="TypeModifierNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="QualifierNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ArrayNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="PointerNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ReferenceNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="DataTypeNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRErrorTypeNode.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="CompositeNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="StructNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="UnionNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRCompositeTypeNode.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="MemberDeclarationNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="MemberAccessNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRMember.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ArrayAccessNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="SizeOfNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="AssertNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="Interpreter.h">
-      <Filter>Source Files\Interpreter</Filter>
-    </ClInclude>
-    <ClInclude Include="IRInterpreterListener.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRPrint.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="PrintNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRInterpreterForTests.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="IRStackFrame.h">
-      <Filter>Source Files\IR</Filter>
-    </ClInclude>
-    <ClInclude Include="AddressOfNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="DereferenceNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="Tester.h">
-      <Filter>Source Files\Tester</Filter>
-    </ClInclude>
-    <ClInclude Include="ArrayIterator.h">
-      <Filter>Source Files\Interpreter</Filter>
-    </ClInclude>
-    <ClInclude Include="SelectNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="UnaryMinusNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="MallocNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="FreeNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="ErrorTraits.h">
-      <Filter>Source Files\Error</Filter>
-    </ClInclude>
-    <ClInclude Include="IRInliner.h">
-      <Filter>Source Files\IR\IRInliner</Filter>
-    </ClInclude>
-    <ClInclude Include="IRUnreachableBlockFinder.h">
-      <Filter>Source Files\IR\IRUnreachableBlockFinder</Filter>
-    </ClInclude>
-    <ClInclude Include="IRUseSite.h">
-      <Filter>Source Files\IR\IRUsed</Filter>
-    </ClInclude>
-    <ClInclude Include="IRUsedObject.h">
-      <Filter>Source Files\IR\IRUsed</Filter>
-    </ClInclude>
-    <ClInclude Include="FunctionReturnChecker.h">
-      <Filter>Source Files\IRFunctionReturnChecker</Filter>
-    </ClInclude>
-    <ClInclude Include="UselessControlFlowEliminator.h">
-      <Filter>Source Files\UselessControlFlowEliminator</Filter>
-    </ClInclude>
-    <ClInclude Include="IROptimizer.h">
-      <Filter>Source Files\IR\IROptimizer</Filter>
-    </ClInclude>
-    <ClInclude Include="IROperationExecutor.h">
-      <Filter>Source Files\IR\IROperationExecutor</Filter>
-    </ClInclude>
-    <ClInclude Include="BitwiseNotNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="SourceTests\constant_replacement_1.txt">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="IRNullptrNode.h">
-      <Filter>Source Files\IR\IRDataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="OverloadResolver.h">
-      <Filter>Source Files\OverloadResolver</Filter>
-    </ClInclude>
-    <ClInclude Include="CandidateComparison.h">
-      <Filter>Source Files\OverloadResolver</Filter>
-    </ClInclude>
-    <ClInclude Include="OverloadMatch.h">
-      <Filter>Source Files\OverloadResolver</Filter>
-    </ClInclude>
-    <ClInclude Include="StringRef.h">
-      <Filter>Source Files\Runtime</Filter>
-    </ClInclude>
-    <ClInclude Include="StringStorage.h">
-      <Filter>Source Files\Runtime</Filter>
-    </ClInclude>
-    <ClInclude Include="StringLayout.h">
-      <Filter>Source Files\Runtime</Filter>
-    </ClInclude>
-    <ClInclude Include="StringLiteralPool.h">
-      <Filter>Source Files\Runtime</Filter>
-    </ClInclude>
-    <ClInclude Include="StringTests\StringTests.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StringLiteralNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="CharLiteralNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="MemcpyNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="IRFunction.h">
-      <Filter>Source Files\IR\IRFunctions</Filter>
-    </ClInclude>
-    <ClInclude Include="IRExternalFunction.h">
-      <Filter>Source Files\IR\IRFunctions</Filter>
-    </ClInclude>
-    <ClInclude Include="IRBaseFunction.h">
-      <Filter>Source Files\IR\IRFunctions</Filter>
-    </ClInclude>
-    <ClInclude Include="FunctionNames.h">
-      <Filter>Source Files\FunctionNames</Filter>
-    </ClInclude>
-    <ClInclude Include="PrintListener.h">
-      <Filter>Source Files\Listener</Filter>
-    </ClInclude>
-    <ClInclude Include="PrintMessageCollector.h">
-      <Filter>Source Files\Listener</Filter>
-    </ClInclude>
-    <ClInclude Include="SupernovaCompiler.h">
-      <Filter>Source Files\Supernova</Filter>
-    </ClInclude>
-    <ClInclude Include="Stopwatch.h">
-      <Filter>Source Files\Stopwatch</Filter>
-    </ClInclude>
-    <ClInclude Include="Benchmarker.h">
-      <Filter>Source Files\Benchmarker</Filter>
-    </ClInclude>
-    <ClInclude Include="NamedListElementNode.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="NamedInitializationListNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="UnnamedInitializationListNode.h">
-      <Filter>Source Files\AbstractSyntaxtTreeNodeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="BenchmarkAlgorithms.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="BenchmarkSuite.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Test1.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Test2.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Test3.h">
-      <Filter>Source Files\Test3</Filter>
-    </ClInclude>
-    <ClInclude Include="Biquad.h">
-      <Filter>Source Files\Test3</Filter>
-    </ClInclude>
-    <ClInclude Include="RandomNumberGenerator.h">
-      <Filter>Source Files\RandomNumberGenerator</Filter>
-    </ClInclude>
-    <ClInclude Include="Test4.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <Text Include="commands.txt">
-      <Filter>Source Files</Filter>
-    </Text>
-    <Text Include="test1.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test2.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test3.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="error1.txt">
-      <Filter>Source Files\Tests\errors</Filter>
-    </Text>
-    <Text Include="error2.txt">
-      <Filter>Source Files\Tests\errors</Filter>
-    </Text>
-    <Text Include="test4.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test5.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test6.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test7.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test8.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test9.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test10.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test11.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test12.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test13.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="test_fun_1.txt">
-      <Filter>Source Files\Tests\Function</Filter>
-    </Text>
-    <Text Include="test_fun_2.txt">
-      <Filter>Source Files\Tests\Function</Filter>
-    </Text>
-    <Text Include="test_fun_3.txt">
-      <Filter>Source Files\Tests\Function</Filter>
-    </Text>
-    <Text Include="fc1.txt">
-      <Filter>Source Files\Tests\FunctionCalls</Filter>
-    </Text>
-    <Text Include="fc2.txt">
-      <Filter>Source Files\Tests\FunctionCalls</Filter>
-    </Text>
-    <Text Include="fc3.txt">
-      <Filter>Source Files\Tests\FunctionCalls</Filter>
-    </Text>
-    <Text Include="fc4.txt">
-      <Filter>Source Files\Tests\FunctionCalls</Filter>
-    </Text>
-    <Text Include="fc5.txt">
-      <Filter>Source Files\Tests\FunctionCalls</Filter>
-    </Text>
-    <Text Include="fc6.txt">
-      <Filter>Source Files\Tests\FunctionCalls</Filter>
-    </Text>
-    <Text Include="loop2.txt">
-      <Filter>Source Files\Tests\WhileLoop</Filter>
-    </Text>
-    <Text Include="loop1.txt">
-      <Filter>Source Files\Tests\WhileLoop</Filter>
-    </Text>
-    <Text Include="loop3.txt">
-      <Filter>Source Files\Tests\WhileLoop</Filter>
-    </Text>
-    <Text Include="loop4.txt">
-      <Filter>Source Files\Tests\WhileLoop</Filter>
-    </Text>
-    <Text Include="loop5.txt">
-      <Filter>Source Files\Tests\WhileLoop</Filter>
-    </Text>
-    <Text Include="loop6.txt">
-      <Filter>Source Files\Tests\WhileLoop</Filter>
-    </Text>
-    <Text Include="break.txt">
-      <Filter>Source Files\Tests\BreakContinue</Filter>
-    </Text>
-    <Text Include="continue.txt">
-      <Filter>Source Files\Tests\BreakContinue</Filter>
-    </Text>
-    <Text Include="break2.txt">
-      <Filter>Source Files\Tests\BreakContinue</Filter>
-    </Text>
-    <Text Include="test16.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="returnTest.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="returnTest2.txt">
-      <Filter>Source Files\Tests</Filter>
-    </Text>
-    <Text Include="do_while_loop.txt">
-      <Filter>Source Files\Tests\DoWhileLoop</Filter>
-    </Text>
-    <Text Include="inc1.txt">
-      <Filter>Source Files\Tests\IncrementationDecrementation</Filter>
-    </Text>
-    <Text Include="dec1.txt">
-      <Filter>Source Files\Tests\IncrementationDecrementation</Filter>
-    </Text>
-    <Text Include="inc2.txt">
-      <Filter>Source Files\Tests\IncrementationDecrementation</Filter>
-    </Text>
-    <Text Include="dec2.txt">
-      <Filter>Source Files\Tests\IncrementationDecrementation</Filter>
-    </Text>
-    <Text Include="if_statements_1.txt">
-      <Filter>Source Files\Tests\control_flow_statements</Filter>
-    </Text>
-    <Text Include="if_statements_2.txt">
-      <Filter>Source Files\Tests\control_flow_statements</Filter>
-    </Text>
-    <Text Include="while_1.txt">
-      <Filter>Source Files\Tests\control_flow_statements</Filter>
-    </Text>
-    <Text Include="do_while_1.txt">
-      <Filter>Source Files\Tests\control_flow_statements</Filter>
-    </Text>
-    <Text Include="if_statements_3.txt">
-      <Filter>Source Files\Tests\control_flow_statements</Filter>
-    </Text>
-    <Text Include="assignment_1.txt">
-      <Filter>Source Files\Tests\boolAssignmentAndExpressions</Filter>
-    </Text>
-    <Text Include="assignment_2.txt">
-      <Filter>Source Files\Tests\boolAssignmentAndExpressions</Filter>
-    </Text>
-    <Text Include="function_call.txt">
-      <Filter>Source Files\Tests\boolAssignmentAndExpressions</Filter>
-    </Text>
-    <Text Include="function_def_multiple_args.txt">
-      <Filter>Source Files\Tests\boolAssignmentAndExpressions</Filter>
-    </Text>
-    <Text Include="function_def_zero_params.txt">
-      <Filter>Source Files\Tests\boolAssignmentAndExpressions</Filter>
-    </Text>
-    <Text Include="global_variables_1.txt">
-      <Filter>Source Files\Tests\GlobalVariables</Filter>
-    </Text>
-    <Text Include="global_variables_2.txt">
-      <Filter>Source Files\Tests\GlobalVariables</Filter>
-    </Text>
-    <Text Include="global_variables_3.txt">
-      <Filter>Source Files\Tests\GlobalVariables</Filter>
-    </Text>
-    <Text Include="arr_1.txt">
-      <Filter>Source Files\Tests\Array</Filter>
-    </Text>
-    <Text Include="simpleExpr1.txt">
-      <Filter>Source Files\Tests\SimpleExamples</Filter>
-    </Text>
-    <Text Include="functionCall1.txt">
-      <Filter>Source Files\Tests\SimpleExamples</Filter>
-    </Text>
-    <Text Include="complex_control_flow.txt">
-      <Filter>Source Files\Tests\control_flow_statements</Filter>
-    </Text>
-    <Text Include="fresh_test1.txt">
-      <Filter>Source Files\Tests\FreshTest</Filter>
-    </Text>
-    <Text Include="comp_1.txt">
-      <Filter>Source Files\Tests\TypeComparison</Filter>
-    </Text>
-    <Text Include="arr_2.txt">
-      <Filter>Source Files\Tests\Array</Filter>
-    </Text>
-    <Text Include="struct_1.txt">
-      <Filter>Source Files\Tests\Struct</Filter>
-    </Text>
-    <Text Include="union_1.txt">
-      <Filter>Source Files\Tests\Union</Filter>
-    </Text>
-    <Text Include="union_2.txt">
-      <Filter>Source Files\Tests\Union</Filter>
-    </Text>
-    <Text Include="struct_2.txt">
-      <Filter>Source Files\Tests\Struct</Filter>
-    </Text>
-    <Text Include="arr_3.txt">
-      <Filter>Source Files\Tests\Array</Filter>
-    </Text>
-    <Text Include="reference_access_1.txt">
-      <Filter>Source Files\Tests\ReferenceAccess</Filter>
-    </Text>
-    <Text Include="reference_access_2.txt">
-      <Filter>Source Files\Tests\ReferenceAccess</Filter>
-    </Text>
-    <Text Include="cast_1.txt">
-      <Filter>Source Files\Tests\Cast</Filter>
-    </Text>
-    <Text Include="reinterpret_cast_1.txt">
-      <Filter>Source Files\Tests\Cast</Filter>
-    </Text>
-    <Text Include="arr_4.txt">
-      <Filter>Source Files\Tests\Array</Filter>
-    </Text>
-    <Text Include="arr_5.txt">
-      <Filter>Source Files\Tests\Array</Filter>
-    </Text>
-    <Text Include="complex_struct_1.txt">
-      <Filter>Source Files\Tests\Struct</Filter>
-    </Text>
-    <Text Include="arr_6.txt">
-      <Filter>Source Files\Tests\Array</Filter>
-    </Text>
-    <Text Include="union_3.txt">
-      <Filter>Source Files\Tests\Union</Filter>
-    </Text>
-    <Text Include="arr_7.txt">
-      <Filter>Source Files\Tests\Array</Filter>
-    </Text>
-    <Text Include="arr_8.txt">
-      <Filter>Source Files\Tests\Array</Filter>
-    </Text>
-    <Text Include="vec_1.txt">
-      <Filter>Source Files\Tests\VectorOperations</Filter>
-    </Text>
-    <Text Include="vec_2.txt">
-      <Filter>Source Files\Tests\VectorOperations</Filter>
-    </Text>
-    <Text Include="struct_3.txt">
-      <Filter>Source Files\Tests\Struct</Filter>
-    </Text>
-    <Text Include="calc_size_1.txt">
-      <Filter>Source Files\Tests\TestsForCalculatingSizes</Filter>
-    </Text>
-    <Text Include="calc_size_2.txt">
-      <Filter>Source Files\Tests\TestsForCalculatingSizes</Filter>
-    </Text>
-    <Text Include="calc_size_3.txt">
-      <Filter>Source Files\Tests\TestsForCalculatingSizes</Filter>
-    </Text>
-    <Text Include="calc_size_4.txt">
-      <Filter>Source Files\Tests\TestsForCalculatingSizes</Filter>
-    </Text>
-    <Text Include="size_of_1.txt">
-      <Filter>Source Files\Tests\TestForSizeOf</Filter>
-    </Text>
-    <Text Include="size_of_2.txt">
-      <Filter>Source Files\Tests\TestForSizeOf</Filter>
-    </Text>
-    <Text Include="assert_1.txt">
-      <Filter>Source Files\Tests\Assert</Filter>
-    </Text>
-    <Text Include="diff_data_types.txt">
-      <Filter>Source Files\Tests\DifferentDataTypes</Filter>
-    </Text>
-    <Text Include="arr_9.txt">
-      <Filter>Source Files\Tests\Array</Filter>
-    </Text>
-    <Text Include="assert_2.txt">
-      <Filter>Source Files\Tests\Assert</Filter>
-    </Text>
-    <Text Include="for_1.txt">
-      <Filter>Source Files\Tests\ForLoops</Filter>
-    </Text>
-    <Text Include="auto_assert_1.txt">
-      <Filter>Source Files\Tests\AssertAutomaticTests</Filter>
-    </Text>
-    <Text Include="print_1.txt">
-      <Filter>Source Files\Tests\Printing</Filter>
-    </Text>
-    <Text Include="fc8.txt">
-      <Filter>Source Files\Tests\FunctionCalls</Filter>
-    </Text>
-    <Text Include="fc7.txt">
-      <Filter>Source Files\Tests\FunctionCalls</Filter>
-    </Text>
-    <Text Include="rec_1.txt">
-      <Filter>Source Files\Tests\RecursiveCalls</Filter>
-    </Text>
-    <Text Include="rec_2.txt">
-      <Filter>Source Files\Tests\RecursiveCalls</Filter>
-    </Text>
-    <Text Include="sfc_1.txt">
-      <Filter>Source Files\Tests\FunctionCallSimple</Filter>
-    </Text>
-    <Text Include="simple_1.txt">
-      <Filter>Source Files\Tests\SimpleExamples</Filter>
-    </Text>
-    <Text Include="factorial.txt">
-      <Filter>Source Files\Tests\RecursiveCalls</Filter>
-    </Text>
-    <Text Include="factorial_reg.txt">
-      <Filter>Source Files\Tests\RecursiveCalls</Filter>
-    </Text>
-    <Text Include="ss_1.txt">
-      <Filter>Source Files\Tests\CalculatingStackSize</Filter>
-    </Text>
-    <Text Include="ss_2.txt">
-      <Filter>Source Files\Tests\CalculatingStackSize</Filter>
-    </Text>
-    <Text Include="ss_3.txt">
-      <Filter>Source Files\Tests\CalculatingStackSize</Filter>
-    </Text>
-    <Text Include="ss_4.txt">
-      <Filter>Source Files\Tests\CalculatingStackSize</Filter>
-    </Text>
-    <Text Include="ss_5.txt">
-      <Filter>Source Files\Tests\CalculatingStackSize</Filter>
-    </Text>
-    <Text Include="sml_1.txt">
-      <Filter>Source Files\Tests\StructMemoryLayout</Filter>
-    </Text>
-    <Text Include="sml_2.txt">
-      <Filter>Source Files\Tests\StructMemoryLayout</Filter>
-    </Text>
-    <Text Include="sml_3.txt">
-      <Filter>Source Files\Tests\StructMemoryLayout</Filter>
-    </Text>
-    <Text Include="sml_4.txt">
-      <Filter>Source Files\Tests\StructMemoryLayout</Filter>
-    </Text>
-    <Text Include="sml_5.txt">
-      <Filter>Source Files\Tests\StructMemoryLayout</Filter>
-    </Text>
-    <Text Include="sml_6.txt">
-      <Filter>Source Files\Tests\StructMemoryLayout</Filter>
-    </Text>
-    <Text Include="pointer_1.txt">
-      <Filter>Source Files\Tests\Pointers</Filter>
-    </Text>
-    <Text Include="dereference_1.txt">
-      <Filter>Source Files\Tests\Pointers</Filter>
-    </Text>
-    <Text Include="address_of_1.txt">
-      <Filter>Source Files\Tests\Pointers</Filter>
-    </Text>
-    <Text Include="double_swap_1.txt">
-      <Filter>Source Files\Tests\Pointers</Filter>
-    </Text>
-    <Text Include="pointer_to_a_struct_field.txt">
-      <Filter>Source Files\Tests\Pointers</Filter>
-    </Text>
-    <Text Include="pointer_to_the_element_of_array.txt">
-      <Filter>Source Files\Tests\Pointers</Filter>
-    </Text>
-    <Text Include="simple_test_1.txt">
-      <Filter>Source Files\Tests\simple</Filter>
-    </Text>
-    <Text Include="read_array_from_pointers.txt">
-      <Filter>Source Files\Tests\Pointers</Filter>
-    </Text>
-    <Text Include="member_pointer.txt">
-      <Filter>Source Files\Tests\Pointers</Filter>
-    </Text>
-    <Text Include="regular_function_call.txt">
-      <Filter>Source Files\Tests\Pointers</Filter>
-    </Text>
-    <Text Include="print_arr.txt">
-      <Filter>Source Files\Tests\Printing</Filter>
-    </Text>
-    <Text Include="left_shift.txt">
-      <Filter>Source Files\Tests\BitwiseOperations</Filter>
-    </Text>
-    <Text Include="right_shift.txt">
-      <Filter>Source Files\Tests\BitwiseOperations</Filter>
-    </Text>
-    <Text Include="SourceTests\implicit_unsigned_widening.txt" />
-    <Text Include="SourceTests\implicit_assignment_widening.txt" />
-    <Text Include="SourceTests\implicit_float_to_double.txt" />
-    <Text Include="SourceTests\implicit_reference_widening.txt" />
-    <Text Include="SourceTests\implicit_narrowing_error.txt" />
-    <Text Include="SourceTests\implicit_signed_to_unsigned_error.txt" />
-    <Text Include="SourceTests\implicit_double_to_float_error.txt" />
-    <Text Include="SourceTests\implicit_assignment_error.txt" />
-    <Text Include="SourceTests\add_function_call.txt" />
-    <Text Include="SourceTests\many_blocks.txt" />
-    <Text Include="SourceTests\inline_expanding_1.txt" />
-    <Text Include="SourceTests\inline_function_1.txt" />
-    <Text Include="SourceTests\inline_recursive_call_1.txt" />
-    <Text Include="SourceTests\inline_reference_1.txt" />
-    <Text Include="SourceTests\inline_one_return_1.txt" />
-    <Text Include="SourceTests\inline_function_2.txt" />
-    <Text Include="SourceTests\recursion_limit_1.txt" />
-    <Text Include="SourceTests\unreachable_blk_1.txt" />
-    <Text Include="SourceTests\no_return_1.txt" />
-    <Text Include="SourceTests\bitwise_operations_1.txt" />
-    <Text Include="SourceTests\useless_statements_1.txt" />
-    <Text Include="SourceTests\post_incrementation_1.txt" />
-    <Text Include="SourceTests\pre_incrementation_1.txt" />
-    <Text Include="SourceTests\post_incrementation_2.txt" />
-    <Text Include="SourceTests\constant_conversion_1.txt" />
-    <Text Include="SourceTests\modulo_division.txt" />
-    <Text Include="SourceTests\promotions.txt" />
-    <Text Include="SourceTests\return_promotion_1.txt" />
-    <Text Include="SourceTests\return_promotion_error.txt" />
-    <Text Include="SourceTests\promotion_core_logic_1.txt" />
-    <Text Include="SourceTests\return_pointer_1.txt" />
-    <Text Include="SourceTests\pointer_const_to_non_const_1.txt" />
-    <Text Include="SourceTests\pointer_const_to_non_const_2.txt" />
-    <Text Include="SourceTests\pointer_const_to_non_const_3.txt" />
-    <Text Include="SourceTests\invalid_conversion_1.txt" />
-    <Text Include="SourceTests\left_bitwise_shift_1.txt" />
-    <Text Include="SourceTests\left_bitwise_shift_with_cast_1.txt" />
-    <Text Include="SourceTests\left_bitwise_shift_cast_error_1.txt" />
-    <Text Include="SourceTests\right_bitwise_shift_1.txt" />
-    <Text Include="SourceTests\right_bitwise_shift_with_cast_1.txt" />
-    <Text Include="SourceTests\right_bitwise_shift_cast_error_1.txt" />
-    <Text Include="SourceTests\logical_vs_arithmetical_shift_1.txt" />
-    <Text Include="SourceTests\overloading_1.txt" />
-    <Text Include="SourceTests\overloading_2.txt" />
-    <Text Include="SourceTests\overloading_3.txt" />
-    <Text Include="SourceTests\overloading_multiple_arguments_1.txt" />
-    <Text Include="SourceTests\overloading_single_argument_error_1.txt" />
-    <Text Include="SourceTests\overloading_single_argument_1.txt" />
-    <Text Include="SourceTests\overloading_multiple_arguments_2.txt" />
-    <Text Include="SourceTests\overloading_ambiguous_1.txt" />
-    <Text Include="SourceTests\overloading_no_match_1.txt" />
-    <Text Include="SourceTests\overloading_single_argument_2.txt" />
-    <Text Include="SourceTests\overloading_single_argument_error_2.txt" />
-    <Text Include="SourceTests\string_1.txt" />
-    <Text Include="SourceTests\string_2.txt" />
-    <Text Include="SourceTests\string_3.txt" />
-    <Text Include="SourceTests\string_4.txt" />
-    <Text Include="SourceTests\string_5.txt" />
-    <Text Include="SourceTests\string_6.txt" />
-    <Text Include="SourceTests\character_1.txt" />
-    <Text Include="SourceTests\string_7.txt" />
-    <Text Include="SourceTests\memcpy_1.txt" />
-    <Text Include="SourceTests\string_8.txt" />
-    <Text Include="SourceTests\array_to_pointer_1.txt" />
-    <Text Include="SourceTests\array_to_pointer_2.txt" />
-    <Text Include="SourceTests\simple_jit_2.txt" />
-    <Text Include="SourceTests\simple_jit_3.txt" />
-    <Text Include="SourceTests\simple_jit_4.txt" />
-    <Text Include="SourceTests\simple_jit_5.txt" />
-    <Text Include="SourceTests\simple_jit_6.txt" />
-    <Text Include="SourceTests\external_function_call_1.txt" />
-    <Text Include="SourceTests\external_function_call_2.txt" />
-    <Text Include="SourceTests\external_function_call_3.txt" />
-    <Text Include="SourceTests\mixed_function_call_1.txt" />
-    <Text Include="SourceTests\dereference_jit_1.txt" />
-    <Text Include="SourceTests\array_jit_1.txt" />
-    <Text Include="SourceTests\member_acces_1.txt" />
-    <Text Include="SourceTests\member_1.txt" />
-    <Text Include="SourceTests\member_access_point_jit_1.txt" />
-    <Text Include="SourceTests\member_access_point_1.txt" />
-    <Text Include="SourceTests\member_point_1.txt" />
-    <Text Include="SourceTests\member_access_1.txt" />
-    <Text Include="SourceTests\struct_jit_1.txt" />
-    <Text Include="SourceTests\member_access_jit_1.txt" />
-    <Text Include="SourceTests\union_jit_1.txt" />
-    <Text Include="SourceTests\pointer_to_struct_field_1.txt" />
-    <Text Include="SourceTests\print_array_2.txt" />
-    <Text Include="SourceTests\overload_4.txt" />
-    <Text Include="SourceTests\struct_return_1.txt" />
-    <Text Include="SourceTests\table_return_1.txt" />
-    <Text Include="SourceTests\struct_return_2.txt" />
-    <Text Include="SourceTests\table_return_2.txt" />
-    <Text Include="SourceTests\struct_return_3.txt" />
-    <Text Include="SourceTests\broadcasting_1.txt" />
-    <Text Include="SourceTests\simple_cast_1.txt" />
-    <Text Include="SourceTests\array_cast_1.txt" />
-    <Text Include="SourceTests\array_cast_2.txt" />
-    <Text Include="SourceTests\string_10.txt" />
-    <Text Include="SourceTests\print_char_1.txt" />
-    <Text Include="SourceTests\array_3.txt" />
-    <Text Include="SourceTests\string_11.txt" />
-    <Text Include="SourceTests\address_of_3.txt" />
-    <Text Include="SourceTests\domination_frontiers_1.txt" />
-    <Text Include="SourceTests\array_operation_1.txt" />
-    <Text Include="SourceTests\bool_value_1.txt" />
-    <Text Include="SourceTests\bool_value_2.txt" />
-    <Text Include="SourceTests\broadcasting_2.txt" />
-    <Text Include="SourceTests\broadcasting_3.txt" />
-    <Text Include="SourceTests\broadcasting_4.txt" />
-    <Text Include="SourceTests\broadcasting_5.txt" />
-    <Text Include="SourceTests\basic_select_1.txt" />
-    <Text Include="SourceTests\basic_select_1_v2.txt" />
-    <Text Include="SourceTests\basic_select_1_v3.txt" />
-    <Text Include="SourceTests\basic_select_1_v4.txt" />
-    <Text Include="SourceTests\basic_select_2.txt" />
-    <Text Include="SourceTests\basic_select_4.txt" />
-    <Text Include="SourceTests\basic_select_5.txt" />
-    <Text Include="SourceTests\potential_error_1.txt" />
-    <Text Include="SourceTests\jit_compiled_function_1.txt" />
-    <Text Include="SourceTests\jit_compiled_function_with_args_1.txt" />
-    <Text Include="SourceTests\reference_1.txt" />
-    <Text Include="SourceTests\supernova_tests.txt" />
-    <Text Include="SourceTests\array_passed_by_value_1.txt" />
-    <Text Include="SourceTests\struct_passed_by_value_1.txt" />
-    <Text Include="SourceTests\initialization_list_1.txt" />
-    <Text Include="SourceTests\initialization_list_2.txt" />
-    <Text Include="SourceTests\initialization_list_3.txt" />
-    <Text Include="SourceTests\initialization_list_4.txt" />
-    <Text Include="SourceTests\initialization_list_5.txt" />
-    <Text Include="SourceTests\initialization_list_6.txt" />
-    <Text Include="SourceTests\initialization_list_7.txt" />
-    <Text Include="SourceTests\domain_frontiers_2.txt" />
-    <Text Include="SourceTests\domination_frontiers_4.txt" />
-    <Text Include="SourceTests\domination_frontiers_simple_test_1.txt" />
-    <Text Include="SourceTests\Benchmarks\bubble_sort.txt" />
-    <Text Include="SourceTests\Benchmarks\merge_sort.txt" />
-    <Text Include="SourceTests\Benchmarks\convolve_2d.txt" />
-    <Text Include="SourceTests\Benchmarks\biquad_cascade.txt" />
-    <Text Include="SourceTests\Benchmarks\chroma_key.txt" />
-    <Text Include="SourceTests\win64_abi_tests.txt" />
+    <ClCompile Include="src\ast\AbstractSyntaxTreeNode.cpp"><Filter>src\ast</Filter></ClCompile>
+    <ClCompile Include="src\ast\TreePrinter.cpp"><Filter>src\ast</Filter></ClCompile>
+    <ClCompile Include="src\benchmarks\BenchmarkAlgorithms.cpp"><Filter>src\benchmarks</Filter></ClCompile>
+    <ClCompile Include="src\benchmarks\Benchmarker.cpp"><Filter>src\benchmarks</Filter></ClCompile>
+    <ClCompile Include="src\benchmarks\BenchmarkSuite.cpp"><Filter>src\benchmarks</Filter></ClCompile>
+    <ClCompile Include="src\benchmarks\Biquad.cpp"><Filter>src\benchmarks</Filter></ClCompile>
+    <ClCompile Include="src\benchmarks\ClangAOTBenchmarks.cpp"><Filter>src\benchmarks</Filter></ClCompile>
+    <ClCompile Include="src\benchmarks\RandomNumberGenerator.cpp"><Filter>src\benchmarks</Filter></ClCompile>
+    <ClCompile Include="src\benchmarks\Stopwatch.cpp"><Filter>src\benchmarks</Filter></ClCompile>
+    <ClCompile Include="src\benchmarks\Test1.cpp"><Filter>src\benchmarks</Filter></ClCompile>
+    <ClCompile Include="src\benchmarks\Test2.cpp"><Filter>src\benchmarks</Filter></ClCompile>
+    <ClCompile Include="src\benchmarks\Test3.cpp"><Filter>src\benchmarks</Filter></ClCompile>
+    <ClCompile Include="src\benchmarks\Test4.cpp"><Filter>src\benchmarks</Filter></ClCompile>
+    <ClCompile Include="src\codegen\IRToLLVMIRConverter.cpp"><Filter>src\codegen</Filter></ClCompile>
+    <ClCompile Include="src\compiler\StringLiteralPool.cpp"><Filter>src\compiler</Filter></ClCompile>
+    <ClCompile Include="src\compiler\StringRef.cpp"><Filter>src\compiler</Filter></ClCompile>
+    <ClCompile Include="src\compiler\StringStorage.cpp"><Filter>src\compiler</Filter></ClCompile>
+    <ClCompile Include="src\compiler\SupernovaCompiler.cpp"><Filter>src\compiler</Filter></ClCompile>
+    <ClCompile Include="src\frontend\ASTConverter.cpp"><Filter>src\frontend</Filter></ClCompile>
+    <ClCompile Include="src\frontend\ASTConvIncludes.cpp"><Filter>src\frontend</Filter></ClCompile>
+    <ClCompile Include="src\frontend\ErrorTraits.cpp"><Filter>src\frontend</Filter></ClCompile>
+    <ClCompile Include="src\frontend\Layer.cpp"><Filter>src\frontend</Filter></ClCompile>
+    <ClCompile Include="src\frontend\OverloadMatch.cpp"><Filter>src\frontend</Filter></ClCompile>
+    <ClCompile Include="src\frontend\OverloadResolver.cpp"><Filter>src\frontend</Filter></ClCompile>
+    <ClCompile Include="src\frontend\SymbolTable.cpp"><Filter>src\frontend</Filter></ClCompile>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarBaseListener.cpp"><Filter>src\grammar\generated\Grammar.g4</Filter></ClCompile>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarLexer.cpp"><Filter>src\grammar\generated\Grammar.g4</Filter></ClCompile>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarListener.cpp"><Filter>src\grammar\generated\Grammar.g4</Filter></ClCompile>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarParser.cpp"><Filter>src\grammar\generated\Grammar.g4</Filter></ClCompile>
+    <ClCompile Include="src\grammar\generated\GrammarBaseListener.cpp"><Filter>src\grammar\generated</Filter></ClCompile>
+    <ClCompile Include="src\grammar\generated\GrammarLexer.cpp"><Filter>src\grammar\generated</Filter></ClCompile>
+    <ClCompile Include="src\grammar\generated\GrammarListener.cpp"><Filter>src\grammar\generated</Filter></ClCompile>
+    <ClCompile Include="src\grammar\generated\GrammarParser.cpp"><Filter>src\grammar\generated</Filter></ClCompile>
+    <ClCompile Include="src\Includes.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\ir\ArrayIterator.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\ConstantValue.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\FunctionReturnChecker.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\Interpreter.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRArrayNode.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRBaseFunction.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRBasicBlock.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRBasicTypeNode.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRChecker.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRCoder.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRCompositeTypeNode.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRConstant.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRDataTypeManager.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRDataTypeNode.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRDataTypeTraits.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRError.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRErrorCollector.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRErrorTypeNode.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRExternalFunction.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRFunction.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRIncludes.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRInliner.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRInterpreterForTests.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRInvalidTypeConstructionException.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRMember.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRNullptrNode.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IROperand.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IROperationExecutor.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IROptimizer.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRPointerNode.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRPrinter.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRProgram.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRQualifiersNode.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRReferenceNode.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRStackFrame.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRStruct.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRTriple.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRUnion.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRUnreachableBlockFinder.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRUsedObject.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRUseSite.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\IRVariable.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\TypeRef.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\ir\UselessControlFlowEliminator.cpp"><Filter>src\ir</Filter></ClCompile>
+    <ClCompile Include="src\main.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\testing\PrintMessageCollector.cpp"><Filter>src\testing</Filter></ClCompile>
+    <ClCompile Include="src\testing\StringTests.cpp"><Filter>src\testing</Filter></ClCompile>
+    <ClCompile Include="src\testing\Tester.cpp"><Filter>src\testing</Filter></ClCompile>
+    <ClInclude Include="src\ast\AbstractSyntaxTreeNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\AddressOfNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\AndNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\ArrayAccessNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\ArrayNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\AssertNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\AssignmentNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\BasicTypeNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\BinaryOperatorNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\BitwiseNotNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\BlockNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\BooleanNotNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\BreakNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\CastNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\CharLiteralNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\CompositeNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\ConstantNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\ContinueNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\DataTypeNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\DeclarationListItemNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\DeclarationNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\DecrementationNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\DereferenceNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\DoWhileNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\ForNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\FreeNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\FunctionCallNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\FunctionDefNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\FunctionNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\FunctionParameterNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\IdentifierNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\IfNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\IncrementationNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\ListNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\MallocNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\MemberAccessNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\MemberDeclarationNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\MemcpyNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\NamedInitializationListNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\NamedListElementNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\OperationType.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\OrNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\ParserHelper.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\PointerNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\PrintNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\PrintTypeNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\ProgNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\QualifierNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\ReferenceNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\ReinterpretNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\ReturnNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\SelectNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\SizeOfNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\StatementNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\StringLiteralNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\StructNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\TreeNodeType.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\TreePrinter.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\TypeModifierNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\UnaryMinusNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\UnionNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\UnnamedInitializationListNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\ast\WhileNode.h"><Filter>src\ast</Filter></ClInclude>
+    <ClInclude Include="src\benchmarks\BenchmarkAlgorithms.h"><Filter>src\benchmarks</Filter></ClInclude>
+    <ClInclude Include="src\benchmarks\Benchmarker.h"><Filter>src\benchmarks</Filter></ClInclude>
+    <ClInclude Include="src\benchmarks\BenchmarkSuite.h"><Filter>src\benchmarks</Filter></ClInclude>
+    <ClInclude Include="src\benchmarks\Biquad.h"><Filter>src\benchmarks</Filter></ClInclude>
+    <ClInclude Include="src\benchmarks\RandomNumberGenerator.h"><Filter>src\benchmarks</Filter></ClInclude>
+    <ClInclude Include="src\benchmarks\Stopwatch.h"><Filter>src\benchmarks</Filter></ClInclude>
+    <ClInclude Include="src\benchmarks\Test1.h"><Filter>src\benchmarks</Filter></ClInclude>
+    <ClInclude Include="src\benchmarks\Test2.h"><Filter>src\benchmarks</Filter></ClInclude>
+    <ClInclude Include="src\benchmarks\Test3.h"><Filter>src\benchmarks</Filter></ClInclude>
+    <ClInclude Include="src\benchmarks\Test4.h"><Filter>src\benchmarks</Filter></ClInclude>
+    <ClInclude Include="src\codegen\IRToLLVMIRConverter.h"><Filter>src\codegen</Filter></ClInclude>
+    <ClInclude Include="src\codegen\IRToLLVMIRIncludes.h"><Filter>src\codegen</Filter></ClInclude>
+    <ClInclude Include="src\compiler\DataType.h"><Filter>src\compiler</Filter></ClInclude>
+    <ClInclude Include="src\compiler\FunctionNames.h"><Filter>src\compiler</Filter></ClInclude>
+    <ClInclude Include="src\compiler\ReferencePtr.h"><Filter>src\compiler</Filter></ClInclude>
+    <ClInclude Include="src\compiler\StringLayout.h"><Filter>src\compiler</Filter></ClInclude>
+    <ClInclude Include="src\compiler\StringLiteralPool.h"><Filter>src\compiler</Filter></ClInclude>
+    <ClInclude Include="src\compiler\StringRef.h"><Filter>src\compiler</Filter></ClInclude>
+    <ClInclude Include="src\compiler\StringStorage.h"><Filter>src\compiler</Filter></ClInclude>
+    <ClInclude Include="src\compiler\SupernovaCompiler.h"><Filter>src\compiler</Filter></ClInclude>
+    <ClInclude Include="src\frontend\ASTConverter.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\ASTConverterError.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\ASTConverterListener.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\ASTConvIncludes.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\CandidateComparison.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\Error.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\ErrorList.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\ErrorTraits.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\ErrorType.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\Layer.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\OverloadMatch.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\OverloadResolver.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\frontend\SymbolTable.h"><Filter>src\frontend</Filter></ClInclude>
+    <ClInclude Include="src\grammar\generated\Grammar.g4\GrammarBaseListener.h"><Filter>src\grammar\generated\Grammar.g4</Filter></ClInclude>
+    <ClInclude Include="src\grammar\generated\Grammar.g4\GrammarLexer.h"><Filter>src\grammar\generated\Grammar.g4</Filter></ClInclude>
+    <ClInclude Include="src\grammar\generated\Grammar.g4\GrammarListener.h"><Filter>src\grammar\generated\Grammar.g4</Filter></ClInclude>
+    <ClInclude Include="src\grammar\generated\Grammar.g4\GrammarParser.h"><Filter>src\grammar\generated\Grammar.g4</Filter></ClInclude>
+    <ClInclude Include="src\grammar\generated\GrammarBaseListener.h"><Filter>src\grammar\generated</Filter></ClInclude>
+    <ClInclude Include="src\grammar\generated\GrammarLexer.h"><Filter>src\grammar\generated</Filter></ClInclude>
+    <ClInclude Include="src\grammar\generated\GrammarListener.h"><Filter>src\grammar\generated</Filter></ClInclude>
+    <ClInclude Include="src\grammar\generated\GrammarParser.h"><Filter>src\grammar\generated</Filter></ClInclude>
+    <ClInclude Include="src\Includes.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\ir\ArrayIterator.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\ConstantValue.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\FunctionReturnChecker.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\Interpreter.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRArrayNode.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRBaseFunction.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRBasicBlock.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRBasicType.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRBasicTypeNode.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRChecker.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRCheckerListener.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRCoder.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRCompositeTypeNode.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRConstant.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRDataTypeManager.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRDataTypeNode.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRDataTypeNodeType.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRDataTypeTraits.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRError.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRErrorCollector.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRErrorTypeNode.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRExternalFunction.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRFunction.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRGlobalVariable.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRIncludes.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRInliner.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRInterpreterForTests.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRInterpreterListener.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRInvalidTypeConstructionException.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRLocalVariable.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRMember.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRNullptrNode.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IROperand.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IROperandType.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IROperation.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IROperationExecutor.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IROptimizer.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRPointerNode.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRPrinter.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRProgram.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRQualifiersNode.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRReferenceNode.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRStackFrame.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRStruct.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRTriple.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRUnion.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRUnreachableBlockFinder.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRUsedObject.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRUseSite.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\IRVariable.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\TypeRef.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\ir\UselessControlFlowEliminator.h"><Filter>src\ir</Filter></ClInclude>
+    <ClInclude Include="src\testing\PrintListener.h"><Filter>src\testing</Filter></ClInclude>
+    <ClInclude Include="src\testing\PrintMessageCollector.h"><Filter>src\testing</Filter></ClInclude>
+    <ClInclude Include="src\testing\StringTests.h"><Filter>src\testing</Filter></ClInclude>
+    <ClInclude Include="src\testing\Tester.h"><Filter>src\testing</Filter></ClInclude>
+    <None Include="examples\bubble_sort.cpp"><Filter>examples</Filter></None>
+    <None Include="examples\merge_sort.cpp"><Filter>examples</Filter></None>
+    <None Include="src\grammar\Grammar.g4"><Filter>src\grammar</Filter></None>
+    <None Include="tests\.sn"><Filter>tests</Filter></None>
+    <None Include="tests\add_function_call.sn"><Filter>tests</Filter></None>
+    <None Include="tests\address_of_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\address_of_1_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\address_of_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\advanced_select_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\all_in_one.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_1_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_2_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_3_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_4_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_5.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_5_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_6.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_6_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_7.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_8.sn"><Filter>tests</Filter></None>
+    <None Include="tests\arr_9.sn"><Filter>tests</Filter></None>
+    <None Include="tests\array_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\array_cast_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\array_cast_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\array_jit_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\array_operation_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\array_to_pointer_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\array_to_pointer_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\auto_conversion_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\auto_conversion_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\auto_conversion_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\auto_conversion_4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\basic_select_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\basic_select_1_v2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\basic_select_1_v3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\basic_select_1_v4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\basic_select_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\basic_select_4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\basic_select_5.sn"><Filter>tests</Filter></None>
+    <None Include="tests\benchmarks\biquad_cascade.sn"><Filter>tests\benchmarks</Filter></None>
+    <None Include="tests\benchmarks\bubble_sort.sn"><Filter>tests\benchmarks</Filter></None>
+    <None Include="tests\benchmarks\chroma_key.sn"><Filter>tests\benchmarks</Filter></None>
+    <None Include="tests\benchmarks\convolve_2d.sn"><Filter>tests\benchmarks</Filter></None>
+    <None Include="tests\benchmarks\merge_sort.sn"><Filter>tests\benchmarks</Filter></None>
+    <None Include="tests\bin_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\bit_shift_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\bit_shift_logical.sn"><Filter>tests</Filter></None>
+    <None Include="tests\bitwise_operations_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\bool_value_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\bool_value_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\broadcasting_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\broadcasting_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\broadcasting_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\broadcasting_4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\broadcasting_5.sn"><Filter>tests</Filter></None>
+    <None Include="tests\cast_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\cast_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\character_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\constant_conversion_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\constant_replacement_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\dereference_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\dereference_1_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\dereference_jit_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\domain_frontiers_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\domination_frontiers_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\domination_frontiers_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\domination_frontiers_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\domination_frontiers_4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\domination_frontiers_simple_test_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\double_swap_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\double_swap_1_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\external_function_call_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\external_function_call_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\external_function_call_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\free_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\hex_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_assignment_error.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_assignment_widening.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_cast_not_allowed_error_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_conversion_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_double_to_float_error.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_error_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_float_to_double.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_narrowing_error.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_reference_widening.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_signed_to_unsigned_error.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_type_widening.sn"><Filter>tests</Filter></None>
+    <None Include="tests\implicit_unsigned_widening.sn"><Filter>tests</Filter></None>
+    <None Include="tests\initialization_list_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\initialization_list_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\initialization_list_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\initialization_list_4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\initialization_list_5.sn"><Filter>tests</Filter></None>
+    <None Include="tests\initialization_list_6.sn"><Filter>tests</Filter></None>
+    <None Include="tests\initialization_list_7.sn"><Filter>tests</Filter></None>
+    <None Include="tests\inline_expanding_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\inline_function_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\inline_function_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\inline_one_return_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\inline_recursive_call_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\inline_reference_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\intermediate_select_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\intermediate_select_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\invalid_conversion_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\left_bitwise_shift_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\left_bitwise_shift_cast_error_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\left_bitwise_shift_with_cast_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\logical_vs_arithmetical_shift_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\malloc_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\many_blocks.sn"><Filter>tests</Filter></None>
+    <None Include="tests\member_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\member_access_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\member_access_jit_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\member_access_point_jit_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\member_point_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\member_pointer.sn"><Filter>tests</Filter></None>
+    <None Include="tests\member_pointer_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\memcpy_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\mixed_function_call_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\modulo_division.sn"><Filter>tests</Filter></None>
+    <None Include="tests\no_return_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\numeric_literal_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\numeric_literal_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\numeric_literal_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overload_4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overloading_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overloading_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overloading_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overloading_ambiguous_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overloading_multiple_arguments_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overloading_multiple_arguments_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overloading_no_match_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overloading_single_argument_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overloading_single_argument_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overloading_single_argument_error_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\overloading_single_argument_error_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pointer_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pointer_1_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pointer_const_to_non_const_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pointer_const_to_non_const_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pointer_const_to_non_const_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pointer_to_a_struct_field.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pointer_to_a_struct_field_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pointer_to_reference_error_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pointer_to_struct_field_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pointer_to_the_element_of_array.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pointer_to_the_element_of_array_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\post_incrementation_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\post_incrementation_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\pre_incrementation_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\print_arr_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\print_arr_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\print_array_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\print_char_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\print_const_ptr_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\print_pointer.sn"><Filter>tests</Filter></None>
+    <None Include="tests\print_type_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\promotion_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\promotion_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\promotion_core_logic_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\promotions.sn"><Filter>tests</Filter></None>
+    <None Include="tests\read_array_from_pointers.sn"><Filter>tests</Filter></None>
+    <None Include="tests\read_array_from_pointers_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\recursion_limit_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\reference_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\reference_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\reference_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\reference_4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\reference_5.sn"><Filter>tests</Filter></None>
+    <None Include="tests\reference_as_argument_in_function_call_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\reference_as_argument_in_function_call_1_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\reference_as_argument_in_function_call_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\reference_as_argument_in_function_call_2_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\reference_to_reference.sn"><Filter>tests</Filter></None>
+    <None Include="tests\reference_to_reference_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\regular_function_call.sn"><Filter>tests</Filter></None>
+    <None Include="tests\regular_function_call_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\return_pointer_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\return_promotion_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\return_promotion_error.sn"><Filter>tests</Filter></None>
+    <None Include="tests\right_bitwise_shift_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\right_bitwise_shift_cast_error_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\right_bitwise_shift_with_cast_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\select_7.sn"><Filter>tests</Filter></None>
+    <None Include="tests\select_8.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_cast_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_function_call_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_function_call_1_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_function_call_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_function_call_2_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_jit_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_jit_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_jit_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_jit_4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_jit_5.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_jit_6.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_reference_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_reference_1_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_test_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\simple_test_1_output.sn"><Filter>tests</Filter></None>
+    <None Include="tests\string_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\string_10.sn"><Filter>tests</Filter></None>
+    <None Include="tests\string_11.sn"><Filter>tests</Filter></None>
+    <None Include="tests\string_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\string_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\string_4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\string_5.sn"><Filter>tests</Filter></None>
+    <None Include="tests\string_6.sn"><Filter>tests</Filter></None>
+    <None Include="tests\string_7.sn"><Filter>tests</Filter></None>
+    <None Include="tests\string_8.sn"><Filter>tests</Filter></None>
+    <None Include="tests\string_9.sn"><Filter>tests</Filter></None>
+    <None Include="tests\struct_jit_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\struct_return_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\struct_return_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\struct_return_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\supernova_tests.sn"><Filter>tests</Filter></None>
+    <None Include="tests\table_of_references_error_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\table_return_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\table_return_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\union_jit_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\unreachable_blk_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\useless_statements_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\vectorization_1.sn"><Filter>tests</Filter></None>
+    <None Include="tests\vectorization_2.sn"><Filter>tests</Filter></None>
+    <None Include="tests\vectorization_3.sn"><Filter>tests</Filter></None>
+    <None Include="tests\vectorization_4.sn"><Filter>tests</Filter></None>
+    <None Include="tests\vectorization_5.sn"><Filter>tests</Filter></None>
+    <None Include="tests\vectorization_6.sn"><Filter>tests</Filter></None>
+    <None Include="tests\win64_abi_tests.sn"><Filter>tests</Filter></None>
   </ItemGroup>
 </Project>

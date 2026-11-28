@@ -30,7 +30,7 @@ void BenchmarkSuite::run_sorting_baseline(const fs::path& tests_path) {
 
 	using SortFn = void(*)(int*, int);
 	SupernovaCompiler bubble_sn;
-	std::string bubble_sort_code = Tester::read_entire_file(tests_path /"Benchmarks" / "bubble_sort.txt");
+	std::string bubble_sort_code = Tester::read_entire_file(tests_path /"Benchmarks" / "bubble_sort.sn");
 	stopwatch.start();
 	bubble_sn.compile(bubble_sort_code,false);
 	IRDataTypeManager* dtm = bubble_sn.get_dtm();
@@ -39,7 +39,7 @@ void BenchmarkSuite::run_sorting_baseline(const fs::path& tests_path) {
 	double bubble_compile_ms = stopwatch.stop();
 
 	SupernovaCompiler merge_sn;
-	std::string merge_sort_code = Tester::read_entire_file(tests_path / "Benchmarks" / "merge_sort.txt");
+	std::string merge_sort_code = Tester::read_entire_file(tests_path / "Benchmarks" / "merge_sort.sn");
 	stopwatch.start();
 	merge_sn.compile(merge_sort_code,false);
 	dtm = merge_sn.get_dtm();
@@ -83,7 +83,7 @@ void BenchmarkSuite::run_convolution_2d(const fs::path& tests_path) {
 	Test1::ConvFn conv_avx2 = load_dll_fn<Test1::ConvFn>(m_clang_avx2_dll, "convolve_2d_aot");
 
 	SupernovaCompiler conv_dense_sn;
-	std::string conv_dense_code = Tester::read_entire_file(tests_path / "Benchmarks" / "convolve_2d.txt");
+	std::string conv_dense_code = Tester::read_entire_file(tests_path / "Benchmarks" / "convolve_2d.sn");
 
 	stopwatch.start();
 	conv_dense_sn.compile(conv_dense_code,false);
@@ -248,7 +248,7 @@ void BenchmarkSuite::run_biquad_iir(const fs::path& tests_path) {
 	double compile_spec_dense_biquad_ms = stopwatch.stop();
 
 	SupernovaCompiler dense_biquad_sn;
-	std::string dense_biquad_code = Tester::read_entire_file(tests_path / "Benchmarks" / "biquad_cascade.txt");
+	std::string dense_biquad_code = Tester::read_entire_file(tests_path / "Benchmarks" / "biquad_cascade.sn");
 
 	stopwatch.start();
 	dense_biquad_sn.compile(dense_biquad_code, false);
@@ -330,7 +330,7 @@ void BenchmarkSuite::run_chroma_key_simd(const fs::path& tests_path) {
 	Test4::ChromaFn chroma_key_avx2 = load_dll_fn<Test4::ChromaFn>(m_clang_avx2_dll, "chroma_key_aot");
 
 	SupernovaCompiler chroma_key_sn;
-	std::string chroma_key_code = Tester::read_entire_file(tests_path / "Benchmarks" / "chroma_key.txt");
+	std::string chroma_key_code = Tester::read_entire_file(tests_path / "Benchmarks" / "chroma_key.sn");
 	Stopwatch stopwatch;
 	stopwatch.start();
 	chroma_key_sn.compile(chroma_key_code, false);

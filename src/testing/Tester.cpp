@@ -104,7 +104,7 @@ void Tester::run_all_tests(const std::vector<std::string>& test_names,const std:
     size_t tests_failed = 0;
     std::vector<std::string> failed_tests;
     for (const std::string &test_name : test_names) {
-        fs::path test_path =  m_source_dir + "\\" + test_name + ".txt";
+        fs::path test_path =  m_source_dir + "\\" + test_name + ".sn";
     
         std::cout << "Running test: " << test_path.filename().string() << "...\n";
         std::cout << "===========================\n";
@@ -134,7 +134,7 @@ void Tester::run_all_tests(const std::vector<std::string>& test_names,const std:
     std::cout << "\n\n\n";
 
     for (const std::string &test_error_name : test_error_names) {
-        fs::path test_path =  m_source_dir + "\\" + test_error_name + ".txt";
+        fs::path test_path =  m_source_dir + "\\" + test_error_name + ".sn";
     
         std::cout << "Running error test: " << test_path.filename().string() << "...\n";
 
