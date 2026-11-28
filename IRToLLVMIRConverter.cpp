@@ -223,6 +223,10 @@ void IRToLLVMIRConverter::create_llvm_function(IRBaseFunction* current_fn) {
 			m_module.get()
 		);
 
+		auto return_abi = classify_return_abi(current_fn->get_return_type());
+		if (return_abi.m_kind == Win64AbiKind::SRET)
+			llvm_function->addParamAttr(0, llvm::Attribute::getWithStructRetType(*m_context, return_abi.m_orig_type));
+		
 		m_llvm_functions.at(current_fn->get_index()) = llvm_function;
 		llvm_callee = llvm_function;
 	}
@@ -296,17 +300,18 @@ IRToLLVMIRConverter::IRToLLVMIRConverter(IRProgram* ir_program) : m_ir_program{ 
 	for (const auto& [name,vec_fn] : m_ir_program->get_external_functions())
 		counter += vec_fn.size();
 
-
+	  
 	m_llvm_functions.resize(counter);
 	m_function_callees.resize(counter);
 	int triples_count = 0;
 }
 
-llvm::orc::ThreadSafeModule IRToLLVMIRConverter::convert(bool verbose) {
+llvm::orc::ThreadSafeModule IRToLLVMIRConverter::convert(const llvm::DataLayout& data_layout , bool verbose) {
 	m_verbose = verbose;
 	m_module.reset();
 	m_context = std::make_unique<llvm::LLVMContext>();
 	m_module = std::make_unique<llvm::Module>("MyModule",*m_context);
+	m_module->setDataLayout(data_layout);
 
 	llvm::IRBuilder<> builder{ *m_context };
 	m_builder = &builder;
@@ -338,9 +343,8 @@ llvm::orc::ThreadSafeModule IRToLLVMIRConverter::convert(bool verbose) {
 	}
 
 	for (const auto& [name,functions] : m_ir_program->get_functions()) {
-		for (size_t i = 0; i < functions.size(); i++) {
+		for (size_t i = 0; i < functions.size(); i++)
 			convert_function(functions[i]);
-		}
 	}
 
 	if (llvm::verifyModule(*m_module, &llvm::errs()))
@@ -364,6 +368,82 @@ void print_llvm_type(llvm::Type * type) {
 	llvm::outs() << '\n';
 }
 
+llvm::AllocaInst* IRToLLVMIRConverter::create_entry_alloca(llvm::Type* ty, const char* name) {
+	llvm::IRBuilder<> temp_builder{ *m_context };
+	llvm::BasicBlock& entry = m_current_fn->getEntryBlock();
+	temp_builder.SetInsertPoint(&entry,entry.begin());
+	return temp_builder.CreateAlloca(ty,nullptr,name);
+}
+
+llvm::Type* IRToLLVMIRConverter::get_abi_type(size_t size) const {
+	if (size==1)
+		return llvm::Type::getInt8Ty(*m_context);
+	else if (size == 2)
+		return llvm::Type::getInt16Ty(*m_context);
+	else if (size == 4)
+		return llvm::Type::getInt32Ty(*m_context);
+	else
+		return llvm::Type::getInt64Ty(*m_context);
+}
+
+IRToLLVMIRConverter::Win64AbiType IRToLLVMIRConverter::classify_abi(const TypeRef& type, bool is_return) const {
+	if (type.is_reference()) {
+		llvm::Type* ptr = get_llvm_type(type);
+		return Win64AbiType{
+			Win64AbiKind::DIRECT,
+			ptr,
+			ptr,
+		};
+	}
+
+
+	TypeRef clean_type = type.remove_qualifiers();
+	if (clean_type.is_union() || clean_type.is_struct()) {
+
+		llvm::Type* orig_type = get_llvm_type(clean_type);
+		uint64_t size = m_module->getDataLayout().getTypeAllocSize(orig_type).getFixedValue();
+		if (size == 1 || size == 2 || size == 4 || size ==8) {
+			return Win64AbiType{
+				Win64AbiKind::COERC_INT,
+				get_abi_type(size),
+				orig_type,
+			};
+		}
+		else {
+			if (is_return) {
+				return Win64AbiType{
+					Win64AbiKind::SRET,
+					llvm::Type::getVoidTy(*m_context),
+					orig_type,
+				};
+			}
+			else {
+				return Win64AbiType{
+					Win64AbiKind::INDIRECT,
+					llvm::PointerType::get(*m_context,0),
+					orig_type,
+				};
+			}
+		}
+	}
+
+	llvm::Type* llvm_type = get_llvm_type(clean_type);
+	return Win64AbiType{
+		Win64AbiKind::DIRECT,
+		llvm_type,
+		llvm_type
+	};
+}
+
+IRToLLVMIRConverter::Win64AbiType IRToLLVMIRConverter::classify_param_abi(const TypeRef& type) const {
+	return classify_abi(type,false);
+}
+
+
+IRToLLVMIRConverter::Win64AbiType IRToLLVMIRConverter::classify_return_abi(const TypeRef& type) const {
+	return classify_abi(type,true);
+}
+
 llvm::Value* IRToLLVMIRConverter::expand_vector(llvm::Value* value,const TypeRef& type,size_t count,size_t result_count) {
 	if (!type.is_array())
 		return m_builder->CreateVectorSplat(result_count,value);
@@ -379,24 +459,39 @@ llvm::Value* IRToLLVMIRConverter::expand_vector(llvm::Value* value,const TypeRef
 }
 
 void IRToLLVMIRConverter::convert_function(IRFunction* current_fn) {
+	m_current_ir_fn = current_fn;
 	m_current_fn = m_llvm_functions.at(current_fn->get_index());
 	m_llvm_constants.assign(current_fn->get_constants().size(),nullptr);
 	m_variables.assign(current_fn->get_variables().size(), nullptr);
 	m_triple_values.assign(current_fn->get_triple_count(), nullptr);
+	auto return_abi = classify_return_abi(m_current_ir_fn->get_return_type());
+
+	m_current_sret_ptr = nullptr;
+	size_t argument_offset = 0;
+	if (return_abi.m_kind == Win64AbiKind::SRET) {
+		m_current_sret_ptr = m_current_fn->getArg(0);
+		argument_offset = 1;
+	}
 
 	create_llvm_basic_blocks(current_fn);
-
 	m_builder->SetInsertPoint(m_llvm_basic_blocks[0]);
 
 	const std::vector<IRVariable*> variables = current_fn->get_variables();
-	for (size_t i = 0; i < variables.size();i++) {
+	for (size_t i = 0; i < variables.size();i++)
 		m_variables[variables[i]->get_index()] = m_builder->CreateAlloca(get_llvm_type(variables[i]->get_data_type()), nullptr, variables[i]->get_variable_name());
-	}
 
 	const std::vector<IRVariable*> parameters = current_fn->get_parameters();
 	for (size_t i = 0; i < parameters.size();i++) {
-		llvm::Value* argument_r_value = m_current_fn->getArg(i);
-		m_builder->CreateStore(argument_r_value,m_variables[parameters[i]->get_index()]);
+		llvm::Value* argument_r_value = m_current_fn->getArg(i+argument_offset);
+		Win64AbiType abi_type = classify_param_abi(parameters[i]->get_data_type());
+		if (abi_type.m_kind==Win64AbiKind::DIRECT)
+			m_builder->CreateStore(argument_r_value,m_variables[parameters[i]->get_index()]);
+		else if (abi_type.m_kind == Win64AbiKind::COERC_INT)
+			m_builder->CreateAlignedStore(argument_r_value,m_variables[parameters[i]->get_index()],m_module->getDataLayout().getABITypeAlign(abi_type.m_orig_type));
+		else if (abi_type.m_kind == Win64AbiKind::INDIRECT) {
+			llvm::Value* loaded_value = m_builder->CreateLoad(abi_type.m_orig_type,argument_r_value);
+			m_builder->CreateStore(loaded_value,m_variables[parameters[i]->get_index()]);
+		}
 	}
 
 	auto constants = current_fn->get_constants();
@@ -529,7 +624,6 @@ void IRToLLVMIRConverter::convert_function(IRFunction* current_fn) {
 			}
 			case IROperation::ASSIGN: {
 				IRVariable* variable = triple->m_operands[0].get_variable();
-				// now it works with anything on the right side & included
 				llvm::Value* right_value = get_operand_value(triple->m_operands[1]);
 				llvm::Value* address = get_operand_address(variable);
 				m_builder->CreateStore(right_value,address);
@@ -564,10 +658,9 @@ void IRToLLVMIRConverter::convert_function(IRFunction* current_fn) {
 					m_triple_values[triple->get_global_index()] = m_builder->CreateBinOp(op_code, left_val, right_val);
 				}
 				else {
-					// for basic types
 					auto type = triple->get_data_type();
 					bool integer = type.is_integer();
-					// add method to handle opcode 
+
 					auto op_code = integer ? llvm::Instruction::BinaryOps::Add : llvm::Instruction::BinaryOps::FAdd;
 					if (triple->get_ir_operation() == IROperation::SUB)
 						op_code = integer ? llvm::Instruction::BinaryOps::Sub : llvm::Instruction::BinaryOps::FSub;
@@ -608,7 +701,6 @@ void IRToLLVMIRConverter::convert_function(IRFunction* current_fn) {
 				llvm::Value* src_value = get_operand_value(triple->m_operands[1]);
 				const TypeRef dst_type = triple->m_operands[0].get_data_type().remove_reference().remove_qualifiers();
 				const TypeRef src_type = triple->m_operands[1].get_data_type().remove_reference().remove_qualifiers();
-				// cast can be done on the entire array at the same time
 				
 				m_triple_values[triple->get_global_index()] = auto_cast(
 					src_value,
@@ -692,7 +784,6 @@ void IRToLLVMIRConverter::convert_function(IRFunction* current_fn) {
 					m_triple_values[triple->get_global_index()] = base_address;
 				else {
 					llvm::Type* struct_llvm_type = get_llvm_type(object_type);
-					// second argument is a member
 					IRMember* member = triple->m_operands[1].get_member();
 					size_t field_index = member->get_index();
 				
@@ -714,8 +805,23 @@ void IRToLLVMIRConverter::convert_function(IRFunction* current_fn) {
 				if (triple->m_operands.empty())
 					m_builder->CreateRetVoid();
 				else {
+					Win64AbiType return_abi = classify_return_abi(m_current_ir_fn->get_return_type());
 					llvm::Value* return_value = get_operand_value(triple->m_operands[0]);
-					m_builder->CreateRet(return_value);
+					if (return_abi.m_kind == Win64AbiKind::DIRECT)
+						m_builder->CreateRet(return_value);
+					else if (return_abi.m_kind == Win64AbiKind::COERC_INT) {
+						llvm::AllocaInst* alloca_inst = create_entry_alloca(return_abi.m_orig_type,"abi.return.tmp");
+						m_builder->CreateStore(return_value,alloca_inst);
+						llvm::Value* aligned_value = m_builder->CreateAlignedLoad(
+							return_abi.m_abi_type,alloca_inst,
+							m_module->getDataLayout().getABITypeAlign(return_abi.m_orig_type)
+						);
+						m_builder->CreateRet(aligned_value);
+					}
+					else {
+						m_builder->CreateStore(return_value,m_current_sret_ptr);
+						m_builder->CreateRetVoid();
+					}
 				}
 				break;
 			}
@@ -728,17 +834,54 @@ void IRToLLVMIRConverter::convert_function(IRFunction* current_fn) {
 
 				std::vector<llvm::Value*> args;
 				const std::vector<TypeRef> parameters = function->get_parameter_types();
+				Win64AbiType return_abi= classify_return_abi(function->get_return_type());
+								
+				llvm::AllocaInst* sret_tmp = nullptr;
+				if (return_abi.m_kind == Win64AbiKind::SRET) {
+					sret_tmp = create_entry_alloca(return_abi.m_orig_type,"sret.tmp");
+					args.push_back(sret_tmp);
+				}
 
 				for (size_t i = 0; i < parameters.size(); i++)
 				{
-					// in case of the reference we want an address 
 					if (parameters[i].is_reference())
 						args.push_back(get_operand_address(triple->m_operands[i+1]));
-					else
-						args.push_back(get_operand_value(triple->m_operands[i+1]));
+					else {
+						Win64AbiType param_abi = classify_param_abi(parameters[i]);
+						llvm::Value* arg_value = get_operand_value(triple->m_operands[i + 1]);
+						if (param_abi.m_kind == Win64AbiKind::DIRECT) {
+							args.push_back(arg_value);
+						}
+						else if (param_abi.m_kind == Win64AbiKind::COERC_INT) {
+							std::string tmp_name = std::format("param.{}.tmp", i + 1);
+							llvm::AllocaInst* tmp = create_entry_alloca(param_abi.m_orig_type,tmp_name.data());
+							m_builder->CreateStore(arg_value,tmp);
+							llvm::Value* loaded_value = m_builder->CreateAlignedLoad(param_abi.m_abi_type,tmp,m_module->getDataLayout().getABITypeAlign(param_abi.m_orig_type));
+							args.push_back(loaded_value);
+						}
+						else if (param_abi.m_kind == Win64AbiKind::INDIRECT) {
+							std::string tmp_name = std::format("param.{}.tmp", i + 1);
+							llvm::AllocaInst* tmp = create_entry_alloca(param_abi.m_orig_type, tmp_name.data());
+							m_builder->CreateStore(arg_value, tmp);
+							args.push_back(tmp);
+						}
+					}
 				}
 
-				m_triple_values[triple->get_global_index()] = m_builder->CreateCall(callee,args);
+				llvm::CallInst* call =  m_builder->CreateCall(callee,args);
+				if (return_abi.m_kind == Win64AbiKind::SRET) {
+					call->addParamAttr(0, llvm::Attribute::getWithStructRetType(*m_context, return_abi.m_orig_type));
+					m_triple_values[triple->get_global_index()] = m_builder->CreateLoad(return_abi.m_orig_type, sret_tmp);
+				}
+				else if (return_abi.m_kind == Win64AbiKind::COERC_INT) {
+					llvm::AllocaInst* tmp = create_entry_alloca(return_abi.m_orig_type, "abi.call.ret.tmp");
+					m_builder->CreateAlignedStore(call, tmp, m_module->getDataLayout().getABITypeAlign(return_abi.m_orig_type));
+					m_triple_values[triple->get_global_index()] = m_builder->CreateLoad(return_abi.m_orig_type, tmp);
+				}
+				else if (return_abi.m_kind == Win64AbiKind::DIRECT)
+					m_triple_values[triple->get_global_index()] = call;
+
+
 				break;
 			}
 			case IROperation::PRINT: {
@@ -1130,12 +1273,17 @@ void IRToLLVMIRConverter::convert_function(IRFunction* current_fn) {
 }
 
 llvm::FunctionType* IRToLLVMIRConverter::get_llvm_function_type(IRBaseFunction* base_fn) {
-	llvm::Type* return_type = get_llvm_type(base_fn->get_return_type());
+	auto return_abi = classify_return_abi(base_fn->get_return_type());
+	llvm::Type* return_type = return_abi.m_abi_type;
 	const std::vector<TypeRef> parameter_types = base_fn->get_parameter_types();
-	std::vector<llvm::Type*> llvm_parameter_types(parameter_types.size());
+	std::vector<llvm::Type*> llvm_parameter_types;
 
-	for (size_t i = 0; i < parameter_types.size();i++)
-		llvm_parameter_types[i] = get_llvm_type(parameter_types[i]);
+	if (return_abi.m_kind == Win64AbiKind::SRET)
+		llvm_parameter_types.push_back(llvm::PointerType::get(*m_context,0));
+
+	for (size_t i = 0; i < parameter_types.size(); i++)
+		llvm_parameter_types.push_back(classify_param_abi(parameter_types[i]).m_abi_type);
+
 
 	llvm::FunctionType* function_type = llvm::FunctionType::get(
 		return_type,

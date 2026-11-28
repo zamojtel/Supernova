@@ -95,13 +95,12 @@ void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
 	if (m_verbose) 
 		printer_new.print_ir_representation(m_ir_program);
 
-	auto llvm_module = ir_to_llvm_converter.convert(m_verbose);
 	auto jtmb = llvm::orc::JITTargetMachineBuilder::detectHost();
 	jtmb->setCodeGenOptLevel(llvm::CodeGenOptLevel::Aggressive);
 	auto target_machine = jtmb->createTargetMachine();
-	auto jit_result = llvm::orc::LLJITBuilder()
-		.setJITTargetMachineBuilder(std::move(*jtmb))
+	auto jit_result = llvm::orc::LLJITBuilder().setJITTargetMachineBuilder(std::move(*jtmb))
 		.create();
+
 
 	if (!jit_result) {
 		llvm::errs() << llvm::toString(jit_result.takeError()) << '\n';
@@ -109,6 +108,7 @@ void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
 	}
 
 	m_jit = std::move(*jit_result);
+	auto llvm_module = ir_to_llvm_converter.convert(m_jit->getDataLayout(),m_verbose);
 
 	bool invalid_module = llvm_module.withModuleDo(
 		[&](llvm::Module& module) {

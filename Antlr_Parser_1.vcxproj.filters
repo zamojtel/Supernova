@@ -1533,5 +1533,6 @@
     <Text Include="SourceTests\Benchmarks\convolve_2d.txt" />
     <Text Include="SourceTests\Benchmarks\biquad_cascade.txt" />
     <Text Include="SourceTests\Benchmarks\chroma_key.txt" />
+    <Text Include="SourceTests\win64_abi_tests.txt" />
   </ItemGroup>
 </Project>
