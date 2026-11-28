@@ -462,6 +462,178 @@ void supernova_jit_tests(const fs::path& source_file) {
 	assert(passed_value == 20);
 }
 
+void win64_abi_tests(const fs::path& source_file) {
+	struct S1 {
+		char a;
+	};
+	static_assert(sizeof(S1) == 1);
+
+	struct S2 {
+		char a;
+		char b;
+	};
+	static_assert(sizeof(S2) == 2);
+
+	struct S3 {
+		char a;
+		char b;
+		char c;
+	};
+	static_assert(sizeof(S3) == 3);
+
+	struct S4 {
+		int a;
+	};
+	static_assert(sizeof(S4) == 4);
+
+	struct Pad8 {
+		char a;
+		int b;
+	};
+	static_assert(sizeof(Pad8) == 8 && alignof(Pad8) == 4);
+
+	struct Point {
+		int x;
+		int y;
+	};
+	static_assert(sizeof(Point) == 8 && alignof(Point) == 4);
+
+	struct S12 {
+		int a;
+		int b;
+		int c;
+	};
+	static_assert(sizeof(S12) == 12);
+
+	struct Vec3 {
+		double x;
+		double y;
+		double z;
+	};
+	static_assert(sizeof(Vec3) == 24);
+
+	std::string source_code = read_entire_file(source_file);
+	SupernovaCompiler supernova{};
+	supernova.compile(source_code, false);
+
+	auto dtm = supernova.m_ir_program.get_dtm_manager();
+
+	const TypeRef type_s1 = dtm->get_struct("S1");
+	const TypeRef type_s2 = dtm->get_struct("S2");
+	const TypeRef type_s3 = dtm->get_struct("S3");
+	const TypeRef type_s4 = dtm->get_struct("S4");
+	const TypeRef type_pad8 = dtm->get_struct("Pad8");
+	const TypeRef type_point = dtm->get_struct("Point");
+	const TypeRef type_s12 = dtm->get_struct("S12");
+	const TypeRef type_vec3 = dtm->get_struct("Vec3");
+
+	const TypeRef ref_point = dtm->add_reference(type_point);
+	const TypeRef ref_vec3 = dtm->add_reference(type_vec3);
+
+	using FnTestS1 = S1(*)(S1);
+	std::vector<TypeRef> params_s1{ type_s1 };
+	auto test_s1 = supernova.get_function<FnTestS1>("test_s1", params_s1);
+	assert(test_s1 != nullptr);
+	assert(test_s1(S1{ 'a' }).a == 'z');
+	assert(test_s1(S1{ 'x' }).a == 'e');
+
+	using FnTestS2 = S2(*)(S2);
+	std::vector<TypeRef> params_s2{ type_s2 };
+	auto test_s2 = supernova.get_function<FnTestS2>("test_s2", params_s2);
+	assert(test_s2 != nullptr);
+	S2 s2_out = test_s2(S2{ 'L', 'R' });
+	assert(s2_out.a == 'R' && s2_out.b == 'L');
+
+	using FnTestS3 = S3(*)(S3);
+	std::vector<TypeRef> params_s3{ type_s3 };
+	auto test_s3 = supernova.get_function<FnTestS3>("test_s3", params_s3);
+	assert(test_s3 != nullptr);
+	S3 s3_in{ 'A', 'B', 'C' };
+	S3 s3_out = test_s3(s3_in);
+	assert(s3_out.a == 'B' && s3_out.b == 'C' && s3_out.c == 'A');
+	assert(s3_in.a == 'A' && s3_in.b == 'B' && s3_in.c == 'C');
+
+	using FnTestS4 = S4(*)(S4);
+	std::vector<TypeRef> params_s4{ type_s4 };
+	auto test_s4 = supernova.get_function<FnTestS4>("test_s4", params_s4);
+	assert(test_s4 != nullptr);
+	assert(test_s4(S4{ 21 }).a == 43);
+
+	using FnTestPad8 = Pad8(*)(Pad8);
+	std::vector<TypeRef> params_pad8{ type_pad8 };
+	auto test_pad8 = supernova.get_function<FnTestPad8>("test_pad8", params_pad8);
+	assert(test_pad8 != nullptr);
+	Pad8 pad_out1 = test_pad8(Pad8{ 'k', 42 });
+	assert(pad_out1.a == 'm' && pad_out1.b == 142);
+	Pad8 pad_out2 = test_pad8(Pad8{ 'q', -10 });
+	assert(pad_out2.a == 'e' && pad_out2.b == 90);
+
+	using FnAddPoint = Point(*)(Point, Point);
+	std::vector<TypeRef> params_add_point{ type_point, type_point };
+	auto add_point = supernova.get_function<FnAddPoint>("add_point", params_add_point);
+	assert(add_point != nullptr);
+	Point pt_sum = add_point(Point{ 10, -3 }, Point{ 25, 13 });
+	assert(pt_sum.x == 35 && pt_sum.y == 10);
+
+	using FnMutateS12 = S12(*)(S12);
+	std::vector<TypeRef> params_s12{ type_s12 };
+	auto mutate_s12 = supernova.get_function<FnMutateS12>("mutate_s12", params_s12);
+	assert(mutate_s12 != nullptr);
+	S12 s12_orig{ 7, 10, 20 };
+	S12 s12_out = mutate_s12(s12_orig);
+	assert(s12_out.a == 999 && s12_out.b == 20 && s12_out.c == 40);
+	assert(s12_orig.a == 7 && s12_orig.b == 10 && s12_orig.c == 20);
+
+	using FnAddVec3 = Vec3(*)(Vec3, Vec3);
+	std::vector<TypeRef> params_vec3_pair{ type_vec3, type_vec3 };
+	auto add_vec3 = supernova.get_function<FnAddVec3>("add_vec3", params_vec3_pair);
+	assert(add_vec3 != nullptr);
+	Vec3 v1{ 1.5, 2.5, 3.5 };
+	Vec3 v2{ 10.25, 20.5, 30.75 };
+	Vec3 v_sum = add_vec3(v1, v2);
+	assert(v_sum.x == 11.75 && v_sum.y == 23.0 && v_sum.z == 34.25);
+
+	using FnChainVec3 = Vec3(*)(Vec3, Vec3);
+	auto chain_vec3 = supernova.get_function<FnChainVec3>("chain_vec3", params_vec3_pair);
+	assert(chain_vec3 != nullptr);
+	Vec3 v_chain = chain_vec3(v1, v2);
+	assert(v_chain.x == 12.75 && v_chain.y == 23.0 && v_chain.z == 34.25);
+	assert(v1.x == 1.5 && v2.x == 10.25);
+
+	using FnCopyPointRef = Point(*)(Point&);
+	std::vector<TypeRef> params_ref_point{ ref_point };
+	auto copy_point_ref = supernova.get_function<FnCopyPointRef>("copy_point_ref", params_ref_point);
+	assert(copy_point_ref != nullptr);
+	Point p_ref_in{ 7, -11 };
+	Point p_copied = copy_point_ref(p_ref_in);
+	assert(p_copied.x == 7 && p_copied.y == -11);
+
+	using FnDoublePointRef = Point(*)(Point&);
+	auto double_point_ref = supernova.get_function<FnDoublePointRef>("double_point_ref", params_ref_point);
+	assert(double_point_ref != nullptr);
+	Point p_doubled = double_point_ref(p_ref_in);
+	assert(p_doubled.x == 14 && p_doubled.y == -22);
+	assert(p_ref_in.x == 7 && p_ref_in.y == -11);
+
+	using FnCopyVec3Ref = Vec3(*)(Vec3&);
+	std::vector<TypeRef> params_ref_vec3{ ref_vec3 };
+	auto copy_vec3_ref = supernova.get_function<FnCopyVec3Ref>("copy_vec3_ref", params_ref_vec3);
+	assert(copy_vec3_ref != nullptr);
+	Vec3 v_ref_in{ 4.5, -2.25, 8.0 };
+	Vec3 v_copied = copy_vec3_ref(v_ref_in);
+	assert(v_copied.x == 4.5 && v_copied.y == -2.25 && v_copied.z == 8.0);
+
+	using FnDoubleVec3Ref = Vec3(*)(Vec3&);
+	auto double_vec3_ref = supernova.get_function<FnDoubleVec3Ref>("double_vec3_ref", params_ref_vec3);
+	assert(double_vec3_ref != nullptr);
+	Vec3 v_doubled = double_vec3_ref(v_ref_in);
+	assert(v_doubled.x == 9.0 && v_doubled.y == -4.5 && v_doubled.z == 16.0);
+	assert(v_ref_in.x == 4.5 && v_ref_in.y == -2.25 && v_ref_in.z == 8.0);
+
+	std::cout << "[OK] All 13 Win64 ABI tests passed!" << std::endl;
+}
+
+
 void check_asserts() {
 	std::string line;
 	std::ifstream myfile("auto_assert_1.txt");
@@ -719,123 +891,121 @@ int main(int argc, char* argv[]) {
 	}
 
 	std::vector<std::string> test_names{
-		//"member_1",
-		//"member_access_1",
-		//"implicit_type_widening",
-		//"useless_statements_1",
-		//"implicit_unsigned_widening",
-		//"implicit_assignment_widening",
-		//"implicit_float_to_double",
-		//"implicit_reference_widening",
-		//"add_function_call",
-		//"many_blocks",
-		//"inline_expanding_1",
-		//"inline_function_1",
-		//"inline_recursive_call_1",
-		//"inline_reference_1",
-		//"inline_one_return_1",
-		//"inline_function_2",
-		//"recursion_limit_1",
-		//"unreachable_blk_1",
-		//"bitwise_operations_1",
-		//"constant_replacement_1",
-		//"post_incrementation_1",
-		//"post_incrementation_2",
-		//"pre_incrementation_1",
-		//"constant_conversion_1",
-		//"modulo_division",
-		//"return_promotion_1",
-		//"promotion_core_logic_1",
-		//"return_pointer_1",
-		//"character_1",
-		//"pointer_const_to_non_const_1",
-		//"left_bitwise_shift_1",
-		//"left_bitwise_shift_with_cast_1",
-		//"right_bitwise_shift_1",
-		//"logical_vs_arithmetical_shift_1",
-		//"add_function_call",
-		//"overload_4",
-		//"overloading_1",
-		//"overloading_2",
-		//"overloading_3",
-		//"overloading_single_argument_1",
-		//"overloading_single_argument_2",
-		//"overloading_multiple_arguments_1",
-		//"overloading_multiple_arguments_2",
-		//"string_1",
-		//"string_2",
-		//"string_5",
-		//"string_6",
-		//"string_7",
-		//"string_8",
-		//"string_10",
-		//"string_11",
-		//"address_of_3",
-		//"print_char_1",
-		//"array_to_pointer_1",
-		//"array_to_pointer_2",
-		//"array_3",
-		//"memcpy_1",
-		//"malloc_1",
-		//"member_point_1",
-		//"print_array_2",
-		//"member_access_jit_1",
-		//"struct_return_1",
-		//"struct_return_2",
-		//"struct_return_3",
-		//"table_return_1",
-		//"broadcasting_1",
-		//"simple_cast_1",
-		//"array_cast_1",
-		//"array_cast_2",
-		//"table_return_2",
-		//// -------- works --------------
-		////"domination_frontiers_1"
-		//// -------- broadcasting tests--------------
-		//"array_operation_1",
-		//"select_7",
-		//"select_8",
-		//"bool_value_1",
-		//"bool_value_2",
-		//"broadcasting_1",
-		//"broadcasting_2",
-		//"broadcasting_3",
-		//"broadcasting_4", // shorter vector than 7
-		//"broadcasting_5", // shorter vector than 9
-		//// ----------- select tests ------------------
-		//"basic_select_1",
-		//"basic_select_1_v2",
-		//"basic_select_1_v3",
-		//"basic_select_1_v4",
-		//"basic_select_4",
-		//"basic_select_5",
-		//"basic_select_2",
-		//"intermediate_select_1",
-		//"intermediate_select_2",
-		//"advanced_select_1"
-		//"jit_compiled_function_1",
-		//"jit_compiled_function_with_args_1",
-		//"reference_1"
-		//"supernova_tests"
-		// tablice przez wartość
-		//"array_passed_by_value_1",
-		//"struct_passed_by_value_1",
-		//"reference_2",
-		//"reference_3"
-		//"reference_4",
-		//"reference_5",
-		//"initialization_list_1",
-		//"initialization_list_2",
-		//"initialization_list_3",
-		//"initialization_list_4",
-		//"initialization_list_5",
+		"member_1",
+		"member_access_1",
+		"implicit_type_widening",
+		"useless_statements_1",
+		"implicit_unsigned_widening",
+		"implicit_assignment_widening",
+		"implicit_float_to_double",
+		"implicit_reference_widening",
+		"add_function_call",
+		"many_blocks",
+		"inline_expanding_1",
+		"inline_function_1",
+		"inline_recursive_call_1",
+		"inline_reference_1",
+		"inline_one_return_1",
+		"inline_function_2",
+		"recursion_limit_1",
+		"unreachable_blk_1",
+		"bitwise_operations_1",
+		"constant_replacement_1",
+		"post_incrementation_1",
+		"post_incrementation_2",
+		"pre_incrementation_1",
+		"constant_conversion_1",
+		"modulo_division",
+		"return_promotion_1",
+		"promotion_core_logic_1",
+		"return_pointer_1",
+		"character_1",
+		"pointer_const_to_non_const_1",
+		"left_bitwise_shift_1",
+		"left_bitwise_shift_with_cast_1",
+		"right_bitwise_shift_1",
+		"logical_vs_arithmetical_shift_1",
+		"add_function_call",
+		"overload_4",
+		"overloading_1",
+		"overloading_2",
+		"overloading_3",
+		"overloading_single_argument_1",
+		"overloading_single_argument_2",
+		"overloading_multiple_arguments_1",
+		"overloading_multiple_arguments_2",
+		"string_1",
+		"string_2",
+		"string_5",
+		"string_6",
+		"string_7",
+		"string_8",
+		"string_10",
+		"string_11",
+		"address_of_3",
+		"print_char_1",
+		"array_to_pointer_1",
+		"array_to_pointer_2",
+		"array_3",
+		"memcpy_1",
+		"malloc_1",
+		"member_point_1",
+		"print_array_2",
+		"member_access_jit_1",
+		"struct_return_1",
+		"struct_return_2",
+		"struct_return_3",
+		"table_return_1",
+		"broadcasting_1",
+		"simple_cast_1",
+		"array_cast_1",
+		"array_cast_2",
+		"table_return_2",
+		// -------- works --------------
+		//"domination_frontiers_1"
+		// -------- broadcasting tests--------------
+		"array_operation_1",
+		"select_7",
+		"select_8",
+		"bool_value_1",
+		"bool_value_2",
+		"broadcasting_1",
+		"broadcasting_2",
+		"broadcasting_3",
+		"broadcasting_4", // shorter vector than 7
+		"broadcasting_5", // shorter vector than 9
+		// ----------- select tests ------------------
+		"basic_select_1",
+		"basic_select_1_v2",
+		"basic_select_1_v3",
+		"basic_select_1_v4",
+		"basic_select_4",
+		"basic_select_5",
+		"basic_select_2",
+		"intermediate_select_1",
+		"intermediate_select_2",
+		"advanced_select_1",
+		"jit_compiled_function_1",
+		"jit_compiled_function_with_args_1",
+		"reference_1",
+		"supernova_tests",
+		"array_passed_by_value_1",
+		"struct_passed_by_value_1",
+		"reference_2",
+		"reference_3",
+		"reference_5",
+		"initialization_list_1",
+		"initialization_list_2",
+		"initialization_list_3",
+		"initialization_list_4",
+		"initialization_list_5",
 		"initialization_list_6",
-		"initialization_list_7"
-		//"domination_frontiers_1",
-		//"domination_frontiers_2",
-		//"domination_frontiers_3",
-		//"domination_frontiers_4",
-		//"domination_frontiers_simple_test_1"
+		"initialization_list_7",
+		"domination_frontiers_1",
+		"domination_frontiers_2",
+		"domination_frontiers_3",
+		"domination_frontiers_4",
+		"domination_frontiers_simple_test_1"
 	};
 
 	std::vector<std::string> jit_test{
@@ -884,6 +1054,7 @@ int main(int argc, char* argv[]) {
 		//"potential_error_1"
 		//"pointer_to_reference_error_1",
 		//"table_of_references_error_1"
+		//"reference_4",
 	};
 
 	PrintMessageCollector print_message_collector;
@@ -902,11 +1073,11 @@ int main(int argc, char* argv[]) {
 		TestMode::JIT_OUTPUT
 	);
 
-	//interpreter_tester.run_all_tests(test_names, {});
-	//jit_tester.run_all_tests(test_names, {});
+	interpreter_tester.run_all_tests(test_names, {});
+	jit_tester.run_all_tests(test_names, {});
 	SupernovaCompiler supernova_compiler;
-	//supernova_jit_tests(tests_path / "supernova_tests.txt");
-	//Stopwatch stopwatch;
+	supernova_jit_tests(tests_path / "supernova_tests.txt");
+	win64_abi_tests(tests_path/ "win64_abi_tests.txt");
 
 	BenchmarkSuite benchmark;
 	benchmark.run_all(tests_path, "benchmark_results.csv");

@@ -312,7 +312,6 @@ bool Tester::run_single_test(const fs::path& source_file, const fs::path& expect
         ir_program.sort_blocks();
         printer_new.print_ir_representation(ir_program);
 
-        auto llvm_module = ir_to_llvm_converter.convert();
         auto jtmb = llvm::orc::JITTargetMachineBuilder::detectHost();
         jtmb->setCodeGenOptLevel(llvm::CodeGenOptLevel::Aggressive);
         auto target_machine = jtmb->createTargetMachine();
@@ -325,6 +324,7 @@ bool Tester::run_single_test(const fs::path& source_file, const fs::path& expect
 
 
         std::unique_ptr<llvm::orc::LLJIT> jit = std::move(*jit_result);
+        auto llvm_module = ir_to_llvm_converter.convert(jit->getDataLayout(), false);
         
         bool invalid_module = llvm_module.withModuleDo(
             [&](llvm::Module& module) {

@@ -1,0 +1,128 @@
+struct S1 {
+    char a;
+};
+
+struct S2 {
+    char a;
+    char b;
+};
+
+struct S3 {
+    char a;
+    char b;
+    char c;
+};
+
+struct S4 {
+    int a;
+};
+
+struct Pad8 {
+    char a;
+    int b;
+};
+
+struct Point {
+    int x;
+    int y;
+};
+
+struct S12 {
+    int a;
+    int b;
+    int c;
+};
+
+struct Vec3 {
+    double x;
+    double y;
+    double z;
+};
+
+S1 test_s1(S1 s) {
+    S1 out;
+    if (s.a == 'a') {
+        out.a = 'z';
+    } else {
+        out.a = 'e';
+    }
+    return out;
+}
+
+S2 test_s2(S2 s) {
+    S2 out;
+    out.a = s.b;
+    out.b = s.a;
+    return out;
+}
+
+S3 test_s3(S3 s) {
+    S3 out;
+    out.a = s.b;
+    out.b = s.c;
+    out.c = s.a;
+    return out;
+}
+
+S4 test_s4(S4 s) {
+    S4 out;
+    out.a = s.a * 2 + 1;
+    return out;
+}
+
+Pad8 test_pad8(Pad8 p) {
+    Pad8 out;
+    if (p.a == 'k') {
+        out.a = 'm';
+    } else {
+        out.a = 'e';
+    }
+    out.b = p.b + 100;
+    return out;
+}
+
+Point add_point(Point a, Point b) {
+    Point out;
+    out.x = a.x + b.x;
+    out.y = a.y + b.y;
+    return out;
+}
+
+S12 mutate_s12(S12 s) {
+    S12 out;
+    s.a = 999;
+    out.a = s.a;
+    out.b = s.b + 10;
+    out.c = s.c + 20;
+    return out;
+}
+
+Vec3 add_vec3(Vec3 a, Vec3 b) {
+    Vec3 out;
+    out.x = a.x + b.x;
+    out.y = a.y + b.y;
+    out.z = a.z + b.z;
+    return out;
+}
+
+Vec3 chain_vec3(Vec3 a, Vec3 b) {
+    Vec3 out = add_vec3(a, b);
+    out.x = out.x + 1.0;
+    return out;
+}
+
+Point copy_point_ref(Point& p) {
+    return p;
+}
+
+Point double_point_ref(Point& p) {
+    return add_point(p, p);
+}
+
+Vec3 copy_vec3_ref(Vec3& v) {
+    return v;
+}
+
+Vec3 double_vec3_ref(Vec3& v) {
+    return add_vec3(v, v);
+}

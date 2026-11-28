@@ -1029,6 +1029,7 @@
     <Text Include="SourceTests\union_jit_1.txt" />
     <Text Include="SourceTests\unreachable_blk_1.txt" />
     <Text Include="SourceTests\useless_statements_1.txt" />
+    <Text Include="SourceTests\win64_abi_tests.txt" />
     <Text Include="ss_1.txt" />
     <Text Include="ss_2.txt" />
     <Text Include="ss_3.txt" />
