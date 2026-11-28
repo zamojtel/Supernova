@@ -11,7 +11,7 @@
 #include "IRIncludes.cpp"
 
 #include "IRToLLVMIRConverter.cpp"
-
+#include "TreePrinter.cpp"
 #include "AbstractSyntaxTreeNode.cpp"
 #include "ConstantValue.cpp"
 #include "Tester.cpp"

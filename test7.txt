@@ -1,5 +1,0 @@
-
-uint32 x;
-x = (uint32) 123;
-
-return x;

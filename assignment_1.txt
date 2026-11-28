@@ -1,8 +1,0 @@
-
-
-int main(){
-	int x = 10;
-	int y = 23;
-	bool expr = ( x < y ) || ( y < x );
-	return 0;
-}

@@ -1,5 +1,0 @@
-
-void func(){
-	int x = 123;
-	return 22;
-}

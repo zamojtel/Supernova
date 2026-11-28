@@ -1,5 +1,0 @@
-
-float x;
-x = 123.33;
-int z;
-z = reinterpret_cast<int>(x);
