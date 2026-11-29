@@ -1,7 +1,0 @@
-
-class IRArgument {
-private:
-
-public:
-
-};

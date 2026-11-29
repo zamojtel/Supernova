@@ -1,8 +1,0 @@
-
-int main(){
-	int x = 123;
-	while(x<1235){
-		x=x+1;
-	}
-	return 123;
-}

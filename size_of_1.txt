@@ -1,7 +1,0 @@
-
-
-int main(){
-	uint64 size = sizeof(int);
-
-	return 0;
-}

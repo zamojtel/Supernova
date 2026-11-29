@@ -159,909 +159,653 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="AbstractSyntaxTree.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="AbstractSyntaxTreeNode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ast\AbstractSyntaxTreeNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="ArrayIterator.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="ASTConverter.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ast\TreePrinter.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="ASTConvIncludes.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\benchmarks\BenchmarkAlgorithms.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="BenchmarkAlgorithms.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\benchmarks\Benchmarker.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Benchmarker.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\benchmarks\BenchmarkSuite.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="BenchmarkSuite.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\benchmarks\Biquad.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Biquad.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\benchmarks\ClangAOTBenchmarks.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="ClangAOTBenchmarks.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\benchmarks\RandomNumberGenerator.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="ErrorTraits.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\benchmarks\Stopwatch.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRBaseFunction.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\benchmarks\Test1.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRExternalFunction.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\benchmarks\Test2.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="FunctionReturnChecker.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\benchmarks\Test3.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Interpreter.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\benchmarks\Test4.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRArrayNode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\codegen\IRToLLVMIRConverter.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRBasicTypeNode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\compiler\StringLiteralPool.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRCoder.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\compiler\StringRef.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="ConstantValue.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\compiler\StringStorage.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="ErrorIncludes.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\compiler\SupernovaCompiler.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Includes.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\frontend\ASTConverter.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRArgument.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\frontend\ASTConvIncludes.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRBasicBlock.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\frontend\ErrorTraits.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRChecker.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\frontend\Layer.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRCompositeTypeNode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\frontend\OverloadMatch.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRConstant.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\frontend\OverloadResolver.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRDataTypeManager.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\frontend\SymbolTable.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRDataTypeNode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarBaseListener.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRDataTypeTraits.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarLexer.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRError.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarListener.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRErrorCollector.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarParser.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRErrorTypeNode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\grammar\generated\GrammarBaseListener.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRIncludes.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\grammar\generated\GrammarLexer.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRInliner.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\grammar\generated\GrammarListener.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRInterpreterForTests.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\grammar\generated\GrammarParser.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRMember.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\Includes.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRNullptrNode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\ArrayIterator.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IROperand.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\ConstantValue.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IROperationExecutor.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\FunctionReturnChecker.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IROptimizer.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\Interpreter.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRPointerNode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRArrayNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRPrinter.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRBaseFunction.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRFunction.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRBasicBlock.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRProgram.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRBasicTypeNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRQualifiersNode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRChecker.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRReferenceNode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRCoder.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRStruct.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRCompositeTypeNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRToLLVMIRConverter.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRConstant.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRTriple.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRDataTypeManager.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRUnion.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRDataTypeNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRUnreachableBlockFinder.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRDataTypeTraits.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRUsedObject.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRError.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRUseSite.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRErrorCollector.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRVariable.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRErrorTypeNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Layer.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRExternalFunction.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="ListNode.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRFunction.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="IRStackFrame.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRIncludes.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="OverloadMatch.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRInliner.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="OverloadResolver.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRInterpreterForTests.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="PrintMessageCollector.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRInvalidTypeConstructionException.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="RandomNumberGenerator.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRMember.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Stopwatch.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRNullptrNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="StringLiteralPool.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IROperand.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="StringRef.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IROperationExecutor.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="StringStorage.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IROptimizer.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="StringTests\StringTests.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRPointerNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="SupernovaCompiler.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRPrinter.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="SymbolTable.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRProgram.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Test1.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRQualifiersNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Test2.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRReferenceNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Test3.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRStackFrame.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Test4.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRStruct.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Tester.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRTriple.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="TreePrinter.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRUnion.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="TypeRef.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRUnreachableBlockFinder.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="UselessControlFlowEliminator.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRUsedObject.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClInclude Include="AbstractSyntaxTreeNode.h" />
-    <ClCompile Include="DataType.h" />
-    <ClInclude Include="AddressOfNode.h" />
-    <ClInclude Include="AndNode.h" />
-    <ClInclude Include="ArrayAccessNode.h" />
-    <ClInclude Include="ArrayIterator.h" />
-    <ClInclude Include="ArrayKeyHasher.h" />
-    <ClInclude Include="ArrayNode.h" />
-    <ClInclude Include="AssertNode.h" />
-    <ClInclude Include="ASTConverterError.h" />
-    <ClInclude Include="BenchmarkAlgorithms.h" />
-    <ClInclude Include="Benchmarker.h" />
-    <ClInclude Include="BenchmarkSuite.h" />
-    <ClInclude Include="BinaryOperatorNode.h" />
-    <ClInclude Include="ASTConverter.h" />
-    <ClInclude Include="ASTConvIncludes.h" />
-    <ClInclude Include="Biquad.h" />
-    <ClInclude Include="BitwiseNotNode.h" />
-    <ClInclude Include="BlockNode.h" />
-    <ClInclude Include="BooleanNotNode.h" />
-    <ClInclude Include="BreakNode.h" />
-    <ClInclude Include="CandidateComparison.h" />
-    <ClInclude Include="CastNode.h" />
-    <ClInclude Include="CharLiteralNode.h" />
-    <ClInclude Include="CompositeNode.h" />
-    <ClInclude Include="ContinueNode.h" />
-    <ClInclude Include="DataTypeNode.h" />
-    <ClInclude Include="DeclarationListItemNode.h" />
-    <ClInclude Include="DecrementationNode.h" />
-    <ClInclude Include="DereferenceNode.h" />
-    <ClInclude Include="DoWhileNode.h" />
-    <ClInclude Include="ErrorTraits.h" />
-    <ClInclude Include="FunctionNames.h" />
-    <ClInclude Include="IRBaseFunction.h" />
-    <ClInclude Include="IRExternalFunction.h" />
-    <ClInclude Include="ForNode.h" />
-    <ClInclude Include="FreeNode.h" />
-    <ClInclude Include="FunctionReturnChecker.h" />
-    <ClInclude Include="IRNullptrNode.h" />
-    <ClInclude Include="IROperationExecutor.h" />
-    <ClInclude Include="IROptimizer.h" />
-    <ClInclude Include="IRUnreachableBlockFinder.h" />
-    <ClInclude Include="IncrementationNode.h" />
-    <ClInclude Include="Interpreter.h" />
-    <ClInclude Include="IRArrayNode.h" />
-    <ClInclude Include="IRBasicTypeNode.h" />
-    <ClInclude Include="IRCoder.h" />
-    <ClInclude Include="ConstantValue.h" />
-    <ClInclude Include="FunctionCallNode.h" />
-    <ClInclude Include="FunctionDefNode.h" />
-    <ClInclude Include="IRArgument.h" />
-    <ClInclude Include="IRCheckerListener.h" />
-    <ClInclude Include="DeclarationNode.h" />
-    <ClCompile Include="GeneratedCLikeLanguage\GrammarBaseListener.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRUseSite.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="GeneratedCLikeLanguage\GrammarLexer.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\IRVariable.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="GeneratedCLikeLanguage\GrammarListener.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\TypeRef.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="GeneratedCLikeLanguage\GrammarParser.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\ir\UselessControlFlowEliminator.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Generated\ExprBaseListener.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\testing\PrintMessageCollector.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Generated\ExprLexer.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\testing\StringTests.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Generated\ExprListener.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    <ClCompile Include="src\testing\Tester.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Generated\ExprParser.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    <ClCompile Include="src\testing\TestSuites.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="main.cpp" />
-    <ClInclude Include="Error.h" />
-    <ClInclude Include="ErrorIncludes.h" />
-    <ClInclude Include="ErrorList.h" />
-    <ClInclude Include="ASTConverterListener.h" />
-    <ClInclude Include="ErrorType.h" />
-    <ClInclude Include="IfNode.h" />
-    <ClInclude Include="IRBasicBlock.h" />
-    <ClInclude Include="IRChecker.h" />
-    <ClInclude Include="IRCompositeTypeNode.h" />
-    <ClInclude Include="IRConstant.h" />
-    <ClInclude Include="IRBasicType.h" />
-    <ClInclude Include="IRDataTypeManager.h" />
-    <ClInclude Include="IRDataTypeNode.h" />
-    <ClInclude Include="IRDataTypeNodeType.h" />
-    <ClInclude Include="IRDataTypeTraits.h" />
-    <ClInclude Include="IRError.h" />
-    <ClInclude Include="IRErrorCollector.h" />
-    <ClInclude Include="IRErrorTypeNode.h" />
-    <ClInclude Include="IRGlobalVariable.h" />
-    <ClInclude Include="IRIncludes.h" />
-    <ClInclude Include="IRInliner.h" />
-    <ClInclude Include="IRInterpreterForTests.h" />
-    <ClInclude Include="IRInterpreterListener.h" />
-    <ClInclude Include="IRLocalVariable.h" />
-    <ClInclude Include="IRMember.h" />
-    <ClInclude Include="IROperation.h" />
-    <ClInclude Include="IROperand.h" />
-    <ClInclude Include="IROperandType.h" />
-    <ClInclude Include="IRPointerNode.h" />
-    <ClInclude Include="IRPrint.h" />
-    <ClInclude Include="IRPrinter.h" />
-    <ClInclude Include="IRFunction.h" />
-    <ClInclude Include="IRProgram.h" />
-    <ClInclude Include="IRQualifiersNode.h" />
-    <ClInclude Include="IRReferenceNode.h" />
-    <ClInclude Include="IRStruct.h" />
-    <ClInclude Include="IRToLLVMIRConverter.h" />
-    <ClInclude Include="IRToLLVMIRIncludes.h" />
-    <ClInclude Include="IRUnion.h" />
-    <ClInclude Include="IRUsedObject.h" />
-    <ClInclude Include="IRUseSite.h" />
-    <ClInclude Include="IRVariable.h" />
-    <ClInclude Include="FunctionParameterNode.h" />
-    <ClInclude Include="Layer.h" />
-    <ClInclude Include="MallocNode.h" />
-    <ClInclude Include="MemberAccessNode.h" />
-    <ClInclude Include="MemberDeclarationNode.h" />
-    <ClInclude Include="MemcpyNode.h" />
-    <ClInclude Include="NamedInitializationListNode.h" />
-    <ClInclude Include="NamedListElementNode.h" />
-    <ClInclude Include="OrNode.h" />
-    <ClInclude Include="OverloadMatch.h" />
-    <ClInclude Include="OverloadResolver.h" />
-    <ClInclude Include="PointerNode.h" />
-    <ClInclude Include="PrintListener.h" />
-    <ClInclude Include="PrintMessageCollector.h" />
-    <ClInclude Include="PrintNode.h" />
-    <ClInclude Include="ProgNode.h" />
-    <ClInclude Include="QualifierNode.h" />
-    <ClInclude Include="ReferenceNode.h" />
-    <ClInclude Include="ReferencePtr.h" />
-    <ClInclude Include="ReinterpretNode.h" />
-    <ClInclude Include="SelectNode.h" />
-    <ClInclude Include="SizeOfNode.h" />
-    <ClInclude Include="IRStackFrame.h" />
-    <ClInclude Include="SourceTests\constant_replacement_1.txt" />
-    <ClInclude Include="Stopwatch.h" />
-    <ClInclude Include="StringLayout.h" />
-    <ClInclude Include="StringLiteralNode.h" />
-    <ClInclude Include="StringLiteralPool.h" />
-    <ClInclude Include="StringRef.h" />
-    <ClInclude Include="StringStorage.h" />
-    <ClInclude Include="StringTests\StringTests.h" />
-    <ClInclude Include="StructNode.h" />
-    <ClInclude Include="SupernovaCompiler.h" />
-    <ClInclude Include="SymbolTable.h" />
-    <ClInclude Include="Test1.h" />
-    <ClInclude Include="Test2.h" />
-    <ClInclude Include="Test3.h" />
-    <ClInclude Include="Test4.h" />
-    <ClInclude Include="Tester.h" />
-    <ClInclude Include="TreePrinter.h" />
-    <ClInclude Include="IRTriple.h" />
-    <ClInclude Include="TypeModifierNode.h" />
-    <ClInclude Include="TypeRef.h" />
-    <ClInclude Include="UnaryMinusNode.h" />
-    <ClInclude Include="UnionNode.h" />
-    <ClInclude Include="UnnamedInitializationListNode.h" />
-    <ClInclude Include="UselessControlFlowEliminator.h" />
-    <ClInclude Include="RandomNumberGenerator.h" />
-    <ClInclude Include="WhileNode.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include=".gitignore" />
-    <None Include="Expr.g4" />
-    <None Include="GeneratedCLikeLanguage\Grammar.interp" />
-    <None Include="GeneratedCLikeLanguage\Grammar.tokens" />
-    <None Include="GeneratedCLikeLanguage\GrammarLexer.interp" />
-    <None Include="GeneratedCLikeLanguage\GrammarLexer.tokens" />
-    <None Include="Generated\Expr.interp" />
-    <None Include="Generated\Expr.tokens" />
-    <None Include="Generated\ExprLexer.interp" />
-    <None Include="Generated\ExprLexer.tokens" />
-    <None Include="Grammar.g4" />
-    <None Include="SourceTestsJIT\functions.sn" />
+    <ClInclude Include="src\ast\AbstractSyntaxTreeNode.h" />
+    <ClInclude Include="src\ast\AddressOfNode.h" />
+    <ClInclude Include="src\ast\AndNode.h" />
+    <ClInclude Include="src\ast\ArrayAccessNode.h" />
+    <ClInclude Include="src\ast\ArrayNode.h" />
+    <ClInclude Include="src\ast\AssertNode.h" />
+    <ClInclude Include="src\ast\AssignmentNode.h" />
+    <ClInclude Include="src\ast\BasicTypeNode.h" />
+    <ClInclude Include="src\ast\BinaryOperatorNode.h" />
+    <ClInclude Include="src\ast\BitwiseNotNode.h" />
+    <ClInclude Include="src\ast\BlockNode.h" />
+    <ClInclude Include="src\ast\BooleanNotNode.h" />
+    <ClInclude Include="src\ast\BreakNode.h" />
+    <ClInclude Include="src\ast\CastNode.h" />
+    <ClInclude Include="src\ast\CharLiteralNode.h" />
+    <ClInclude Include="src\ast\CompositeNode.h" />
+    <ClInclude Include="src\ast\ConstantNode.h" />
+    <ClInclude Include="src\ast\ContinueNode.h" />
+    <ClInclude Include="src\ast\DataTypeNode.h" />
+    <ClInclude Include="src\ast\DeclarationListItemNode.h" />
+    <ClInclude Include="src\ast\DeclarationNode.h" />
+    <ClInclude Include="src\ast\DecrementationNode.h" />
+    <ClInclude Include="src\ast\DereferenceNode.h" />
+    <ClInclude Include="src\ast\DoWhileNode.h" />
+    <ClInclude Include="src\ast\ForNode.h" />
+    <ClInclude Include="src\ast\FreeNode.h" />
+    <ClInclude Include="src\ast\FunctionCallNode.h" />
+    <ClInclude Include="src\ast\FunctionDefNode.h" />
+    <ClInclude Include="src\ast\FunctionNode.h" />
+    <ClInclude Include="src\ast\FunctionParameterNode.h" />
+    <ClInclude Include="src\ast\IdentifierNode.h" />
+    <ClInclude Include="src\ast\IfNode.h" />
+    <ClInclude Include="src\ast\IncrementationNode.h" />
+    <ClInclude Include="src\ast\ListNode.h" />
+    <ClInclude Include="src\ast\MallocNode.h" />
+    <ClInclude Include="src\ast\MemberAccessNode.h" />
+    <ClInclude Include="src\ast\MemberDeclarationNode.h" />
+    <ClInclude Include="src\ast\MemcpyNode.h" />
+    <ClInclude Include="src\ast\NamedInitializationListNode.h" />
+    <ClInclude Include="src\ast\NamedListElementNode.h" />
+    <ClInclude Include="src\ast\OperationType.h" />
+    <ClInclude Include="src\ast\OrNode.h" />
+    <ClInclude Include="src\ast\ParserHelper.h" />
+    <ClInclude Include="src\ast\PointerNode.h" />
+    <ClInclude Include="src\ast\PrintNode.h" />
+    <ClInclude Include="src\ast\PrintTypeNode.h" />
+    <ClInclude Include="src\ast\ProgNode.h" />
+    <ClInclude Include="src\ast\QualifierNode.h" />
+    <ClInclude Include="src\ast\ReferenceNode.h" />
+    <ClInclude Include="src\ast\ReinterpretNode.h" />
+    <ClInclude Include="src\ast\ReturnNode.h" />
+    <ClInclude Include="src\ast\SelectNode.h" />
+    <ClInclude Include="src\ast\SizeOfNode.h" />
+    <ClInclude Include="src\ast\StatementNode.h" />
+    <ClInclude Include="src\ast\StringLiteralNode.h" />
+    <ClInclude Include="src\ast\StructNode.h" />
+    <ClInclude Include="src\ast\TreeNodeType.h" />
+    <ClInclude Include="src\ast\TreePrinter.h" />
+    <ClInclude Include="src\ast\TypeModifierNode.h" />
+    <ClInclude Include="src\ast\UnaryMinusNode.h" />
+    <ClInclude Include="src\ast\UnionNode.h" />
+    <ClInclude Include="src\ast\UnnamedInitializationListNode.h" />
+    <ClInclude Include="src\ast\WhileNode.h" />
+    <ClInclude Include="src\benchmarks\BenchmarkAlgorithms.h" />
+    <ClInclude Include="src\benchmarks\Benchmarker.h" />
+    <ClInclude Include="src\benchmarks\BenchmarkSuite.h" />
+    <ClInclude Include="src\benchmarks\Biquad.h" />
+    <ClInclude Include="src\benchmarks\RandomNumberGenerator.h" />
+    <ClInclude Include="src\benchmarks\Stopwatch.h" />
+    <ClInclude Include="src\benchmarks\Test1.h" />
+    <ClInclude Include="src\benchmarks\Test2.h" />
+    <ClInclude Include="src\benchmarks\Test3.h" />
+    <ClInclude Include="src\benchmarks\Test4.h" />
+    <ClInclude Include="src\codegen\IRToLLVMIRConverter.h" />
+    <ClInclude Include="src\codegen\IRToLLVMIRIncludes.h" />
+    <ClInclude Include="src\compiler\DataType.h" />
+    <ClInclude Include="src\compiler\FunctionNames.h" />
+    <ClInclude Include="src\compiler\ReferencePtr.h" />
+    <ClInclude Include="src\compiler\StringLayout.h" />
+    <ClInclude Include="src\compiler\StringLiteralPool.h" />
+    <ClInclude Include="src\compiler\StringRef.h" />
+    <ClInclude Include="src\compiler\StringStorage.h" />
+    <ClInclude Include="src\compiler\SupernovaCompiler.h" />
+    <ClInclude Include="src\frontend\ASTConverter.h" />
+    <ClInclude Include="src\frontend\ASTConverterError.h" />
+    <ClInclude Include="src\frontend\ASTConverterListener.h" />
+    <ClInclude Include="src\frontend\ASTConvIncludes.h" />
+    <ClInclude Include="src\frontend\CandidateComparison.h" />
+    <ClInclude Include="src\frontend\Error.h" />
+    <ClInclude Include="src\frontend\ErrorList.h" />
+    <ClInclude Include="src\frontend\ErrorTraits.h" />
+    <ClInclude Include="src\frontend\ErrorType.h" />
+    <ClInclude Include="src\frontend\Layer.h" />
+    <ClInclude Include="src\frontend\OverloadMatch.h" />
+    <ClInclude Include="src\frontend\OverloadResolver.h" />
+    <ClInclude Include="src\frontend\SymbolTable.h" />
+    <ClInclude Include="src\grammar\generated\Grammar.g4\GrammarBaseListener.h" />
+    <ClInclude Include="src\grammar\generated\Grammar.g4\GrammarLexer.h" />
+    <ClInclude Include="src\grammar\generated\Grammar.g4\GrammarListener.h" />
+    <ClInclude Include="src\grammar\generated\Grammar.g4\GrammarParser.h" />
+    <ClInclude Include="src\grammar\generated\GrammarBaseListener.h" />
+    <ClInclude Include="src\grammar\generated\GrammarLexer.h" />
+    <ClInclude Include="src\grammar\generated\GrammarListener.h" />
+    <ClInclude Include="src\grammar\generated\GrammarParser.h" />
+    <ClInclude Include="src\Includes.h" />
+    <ClInclude Include="src\ir\ArrayIterator.h" />
+    <ClInclude Include="src\ir\ConstantValue.h" />
+    <ClInclude Include="src\ir\FunctionReturnChecker.h" />
+    <ClInclude Include="src\ir\Interpreter.h" />
+    <ClInclude Include="src\ir\IRArrayNode.h" />
+    <ClInclude Include="src\ir\IRBaseFunction.h" />
+    <ClInclude Include="src\ir\IRBasicBlock.h" />
+    <ClInclude Include="src\ir\IRBasicType.h" />
+    <ClInclude Include="src\ir\IRBasicTypeNode.h" />
+    <ClInclude Include="src\ir\IRChecker.h" />
+    <ClInclude Include="src\ir\IRCheckerListener.h" />
+    <ClInclude Include="src\ir\IRCoder.h" />
+    <ClInclude Include="src\ir\IRCompositeTypeNode.h" />
+    <ClInclude Include="src\ir\IRConstant.h" />
+    <ClInclude Include="src\ir\IRDataTypeManager.h" />
+    <ClInclude Include="src\ir\IRDataTypeNode.h" />
+    <ClInclude Include="src\ir\IRDataTypeNodeType.h" />
+    <ClInclude Include="src\ir\IRDataTypeTraits.h" />
+    <ClInclude Include="src\ir\IRError.h" />
+    <ClInclude Include="src\ir\IRErrorCollector.h" />
+    <ClInclude Include="src\ir\IRErrorTypeNode.h" />
+    <ClInclude Include="src\ir\IRExternalFunction.h" />
+    <ClInclude Include="src\ir\IRFunction.h" />
+    <ClInclude Include="src\ir\IRGlobalVariable.h" />
+    <ClInclude Include="src\ir\IRIncludes.h" />
+    <ClInclude Include="src\ir\IRInliner.h" />
+    <ClInclude Include="src\ir\IRInterpreterForTests.h" />
+    <ClInclude Include="src\ir\IRInterpreterListener.h" />
+    <ClInclude Include="src\ir\IRInvalidTypeConstructionException.h" />
+    <ClInclude Include="src\ir\IRLocalVariable.h" />
+    <ClInclude Include="src\ir\IRMember.h" />
+    <ClInclude Include="src\ir\IRNullptrNode.h" />
+    <ClInclude Include="src\ir\IROperand.h" />
+    <ClInclude Include="src\ir\IROperandType.h" />
+    <ClInclude Include="src\ir\IROperation.h" />
+    <ClInclude Include="src\ir\IROperationExecutor.h" />
+    <ClInclude Include="src\ir\IROptimizer.h" />
+    <ClInclude Include="src\ir\IRPointerNode.h" />
+    <ClInclude Include="src\ir\IRPrinter.h" />
+    <ClInclude Include="src\ir\IRProgram.h" />
+    <ClInclude Include="src\ir\IRQualifiersNode.h" />
+    <ClInclude Include="src\ir\IRReferenceNode.h" />
+    <ClInclude Include="src\ir\IRStackFrame.h" />
+    <ClInclude Include="src\ir\IRStruct.h" />
+    <ClInclude Include="src\ir\IRTriple.h" />
+    <ClInclude Include="src\ir\IRUnion.h" />
+    <ClInclude Include="src\ir\IRUnreachableBlockFinder.h" />
+    <ClInclude Include="src\ir\IRUsedObject.h" />
+    <ClInclude Include="src\ir\IRUseSite.h" />
+    <ClInclude Include="src\ir\IRVariable.h" />
+    <ClInclude Include="src\ir\TypeRef.h" />
+    <ClInclude Include="src\ir\UselessControlFlowEliminator.h" />
+    <ClInclude Include="src\testing\PrintListener.h" />
+    <ClInclude Include="src\testing\PrintMessageCollector.h" />
+    <ClInclude Include="src\testing\StringTests.h" />
+    <ClInclude Include="src\testing\Tester.h" />
+    <ClInclude Include="src\testing\TestSuites.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AbstractSyntaxTree.h" />
-    <ClInclude Include="AssignmentNode.h" />
-    <ClInclude Include="BasicTypeNode.h" />
-    <ClInclude Include="GeneratedCLikeLanguage\GrammarBaseListener.h" />
-    <ClInclude Include="GeneratedCLikeLanguage\GrammarLexer.h" />
-    <ClInclude Include="GeneratedCLikeLanguage\GrammarListener.h" />
-    <ClInclude Include="GeneratedCLikeLanguage\GrammarParser.h" />
-    <ClInclude Include="Generated\ExprBaseListener.h" />
-    <ClInclude Include="Generated\ExprLexer.h" />
-    <ClInclude Include="Generated\ExprListener.h" />
-    <ClInclude Include="Generated\ExprParser.h" />
-    <ClInclude Include="IdentifierNode.h" />
-    <ClInclude Include="Includes.h" />
-    <ClInclude Include="ListNode.h" />
-    <ClInclude Include="ConstantNode.h" />
-    <ClInclude Include="OperationType.h" />
-    <ClInclude Include="FunctionNode.h" />
-    <ClInclude Include="ReturnNode.h" />
-    <ClInclude Include="TreeNodeType.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <Text Include="address_of_1.txt" />
-    <Text Include="arr_1.txt" />
-    <Text Include="arr_2.txt" />
-    <Text Include="arr_3.txt" />
-    <Text Include="arr_4.txt" />
-    <Text Include="arr_5.txt" />
-    <Text Include="arr_6.txt" />
-    <Text Include="arr_7.txt" />
-    <Text Include="arr_8.txt" />
-    <Text Include="arr_9.txt" />
-    <Text Include="assert_1.txt" />
-    <Text Include="assert_2.txt" />
-    <Text Include="assignment_1.txt" />
-    <Text Include="assignment_2.txt" />
-    <Text Include="auto_assert_1.txt" />
-    <Text Include="break.txt" />
-    <Text Include="break2.txt" />
-    <Text Include="calc_size_1.txt" />
-    <Text Include="calc_size_2.txt" />
-    <Text Include="calc_size_3.txt" />
-    <Text Include="calc_size_4.txt" />
-    <Text Include="cast_1.txt" />
-    <Text Include="commands.txt" />
-    <Text Include="complex_control_flow.txt" />
-    <Text Include="complex_struct_1.txt" />
-    <Text Include="comp_1.txt" />
-    <Text Include="continue.txt" />
-    <Text Include="dec1.txt" />
-    <Text Include="dec2.txt" />
-    <Text Include="dereference_1.txt" />
-    <Text Include="diff_data_types.txt" />
-    <Text Include="double_swap_1.txt" />
-    <Text Include="do_while_1.txt" />
-    <Text Include="do_while_loop.txt" />
-    <Text Include="error1.txt" />
-    <Text Include="error2.txt" />
-    <Text Include="factorial.txt" />
-    <Text Include="factorial_reg.txt" />
-    <Text Include="fc1.txt" />
-    <Text Include="fc2.txt" />
-    <Text Include="fc3.txt" />
-    <Text Include="fc4.txt" />
-    <Text Include="fc5.txt" />
-    <Text Include="fc6.txt" />
-    <Text Include="fc7.txt" />
-    <Text Include="fc8.txt" />
-    <Text Include="fresh_test1.txt" />
-    <Text Include="functionCall1.txt" />
-    <Text Include="function_call.txt" />
-    <Text Include="function_def_multiple_args.txt" />
-    <Text Include="function_def_zero_params.txt" />
-    <Text Include="global_variables_1.txt" />
-    <Text Include="global_variables_2.txt" />
-    <Text Include="global_variables_3.txt" />
-    <Text Include="if_statements_1.txt" />
-    <Text Include="if_statements_2.txt" />
-    <Text Include="if_statements_3.txt" />
-    <Text Include="inc1.txt" />
-    <Text Include="inc2.txt" />
-    <Text Include="left_shift.txt" />
-    <Text Include="loop1.txt" />
-    <Text Include="loop3.txt" />
-    <Text Include="loop4.txt" />
-    <Text Include="loop5.txt" />
-    <Text Include="loop6.txt" />
-    <Text Include="for_1.txt" />
-    <Text Include="member_pointer.txt" />
-    <Text Include="pointer_1.txt" />
-    <Text Include="pointer_to_a_struct_field.txt" />
-    <Text Include="pointer_to_the_element_of_array.txt" />
-    <Text Include="print_1.txt" />
-    <Text Include="print_arr.txt" />
-    <Text Include="read_array_from_pointers.txt" />
-    <Text Include="rec_1.txt" />
-    <Text Include="rec_2.txt" />
-    <Text Include="reference_access_1.txt" />
-    <Text Include="reference_access_2.txt" />
-    <Text Include="regular_function_call.txt" />
-    <Text Include="reinterpret_cast_1.txt" />
-    <Text Include="returnTest.txt" />
-    <Text Include="returnTest2.txt" />
-    <Text Include="right_shift.txt" />
-    <Text Include="sfc_1.txt" />
-    <Text Include="simpleExpr1.txt" />
-    <Text Include="simple_1.txt" />
-    <Text Include="simple_test_1.txt" />
-    <Text Include="size_of_1.txt" />
-    <Text Include="size_of_2.txt" />
-    <Text Include="sml_1.txt" />
-    <Text Include="sml_2.txt" />
-    <Text Include="sml_3.txt" />
-    <Text Include="sml_4.txt" />
-    <Text Include="sml_5.txt" />
-    <Text Include="sml_6.txt" />
-    <Text Include="SourceTests\address_of_3.txt" />
-    <Text Include="SourceTests\add_function_call.txt">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </Text>
-    <Text Include="SourceTests\array_3.txt" />
-    <Text Include="SourceTests\array_cast_1.txt" />
-    <Text Include="SourceTests\array_cast_2.txt" />
-    <Text Include="SourceTests\array_jit_1.txt" />
-    <Text Include="SourceTests\array_operation_1.txt" />
-    <Text Include="SourceTests\array_passed_by_value_1.txt" />
-    <Text Include="SourceTests\basic_select_1.txt" />
-    <Text Include="SourceTests\basic_select_1_v2.txt" />
-    <Text Include="SourceTests\basic_select_1_v3.txt" />
-    <Text Include="SourceTests\basic_select_1_v4.txt" />
-    <Text Include="SourceTests\basic_select_2.txt" />
-    <Text Include="SourceTests\basic_select_4.txt" />
-    <Text Include="SourceTests\basic_select_5.txt" />
-    <Text Include="SourceTests\Benchmarks\biquad_cascade.txt" />
-    <Text Include="SourceTests\Benchmarks\bubble_sort.txt" />
-    <Text Include="SourceTests\Benchmarks\chroma_key.txt" />
-    <Text Include="SourceTests\Benchmarks\convolve_2d.txt" />
-    <Text Include="SourceTests\Benchmarks\merge_sort.txt" />
-    <Text Include="SourceTests\bool_value_1.txt" />
-    <Text Include="SourceTests\bool_value_2.txt" />
-    <Text Include="SourceTests\broadcasting_1.txt" />
-    <Text Include="SourceTests\broadcasting_2.txt" />
-    <Text Include="SourceTests\broadcasting_3.txt" />
-    <Text Include="SourceTests\broadcasting_4.txt" />
-    <Text Include="SourceTests\broadcasting_5.txt" />
-    <Text Include="SourceTests\domain_frontiers_2.txt" />
-    <Text Include="SourceTests\domination_frontiers_1.txt" />
-    <Text Include="SourceTests\initialization_list_1.txt" />
-    <Text Include="SourceTests\initialization_list_2.txt" />
-    <Text Include="SourceTests\initialization_list_3.txt" />
-    <Text Include="SourceTests\initialization_list_4.txt" />
-    <Text Include="SourceTests\initialization_list_5.txt" />
-    <Text Include="SourceTests\initialization_list_6.txt" />
-    <Text Include="SourceTests\initialization_list_7.txt" />
-    <Text Include="SourceTests\domination_frontiers_4.txt" />
-    <Text Include="SourceTests\domination_frontiers_simple_test_1.txt" />
-    <Text Include="SourceTests\jit_compiled_function_1.txt" />
-    <Text Include="SourceTests\jit_compiled_function_with_args_1.txt" />
-    <Text Include="SourceTests\overload_4.txt" />
-    <Text Include="SourceTests\potential_error_1.txt" />
-    <Text Include="SourceTests\print_array_2.txt" />
-    <Text Include="SourceTests\array_to_pointer_1.txt" />
-    <Text Include="SourceTests\array_to_pointer_2.txt" />
-    <Text Include="SourceTests\bitwise_operations_1.txt" />
-    <Text Include="SourceTests\character_1.txt" />
-    <Text Include="SourceTests\dereference_jit_1.txt" />
-    <Text Include="SourceTests\external_function_call_1.txt" />
-    <Text Include="SourceTests\external_function_call_2.txt" />
-    <Text Include="SourceTests\external_function_call_3.txt" />
-    <Text Include="SourceTests\logical_vs_arithmetical_shift_1.txt" />
-    <Text Include="SourceTests\member_1.txt" />
-    <Text Include="SourceTests\member_access_1.txt" />
-    <Text Include="SourceTests\member_access_jit_1.txt" />
-    <Text Include="SourceTests\member_access_point_1.txt" />
-    <Text Include="SourceTests\member_access_point_jit_1.txt" />
-    <Text Include="SourceTests\member_acces_1.txt" />
-    <Text Include="SourceTests\member_point_1.txt" />
-    <Text Include="SourceTests\memcpy_1.txt" />
-    <Text Include="SourceTests\mixed_function_call_1.txt" />
-    <Text Include="SourceTests\overloading_1.txt" />
-    <Text Include="SourceTests\overloading_2.txt" />
-    <Text Include="SourceTests\overloading_3.txt" />
-    <Text Include="SourceTests\overloading_ambiguous_1.txt" />
-    <Text Include="SourceTests\overloading_multiple_arguments_1.txt" />
-    <Text Include="SourceTests\overloading_multiple_arguments_2.txt" />
-    <Text Include="SourceTests\overloading_no_match_1.txt" />
-    <Text Include="SourceTests\overloading_single_argument_1.txt" />
-    <Text Include="SourceTests\overloading_single_argument_2.txt" />
-    <Text Include="SourceTests\overloading_single_argument_error_1.txt" />
-    <Text Include="SourceTests\overloading_single_argument_error_2.txt" />
-    <Text Include="SourceTests\pointer_to_struct_field_1.txt" />
-    <Text Include="SourceTests\print_char_1.txt" />
-    <Text Include="SourceTests\reference_1.txt" />
-    <Text Include="SourceTests\right_bitwise_shift_cast_error_1.txt" />
-    <Text Include="SourceTests\left_bitwise_shift_1.txt" />
-    <Text Include="SourceTests\constant_conversion_1.txt" />
-    <Text Include="SourceTests\implicit_assignment_error.txt">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </Text>
-    <Text Include="SourceTests\implicit_assignment_widening.txt">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </Text>
-    <Text Include="SourceTests\implicit_double_to_float_error.txt">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </Text>
-    <Text Include="SourceTests\implicit_float_to_double.txt">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </Text>
-    <Text Include="SourceTests\implicit_narrowing_error.txt">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </Text>
-    <Text Include="SourceTests\implicit_reference_widening.txt">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </Text>
-    <Text Include="SourceTests\implicit_signed_to_unsigned_error.txt">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </Text>
-    <Text Include="SourceTests\implicit_unsigned_widening.txt">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </Text>
-    <Text Include="SourceTests\inline_expanding_1.txt" />
-    <Text Include="SourceTests\inline_function_1.txt" />
-    <Text Include="SourceTests\inline_function_2.txt" />
-    <Text Include="SourceTests\inline_one_return_1.txt" />
-    <Text Include="SourceTests\inline_recursive_call_1.txt" />
-    <Text Include="SourceTests\inline_reference_1.txt" />
-    <Text Include="SourceTests\invalid_conversion_1.txt" />
-    <Text Include="SourceTests\left_bitwise_shift_cast_error_1.txt" />
-    <Text Include="SourceTests\left_bitwise_shift_with_cast_1.txt" />
-    <Text Include="SourceTests\many_blocks.txt">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </Text>
-    <Text Include="SourceTests\modulo_division.txt" />
-    <Text Include="SourceTests\no_return_1.txt" />
-    <Text Include="SourceTests\pointer_const_to_non_const_1.txt" />
-    <Text Include="SourceTests\pointer_const_to_non_const_2.txt" />
-    <Text Include="SourceTests\pointer_const_to_non_const_3.txt" />
-    <Text Include="SourceTests\post_incrementation_1.txt" />
-    <Text Include="SourceTests\post_incrementation_2.txt" />
-    <Text Include="SourceTests\pre_incrementation_1.txt" />
-    <Text Include="SourceTests\promotions.txt" />
-    <Text Include="SourceTests\promotion_core_logic_1.txt" />
-    <Text Include="SourceTests\recursion_limit_1.txt" />
-    <Text Include="SourceTests\return_pointer_1.txt" />
-    <Text Include="SourceTests\return_promotion_1.txt" />
-    <Text Include="SourceTests\return_promotion_error.txt" />
-    <Text Include="SourceTests\right_bitwise_shift_1.txt" />
-    <Text Include="SourceTests\right_bitwise_shift_with_cast_1.txt" />
-    <Text Include="SourceTests\simple_cast_1.txt" />
-    <Text Include="SourceTests\simple_jit_2.txt" />
-    <Text Include="SourceTests\simple_jit_3.txt" />
-    <Text Include="SourceTests\simple_jit_4.txt" />
-    <Text Include="SourceTests\simple_jit_5.txt" />
-    <Text Include="SourceTests\simple_jit_6.txt" />
-    <Text Include="SourceTests\string_1.txt" />
-    <Text Include="SourceTests\string_10.txt" />
-    <Text Include="SourceTests\string_11.txt" />
-    <Text Include="SourceTests\string_2.txt" />
-    <Text Include="SourceTests\string_3.txt" />
-    <Text Include="SourceTests\string_4.txt" />
-    <Text Include="SourceTests\string_5.txt" />
-    <Text Include="SourceTests\string_6.txt" />
-    <Text Include="SourceTests\string_7.txt" />
-    <Text Include="SourceTests\string_8.txt" />
-    <Text Include="SourceTests\struct_jit_1.txt" />
-    <Text Include="SourceTests\struct_passed_by_value_1.txt" />
-    <Text Include="SourceTests\struct_return_1.txt" />
-    <Text Include="SourceTests\struct_return_2.txt" />
-    <Text Include="SourceTests\struct_return_3.txt" />
-    <Text Include="SourceTests\supernova_tests.txt" />
-    <Text Include="SourceTests\table_return_1.txt" />
-    <Text Include="SourceTests\table_return_2.txt" />
-    <Text Include="SourceTests\union_jit_1.txt" />
-    <Text Include="SourceTests\unreachable_blk_1.txt" />
-    <Text Include="SourceTests\useless_statements_1.txt" />
-    <Text Include="SourceTests\win64_abi_tests.txt" />
-    <Text Include="ss_1.txt" />
-    <Text Include="ss_2.txt" />
-    <Text Include="ss_3.txt" />
-    <Text Include="ss_4.txt" />
-    <Text Include="ss_5.txt" />
-    <Text Include="struct_1.txt" />
-    <Text Include="struct_2.txt" />
-    <Text Include="struct_3.txt" />
-    <Text Include="test1.txt" />
-    <Text Include="test10.txt" />
-    <Text Include="test11.txt" />
-    <Text Include="test12.txt" />
-    <Text Include="test13.txt" />
-    <Text Include="test16.txt" />
-    <Text Include="test2.txt" />
-    <Text Include="test3.txt" />
-    <Text Include="test4.txt" />
-    <Text Include="test5.txt" />
-    <Text Include="test6.txt" />
-    <Text Include="test7.txt" />
-    <Text Include="test8.txt" />
-    <Text Include="test9.txt" />
-    <Text Include="test_fun_1.txt" />
-    <Text Include="test_fun_2.txt" />
-    <Text Include="test_fun_3.txt" />
-    <Text Include="loop2.txt" />
-    <Text Include="union_1.txt" />
-    <Text Include="union_2.txt" />
-    <Text Include="union_3.txt" />
-    <Text Include="vec_1.txt" />
-    <Text Include="vec_2.txt" />
-    <Text Include="while_1.txt" />
+    <None Include="examples\bubble_sort.cpp" />
+    <None Include="examples\merge_sort.cpp" />
+    <None Include="src\grammar\Grammar.g4" />
+    <None Include="tests\.sn" />
+    <None Include="tests\add_function_call.sn" />
+    <None Include="tests\address_of_1.sn" />
+    <None Include="tests\address_of_1_output.sn" />
+    <None Include="tests\address_of_3.sn" />
+    <None Include="tests\advanced_select_1.sn" />
+    <None Include="tests\all_in_one.sn" />
+    <None Include="tests\arr_1.sn" />
+    <None Include="tests\arr_1_output.sn" />
+    <None Include="tests\arr_2.sn" />
+    <None Include="tests\arr_2_output.sn" />
+    <None Include="tests\arr_3.sn" />
+    <None Include="tests\arr_3_output.sn" />
+    <None Include="tests\arr_4.sn" />
+    <None Include="tests\arr_4_output.sn" />
+    <None Include="tests\arr_5.sn" />
+    <None Include="tests\arr_5_output.sn" />
+    <None Include="tests\arr_6.sn" />
+    <None Include="tests\arr_6_output.sn" />
+    <None Include="tests\arr_7.sn" />
+    <None Include="tests\arr_8.sn" />
+    <None Include="tests\arr_9.sn" />
+    <None Include="tests\array_3.sn" />
+    <None Include="tests\array_cast_1.sn" />
+    <None Include="tests\array_cast_2.sn" />
+    <None Include="tests\array_jit_1.sn" />
+    <None Include="tests\array_operation_1.sn" />
+    <None Include="tests\array_to_pointer_1.sn" />
+    <None Include="tests\array_to_pointer_2.sn" />
+    <None Include="tests\auto_conversion_1.sn" />
+    <None Include="tests\auto_conversion_2.sn" />
+    <None Include="tests\auto_conversion_3.sn" />
+    <None Include="tests\auto_conversion_4.sn" />
+    <None Include="tests\basic_select_1.sn" />
+    <None Include="tests\basic_select_1_v2.sn" />
+    <None Include="tests\basic_select_1_v3.sn" />
+    <None Include="tests\basic_select_1_v4.sn" />
+    <None Include="tests\basic_select_2.sn" />
+    <None Include="tests\basic_select_4.sn" />
+    <None Include="tests\basic_select_5.sn" />
+    <None Include="tests\benchmarks\biquad_cascade.sn" />
+    <None Include="tests\benchmarks\bubble_sort.sn" />
+    <None Include="tests\benchmarks\chroma_key.sn" />
+    <None Include="tests\benchmarks\convolve_2d.sn" />
+    <None Include="tests\benchmarks\merge_sort.sn" />
+    <None Include="tests\bin_1.sn" />
+    <None Include="tests\bit_shift_1.sn" />
+    <None Include="tests\bit_shift_logical.sn" />
+    <None Include="tests\bitwise_operations_1.sn" />
+    <None Include="tests\bool_value_1.sn" />
+    <None Include="tests\bool_value_2.sn" />
+    <None Include="tests\broadcasting_1.sn" />
+    <None Include="tests\broadcasting_2.sn" />
+    <None Include="tests\broadcasting_3.sn" />
+    <None Include="tests\broadcasting_4.sn" />
+    <None Include="tests\broadcasting_5.sn" />
+    <None Include="tests\cast_1.sn" />
+    <None Include="tests\cast_2.sn" />
+    <None Include="tests\character_1.sn" />
+    <None Include="tests\constant_conversion_1.sn" />
+    <None Include="tests\constant_replacement_1.sn" />
+    <None Include="tests\dereference_1.sn" />
+    <None Include="tests\dereference_1_output.sn" />
+    <None Include="tests\dereference_jit_1.sn" />
+    <None Include="tests\domain_frontiers_2.sn" />
+    <None Include="tests\domination_frontiers_1.sn" />
+    <None Include="tests\domination_frontiers_2.sn" />
+    <None Include="tests\domination_frontiers_3.sn" />
+    <None Include="tests\domination_frontiers_4.sn" />
+    <None Include="tests\domination_frontiers_simple_test_1.sn" />
+    <None Include="tests\double_swap_1.sn" />
+    <None Include="tests\double_swap_1_output.sn" />
+    <None Include="tests\external_function_call_1.sn" />
+    <None Include="tests\external_function_call_2.sn" />
+    <None Include="tests\external_function_call_3.sn" />
+    <None Include="tests\free_1.sn" />
+    <None Include="tests\hex_1.sn" />
+    <None Include="tests\implicit_assignment_error.sn" />
+    <None Include="tests\implicit_assignment_widening.sn" />
+    <None Include="tests\implicit_cast_not_allowed_error_1.sn" />
+    <None Include="tests\implicit_conversion_1.sn" />
+    <None Include="tests\implicit_double_to_float_error.sn" />
+    <None Include="tests\implicit_error_1.sn" />
+    <None Include="tests\implicit_float_to_double.sn" />
+    <None Include="tests\implicit_narrowing_error.sn" />
+    <None Include="tests\implicit_reference_widening.sn" />
+    <None Include="tests\implicit_signed_to_unsigned_error.sn" />
+    <None Include="tests\implicit_type_widening.sn" />
+    <None Include="tests\implicit_unsigned_widening.sn" />
+    <None Include="tests\initialization_list_1.sn" />
+    <None Include="tests\initialization_list_2.sn" />
+    <None Include="tests\initialization_list_3.sn" />
+    <None Include="tests\initialization_list_4.sn" />
+    <None Include="tests\initialization_list_5.sn" />
+    <None Include="tests\initialization_list_6.sn" />
+    <None Include="tests\initialization_list_7.sn" />
+    <None Include="tests\inline_expanding_1.sn" />
+    <None Include="tests\inline_function_1.sn" />
+    <None Include="tests\inline_function_2.sn" />
+    <None Include="tests\inline_one_return_1.sn" />
+    <None Include="tests\inline_recursive_call_1.sn" />
+    <None Include="tests\inline_reference_1.sn" />
+    <None Include="tests\intermediate_select_1.sn" />
+    <None Include="tests\intermediate_select_2.sn" />
+    <None Include="tests\invalid_conversion_1.sn" />
+    <None Include="tests\left_bitwise_shift_1.sn" />
+    <None Include="tests\left_bitwise_shift_cast_error_1.sn" />
+    <None Include="tests\left_bitwise_shift_with_cast_1.sn" />
+    <None Include="tests\logical_vs_arithmetical_shift_1.sn" />
+    <None Include="tests\malloc_1.sn" />
+    <None Include="tests\many_blocks.sn" />
+    <None Include="tests\member_1.sn" />
+    <None Include="tests\member_access_1.sn" />
+    <None Include="tests\member_access_jit_1.sn" />
+    <None Include="tests\member_access_point_jit_1.sn" />
+    <None Include="tests\member_point_1.sn" />
+    <None Include="tests\member_pointer.sn" />
+    <None Include="tests\member_pointer_output.sn" />
+    <None Include="tests\memcpy_1.sn" />
+    <None Include="tests\mixed_function_call_1.sn" />
+    <None Include="tests\modulo_division.sn" />
+    <None Include="tests\no_return_1.sn" />
+    <None Include="tests\numeric_literal_1.sn" />
+    <None Include="tests\numeric_literal_2.sn" />
+    <None Include="tests\numeric_literal_3.sn" />
+    <None Include="tests\overload_4.sn" />
+    <None Include="tests\overloading_1.sn" />
+    <None Include="tests\overloading_2.sn" />
+    <None Include="tests\overloading_3.sn" />
+    <None Include="tests\overloading_ambiguous_1.sn" />
+    <None Include="tests\overloading_multiple_arguments_1.sn" />
+    <None Include="tests\overloading_multiple_arguments_2.sn" />
+    <None Include="tests\overloading_no_match_1.sn" />
+    <None Include="tests\overloading_single_argument_1.sn" />
+    <None Include="tests\overloading_single_argument_2.sn" />
+    <None Include="tests\overloading_single_argument_error_1.sn" />
+    <None Include="tests\overloading_single_argument_error_2.sn" />
+    <None Include="tests\pointer_1.sn" />
+    <None Include="tests\pointer_1_output.sn" />
+    <None Include="tests\pointer_const_to_non_const_1.sn" />
+    <None Include="tests\pointer_const_to_non_const_2.sn" />
+    <None Include="tests\pointer_const_to_non_const_3.sn" />
+    <None Include="tests\pointer_to_a_struct_field.sn" />
+    <None Include="tests\pointer_to_a_struct_field_output.sn" />
+    <None Include="tests\pointer_to_reference_error_1.sn" />
+    <None Include="tests\pointer_to_struct_field_1.sn" />
+    <None Include="tests\pointer_to_the_element_of_array.sn" />
+    <None Include="tests\pointer_to_the_element_of_array_output.sn" />
+    <None Include="tests\post_incrementation_1.sn" />
+    <None Include="tests\post_incrementation_2.sn" />
+    <None Include="tests\pre_incrementation_1.sn" />
+    <None Include="tests\print_arr_1.sn" />
+    <None Include="tests\print_arr_2.sn" />
+    <None Include="tests\print_array_2.sn" />
+    <None Include="tests\print_char_1.sn" />
+    <None Include="tests\print_const_ptr_1.sn" />
+    <None Include="tests\print_pointer.sn" />
+    <None Include="tests\print_type_1.sn" />
+    <None Include="tests\promotion_1.sn" />
+    <None Include="tests\promotion_2.sn" />
+    <None Include="tests\promotion_core_logic_1.sn" />
+    <None Include="tests\promotions.sn" />
+    <None Include="tests\read_array_from_pointers.sn" />
+    <None Include="tests\read_array_from_pointers_output.sn" />
+    <None Include="tests\recursion_limit_1.sn" />
+    <None Include="tests\reference_1.sn" />
+    <None Include="tests\reference_2.sn" />
+    <None Include="tests\reference_3.sn" />
+    <None Include="tests\reference_4.sn" />
+    <None Include="tests\reference_5.sn" />
+    <None Include="tests\reference_as_argument_in_function_call_1.sn" />
+    <None Include="tests\reference_as_argument_in_function_call_1_output.sn" />
+    <None Include="tests\reference_as_argument_in_function_call_2.sn" />
+    <None Include="tests\reference_as_argument_in_function_call_2_output.sn" />
+    <None Include="tests\reference_to_reference.sn" />
+    <None Include="tests\reference_to_reference_output.sn" />
+    <None Include="tests\regular_function_call.sn" />
+    <None Include="tests\regular_function_call_output.sn" />
+    <None Include="tests\return_pointer_1.sn" />
+    <None Include="tests\return_promotion_1.sn" />
+    <None Include="tests\return_promotion_error.sn" />
+    <None Include="tests\right_bitwise_shift_1.sn" />
+    <None Include="tests\right_bitwise_shift_cast_error_1.sn" />
+    <None Include="tests\right_bitwise_shift_with_cast_1.sn" />
+    <None Include="tests\select_7.sn" />
+    <None Include="tests\select_8.sn" />
+    <None Include="tests\simple_cast_1.sn" />
+    <None Include="tests\simple_function_call_1.sn" />
+    <None Include="tests\simple_function_call_1_output.sn" />
+    <None Include="tests\simple_function_call_2.sn" />
+    <None Include="tests\simple_function_call_2_output.sn" />
+    <None Include="tests\simple_jit_1.sn" />
+    <None Include="tests\simple_jit_2.sn" />
+    <None Include="tests\simple_jit_3.sn" />
+    <None Include="tests\simple_jit_4.sn" />
+    <None Include="tests\simple_jit_5.sn" />
+    <None Include="tests\simple_jit_6.sn" />
+    <None Include="tests\simple_reference_1.sn" />
+    <None Include="tests\simple_reference_1_output.sn" />
+    <None Include="tests\simple_test_1.sn" />
+    <None Include="tests\simple_test_1_output.sn" />
+    <None Include="tests\string_1.sn" />
+    <None Include="tests\string_10.sn" />
+    <None Include="tests\string_11.sn" />
+    <None Include="tests\string_2.sn" />
+    <None Include="tests\string_3.sn" />
+    <None Include="tests\string_4.sn" />
+    <None Include="tests\string_5.sn" />
+    <None Include="tests\string_6.sn" />
+    <None Include="tests\string_7.sn" />
+    <None Include="tests\string_8.sn" />
+    <None Include="tests\string_9.sn" />
+    <None Include="tests\struct_jit_1.sn" />
+    <None Include="tests\struct_return_1.sn" />
+    <None Include="tests\struct_return_2.sn" />
+    <None Include="tests\struct_return_3.sn" />
+    <None Include="tests\supernova_tests.sn" />
+    <None Include="tests\table_of_references_error_1.sn" />
+    <None Include="tests\table_return_1.sn" />
+    <None Include="tests\table_return_2.sn" />
+    <None Include="tests\union_jit_1.sn" />
+    <None Include="tests\unreachable_blk_1.sn" />
+    <None Include="tests\useless_statements_1.sn" />
+    <None Include="tests\vectorization_1.sn" />
+    <None Include="tests\vectorization_2.sn" />
+    <None Include="tests\vectorization_3.sn" />
+    <None Include="tests\vectorization_4.sn" />
+    <None Include="tests\vectorization_5.sn" />
+    <None Include="tests\vectorization_6.sn" />
+    <None Include="tests\win64_abi_tests.sn" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
