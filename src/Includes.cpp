@@ -24,6 +24,7 @@
 #include "ir/IRExternalFunction.cpp"
 #include "testing/PrintMessageCollector.cpp"
 #include "testing/StringTests.cpp"
+#include "testing/TestSuites.cpp"
 #include "compiler/SupernovaCompiler.cpp"
 #include "benchmarks/BenchmarkAlgorithms.cpp"
 

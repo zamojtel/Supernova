@@ -159,88 +159,254 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="src\ast\AbstractSyntaxTreeNode.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ast\TreePrinter.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\benchmarks\BenchmarkAlgorithms.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\benchmarks\Benchmarker.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\benchmarks\BenchmarkSuite.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\benchmarks\Biquad.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\benchmarks\ClangAOTBenchmarks.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\benchmarks\RandomNumberGenerator.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\benchmarks\Stopwatch.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\benchmarks\Test1.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\benchmarks\Test2.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\benchmarks\Test3.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\benchmarks\Test4.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\codegen\IRToLLVMIRConverter.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\compiler\StringLiteralPool.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\compiler\StringRef.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\compiler\StringStorage.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\compiler\SupernovaCompiler.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\frontend\ASTConverter.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\frontend\ASTConvIncludes.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\frontend\ErrorTraits.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\frontend\Layer.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\frontend\OverloadMatch.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\frontend\OverloadResolver.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\frontend\SymbolTable.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarBaseListener.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarLexer.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarListener.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarParser.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\grammar\generated\GrammarBaseListener.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\grammar\generated\GrammarLexer.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\grammar\generated\GrammarListener.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\grammar\generated\GrammarParser.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\Includes.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\ArrayIterator.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\ConstantValue.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\FunctionReturnChecker.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\Interpreter.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRArrayNode.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRBaseFunction.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRBasicBlock.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRBasicTypeNode.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRChecker.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRCoder.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRCompositeTypeNode.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRConstant.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRDataTypeManager.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRDataTypeNode.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRDataTypeTraits.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRError.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRErrorCollector.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRErrorTypeNode.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRExternalFunction.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRFunction.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRIncludes.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRInliner.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRInterpreterForTests.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRInvalidTypeConstructionException.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRMember.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRNullptrNode.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IROperand.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IROperationExecutor.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IROptimizer.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRPointerNode.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRPrinter.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRProgram.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRQualifiersNode.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRReferenceNode.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRStackFrame.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRStruct.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRTriple.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRUnion.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRUnreachableBlockFinder.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRUsedObject.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRUseSite.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\IRVariable.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\TypeRef.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\ir\UselessControlFlowEliminator.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
+    <ClCompile Include="src\ast\AbstractSyntaxTreeNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ast\TreePrinter.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\benchmarks\BenchmarkAlgorithms.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\benchmarks\Benchmarker.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\benchmarks\BenchmarkSuite.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\benchmarks\Biquad.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\benchmarks\ClangAOTBenchmarks.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\benchmarks\RandomNumberGenerator.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\benchmarks\Stopwatch.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\benchmarks\Test1.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\benchmarks\Test2.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\benchmarks\Test3.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\benchmarks\Test4.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\codegen\IRToLLVMIRConverter.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\compiler\StringLiteralPool.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\compiler\StringRef.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\compiler\StringStorage.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\compiler\SupernovaCompiler.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\frontend\ASTConverter.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\frontend\ASTConvIncludes.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\frontend\ErrorTraits.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\frontend\Layer.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\frontend\OverloadMatch.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\frontend\OverloadResolver.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\frontend\SymbolTable.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarBaseListener.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarLexer.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarListener.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\grammar\generated\Grammar.g4\GrammarParser.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\grammar\generated\GrammarBaseListener.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\grammar\generated\GrammarLexer.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\grammar\generated\GrammarListener.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\grammar\generated\GrammarParser.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\Includes.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\ArrayIterator.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\ConstantValue.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\FunctionReturnChecker.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\Interpreter.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRArrayNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRBaseFunction.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRBasicBlock.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRBasicTypeNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRChecker.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRCoder.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRCompositeTypeNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRConstant.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRDataTypeManager.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRDataTypeNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRDataTypeTraits.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRError.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRErrorCollector.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRErrorTypeNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRExternalFunction.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRFunction.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRIncludes.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRInliner.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRInterpreterForTests.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRInvalidTypeConstructionException.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRMember.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRNullptrNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IROperand.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IROperationExecutor.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IROptimizer.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRPointerNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRPrinter.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRProgram.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRQualifiersNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRReferenceNode.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRStackFrame.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRStruct.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRTriple.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRUnion.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRUnreachableBlockFinder.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRUsedObject.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRUseSite.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\IRVariable.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\TypeRef.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\ir\UselessControlFlowEliminator.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="src\main.cpp" />
-    <ClCompile Include="src\testing\PrintMessageCollector.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\testing\StringTests.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
-    <ClCompile Include="src\testing\Tester.cpp"><ExcludedFromBuild>true</ExcludedFromBuild></ClCompile>
+    <ClCompile Include="src\testing\PrintMessageCollector.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\testing\StringTests.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\testing\Tester.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="src\testing\TestSuites.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\ast\AbstractSyntaxTreeNode.h" />
@@ -404,6 +570,7 @@
     <ClInclude Include="src\testing\PrintMessageCollector.h" />
     <ClInclude Include="src\testing\StringTests.h" />
     <ClInclude Include="src\testing\Tester.h" />
+    <ClInclude Include="src\testing\TestSuites.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="examples\bubble_sort.cpp" />

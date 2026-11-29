@@ -76,7 +76,11 @@ void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
 	if(m_verbose)
 		printer.print_ir_representation(m_ir_program);
 
-	printer.print_errors(error_collector);
+	if(ast_conv_impl.has_error || !error_collector.get_errors().empty()) {
+		printer.print_errors(error_collector);
+		throw std::runtime_error("compilation failed");
+	}
+
 
 	IRInliner inliner;
 	size_t expected_inline_expansions = 0;

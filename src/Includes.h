@@ -104,7 +104,6 @@
 
 #include "codegen/IRToLLVMIRIncludes.h"
 
-// Error
 #include "frontend/Error.h"
 #include "frontend/ErrorList.h"
 #include "frontend/ErrorTraits.h"
@@ -121,6 +120,7 @@
 #include "frontend/ASTConvIncludes.h"
 #include "testing/Tester.h"
 #include "compiler/SupernovaCompiler.h"
+#include "testing/TestSuites.h"
 #include "benchmarks/BenchmarkAlgorithms.h"
 
 #include "benchmarks/RandomNumberGenerator.h"
@@ -133,4 +133,3 @@
 #include "benchmarks/BenchmarkSuite.h"
 
 #endif INCLUDES_H
-
