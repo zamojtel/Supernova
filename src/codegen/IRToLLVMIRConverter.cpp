@@ -29,7 +29,6 @@ llvm::Value* IRToLLVMIRConverter::get_operand_value(const IROperand& op)  {
 		IRVariable* variable = op.get_variable();
 		const TypeRef type = op.get_data_type();
 		
-		// added #1
 		if (type.is_reference()) {
 			llvm::Value* loaded_address = get_operand_address(op);
 			return m_builder->CreateLoad(get_llvm_type(type.remove_reference()),loaded_address);
@@ -47,7 +46,7 @@ llvm::Value* IRToLLVMIRConverter::get_operand_value(const IROperand& op)  {
 	case IROperandType::FUNCTION:
 		return m_llvm_functions.at(op.get_function()->get_index());
 	default:
-		break;
+		throw std::runtime_error("unsupported operand type");
 	}
 }
 
@@ -73,12 +72,9 @@ llvm::Value* IRToLLVMIRConverter::get_operand_address(const IROperand& op) {
 		if (operation == IROperation::DEREFERENCE)
 			return get_operand_value(triple->m_operands[0]);
 		else if (operation == IROperation::ARRAY_ACCESS || operation == IROperation::MEMBER_ACCESS) {
-			// these two operations store addresses as their results
 			return m_triple_values[triple->get_global_index()];
 		}
 		else {
-			// all the other operations store actual values
-			// so in order to get their address we create temproary allocation 
 			llvm::Value* value = m_triple_values[triple->get_global_index()];
 			llvm::Value* temporary = m_builder->CreateAlloca(
 				value->getType(),
@@ -997,7 +993,6 @@ void IRToLLVMIRConverter::convert_function(IRFunction* current_fn) {
 				break;
 			}
 			case IROperation::PRINT_TYPE: {
-				// This part should be rewritten 
 				std::string type_name = triple->m_operands[0].get_data_type().to_string();
 				llvm::Constant* string_address = m_builder->CreateGlobalStringPtr(
 					type_name,

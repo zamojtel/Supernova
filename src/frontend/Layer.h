@@ -1,7 +1,6 @@
 
 class Layer {
 private:
-	// IROperand ale one sa odzielone od tych prawdziwego IR
 	std::unordered_map<std::string,IROperand> m_operands;
 public:
 	Layer();

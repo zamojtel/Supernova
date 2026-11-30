@@ -11,15 +11,14 @@ std::optional<size_t> IRDataTypeNode::get_size(){
 	else {
 		try {
 			IRDataTypeNodeType type = get_node_type();
-
 			size_t size = calculate_size();
 			set_size(size);
 		}
 		catch (std::runtime_error& e) {
-			//throw e;
 			set_size(0);
 		}
 	}
+	return m_size;
 }
 
 size_t IRDataTypeNode::calculate_size() {

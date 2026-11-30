@@ -36,7 +36,7 @@ std::string TreePrinter::get_binary_operator_symbol(OperationType op) {
 		return "!=";
 	}
 	default:
-		break;
+		return "?";
 	}
 }
 

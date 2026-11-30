@@ -22,14 +22,12 @@ void print_module_assembly(llvm::Module& module) {
     std::unique_ptr<llvm::TargetMachine> target_machine(
         target->createTargetMachine(
             target_triple,
-            //"generic", // lub np. "znver3" / "skylake" / llvm::sys::getHostCPUName()
-            //"",
-            llvm::sys::getHostCPUName(), // zamiast "generic"
+            llvm::sys::getHostCPUName(),
             "+avx2",
             opt,
             llvm::Reloc::PIC_,
             std::nullopt,
-            llvm::CodeGenOptLevel::Default // albo None (-O0) / Aggressive (-O3)
+            llvm::CodeGenOptLevel::Default
         )
     );
     module.setDataLayout(target_machine->createDataLayout());

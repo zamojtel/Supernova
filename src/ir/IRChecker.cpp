@@ -371,7 +371,7 @@ size_t IRChecker::get_number_of_operands_for_operation(IROperation op) {
 	case IROperation::RETURN:
 		return 1;
 	default:
-		break;
+		return 0;
 	}
 }
 

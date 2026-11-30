@@ -47,6 +47,7 @@ uint8_t* Interpreter::get_operand_address(IROperand op,bool ignore_reference) {
 		break;
 	}
 	default:
+		throw std::runtime_error("unsupported operand type");
 		break;
 	}
 }
@@ -529,7 +530,7 @@ void Interpreter::start(IRFunction* fn) {
 			result_array_iter.get_element_type();
 			size_t element_size = result_array_iter.get_element_type().get_size();
 			for (size_t i = 0; i < size;i++) {
-				if (*(*condition_array_iter)==true)
+				if (*(*condition_array_iter) != 0)
 					memcpy((*result_array_iter),*expr_true_array_iter, result_array_iter.get_element_type().get_size());
 				else
 					memcpy((*result_array_iter), *expr_false_array_iter, result_array_iter.get_element_type().get_size());
@@ -657,4 +658,5 @@ std::optional<To> Interpreter::convert_value_to(ConstantValue &v) const {
 	default:
 		break;
 	}
+	return std::nullopt;
 }

@@ -28,7 +28,6 @@ public:
 	std::vector<size_t> get_all_extents_size() const;
 
 	bool is_array() const;
-	// correct typo
 	bool is_qualifiers() const;
 	bool is_const() const;
 	bool is_volatile() const;

@@ -37,7 +37,6 @@ std::vector<IRBaseFunction*> OverloadResolver::find_matching_functions(size_t li
 		}
 	}
 
-	// somewhere here is a mistake 
 	int exactly_matching_fn_index = -1;
 	for (size_t i = 0; i < exact_matching_fn.size(); i++) {
 		if (exact_matching_fn[i]) {

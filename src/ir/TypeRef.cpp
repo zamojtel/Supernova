@@ -67,31 +67,10 @@ std::vector<size_t> TypeRef::get_all_extents_size() const {
 	return dimensions;
 }
 
-// simplify this 
 TypeRef& TypeRef::operator=(IRDataTypeNode* other) {
-	// make it shorter
-	//if (other == nullptr) {
-	//	m_data_type_node->m_reference_count--;
-	//	m_data_type_node = nullptr;
-	//	return *this;
-	//}
-
-	//if (m_data_type_node == other)
-	//	return *this;
-
-	//if (m_data_type_node!=nullptr) {
-	//	m_data_type_node->m_reference_count--;
-	//	m_data_type_node = nullptr;
-	//}
-
-	//m_data_type_node = other;
-	//m_data_type_node->m_reference_count++;
-
-	//return *this;
-
-	if (m_data_type_node != nullptr) {
+	if (m_data_type_node != nullptr)
 		m_data_type_node->m_reference_count--;
-	}
+
 	m_data_type_node = other;
 	
 	if (m_data_type_node)

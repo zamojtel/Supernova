@@ -399,7 +399,10 @@ ConstantValue IROperationExecutor::execute_cmp_operation(IROperation op, Constan
 template <class T>
 void IROperationExecutor::execute_unary_operation(IROperation operation, uint8_t* op1, uint8_t* res_addr) {
 	if (operation == IROperation::UNARY_MINUS) {
-		*reinterpret_cast<T*>(res_addr) = -(*reinterpret_cast<T*>(op1));
+		if constexpr (!std::is_same_v<T, bool>)
+			*reinterpret_cast<T*>(res_addr) = -(*reinterpret_cast<T*>(op1));
+		else
+			throw std::runtime_error("cannot negate boolean type");
 	}
 	else if (operation == IROperation::BITWISE_NOT) {
 		if constexpr (std::is_integral_v<T> && !std::is_same_v<T,bool>) {
@@ -514,9 +517,13 @@ T IROperationExecutor::execute_arithmetic_operation(T val_1, T val_2, IROperatio
 	case IROperation::SUB:
 		return val_1 - val_2;
 	case IROperation::DIV: {
-		if (val_2 == 0)
-			throw std::runtime_error("can't divide by 0");
-		return val_1 / val_2;
+		if constexpr (!std::is_same_v<T, bool>) {
+			if (val_2 == 0)
+				throw std::runtime_error("can't divide by 0");
+			return val_1 / val_2;
+		}
+		else
+			throw std::runtime_error("cannot divide boolean type");
 	}
 	case IROperation::MUL:
 		return val_1 * val_2;
