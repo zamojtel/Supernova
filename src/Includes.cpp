@@ -36,4 +36,6 @@
 #include "benchmarks/Test4.cpp"
 #include "benchmarks/BenchmarkSuite.cpp"
 
+#include "cli/SupernovaCLI.cpp"
+
 #endif INCLUDES_CPP

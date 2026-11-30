@@ -9,22 +9,15 @@ template <class T>
 void print(T value) {
 	ConstantValue cv{value};
 	Tester::get_message_collector().print_called(cv.to_string());
-	std::cout << value << std::endl;
 }
 
 void print_string(const char * str) {
-	std::string message{ str };
-	if (str!="") {
-		Tester::get_message_collector().print_called(message);
-	}
-	else {
-		Tester::get_message_collector().print_called("!empty string!");
-	}
+	Tester::get_message_collector().print_called(str ? std::string{ str } : std::string{});
 }
 
 void print_char_array(const char* data,size_t count) {
+	
 	std::string message;
-
 	for (size_t i = 0; i < count && data[i] != '\0';i++)
 		message.push_back(data[i]);
 	

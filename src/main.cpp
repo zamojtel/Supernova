@@ -145,6 +145,7 @@ public:
 	MyContextSuperClass(ParserRuleContext* parent, size_t invoking_state) : ParserRuleContext{ parent,invoking_state } {}
 };
 
+#include <string_view>
 #include "grammar/generated/GrammarBaseListener.h"
 #include "grammar/generated/GrammarLexer.h"
 #include "grammar/generated/GrammarListener.h"
@@ -165,29 +166,22 @@ public:
 #include <llvm/IR/LegacyPassManager.h>
 #include <llvm/Support/CommandLine.h>
 #include <llvm/TargetParser/Host.h>
-
 #include "Includes.cpp"
 
 int main(int argc, char* argv[]) {
-	const fs::path tests_path = argc > 1 ? fs::path{ argv[1] } : fs::path{ "tests" };
+	//const fs::path tests_path = argc > 1 ? fs::path{ argv[1] } : fs::path{ "tests" };
 
-	if (!fs::is_directory(tests_path)) {
-		std::cout << "test directory not found: " << fs::absolute(tests_path) << '\n';
-		return 1;
-	}
+	//if (!fs::is_directory(tests_path)) {
+	//	std::cout << "test directory not found: " << fs::absolute(tests_path) << '\n';
+	//	return 1;
+	//}
 
 	if (llvm::InitializeNativeTarget() || llvm::InitializeNativeTargetAsmPrinter()) {
 		std::cout << "failed to initialize LLVM native target\n";
 		return 1;
 	}
 
-	TestSuites test_suites;
-	SupernovaCompiler supernova_compiler;
-	test_suites.run_language_tests(tests_path);
-	test_suites.run_supernova_jit_tests(tests_path / "supernova_tests.sn");
-	test_suites.run_win64_abi_tests(tests_path / "win64_abi_tests.sn");
+	SupernovaCLI cli;
+	return cli.run(argc,argv);
 
-	BenchmarkSuite benchmark;
-	benchmark.run_all(tests_path, "benchmark_results.csv");
-	return 0;
 }

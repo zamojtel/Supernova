@@ -522,6 +522,28 @@ void IRFunction::filter_addressable_variables() {
 			}
 		}
 	}
+
+	bool changed = false;
+	do {
+		changed = false;
+		for (IRBasicBlock* blk : m_basic_blocks) {
+			for (IRTriple* triple : blk->get_all_triples()) {
+				IROperation operation = triple->get_ir_operation();
+				if (operation == IROperation::INIT_ASSIGN || operation == IROperation::ASSIGN) {
+					if (triple->m_operands[0].m_operand_type == IROperandType::VARIABLE && triple->m_operands[1].m_operand_type == IROperandType::VARIABLE)
+					{
+						IRVariable* left_variable = triple->m_operands[0].get_variable();
+						IRVariable* right_variable = triple->m_operands[1].get_variable();
+						if (m_ssa_variable_candidates.count(left_variable) > 0 && m_ssa_variable_candidates.count(right_variable) == 0) {
+							m_ssa_variable_candidates.erase(left_variable);
+							changed = true;
+						}
+					}
+				}
+			}
+		}
+
+	} while (changed);
 }
 
 void IRFunction::rename_variables_in_block(IRBasicBlock* blk) {

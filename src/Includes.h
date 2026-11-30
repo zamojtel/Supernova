@@ -131,5 +131,6 @@
 #include "benchmarks/Test4.h"
 
 #include "benchmarks/BenchmarkSuite.h"
+#include "cli/SupernovaCLI.h"
 
 #endif INCLUDES_H

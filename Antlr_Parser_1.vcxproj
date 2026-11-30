@@ -198,6 +198,10 @@
     <ClCompile Include="src\benchmarks\Test4.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="src\cli\SupernovaCLI.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="src\codegen\IRToLLVMIRConverter.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -482,6 +486,7 @@
     <ClInclude Include="src\benchmarks\Test2.h" />
     <ClInclude Include="src\benchmarks\Test3.h" />
     <ClInclude Include="src\benchmarks\Test4.h" />
+    <ClInclude Include="src\cli\SupernovaCLI.h" />
     <ClInclude Include="src\codegen\IRToLLVMIRConverter.h" />
     <ClInclude Include="src\codegen\IRToLLVMIRIncludes.h" />
     <ClInclude Include="src\compiler\DataType.h" />
@@ -574,6 +579,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="examples\bubble_sort.cpp" />
+    <None Include="examples\hello.sn" />
     <None Include="examples\merge_sort.cpp" />
     <None Include="src\grammar\Grammar.g4" />
     <None Include="tests\.sn" />
