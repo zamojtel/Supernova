@@ -1,0 +1,5 @@
+
+int main(){
+	print("Hello from supernova!");
+	return 0;
+}

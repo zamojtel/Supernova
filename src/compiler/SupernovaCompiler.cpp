@@ -1,7 +1,7 @@
 
 SupernovaCompiler::SupernovaCompiler() {}
 
-void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
+void SupernovaCompiler::compile_to_ir(const std::string& source_code,bool verbose) {
 	m_verbose = verbose;
 	IRPrinter printer;
 
@@ -73,10 +73,10 @@ void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
 	converter.convert(&ast_conv_impl);
 
 	m_ir_program.check_program();
-	if(m_verbose)
+	if (m_verbose)
 		printer.print_ir_representation(m_ir_program);
 
-	if(ast_conv_impl.has_error || !error_collector.get_errors().empty()) {
+	if (ast_conv_impl.has_error || !error_collector.get_errors().empty()) {
 		printer.print_errors(error_collector);
 		throw std::runtime_error("compilation failed");
 	}
@@ -92,13 +92,18 @@ void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
 		std::cout << "not all inline function calls were expanded\n";
 		throw std::runtime_error("error2 ----------- not all functions were inlined");
 	}
-	IRToLLVMIRConverter ir_to_llvm_converter(&m_ir_program);
+
 	IRPrinter printer_new;
 
 	m_ir_program.convert_to_ssa();
-	if (m_verbose) 
+	if (m_verbose)
 		printer_new.print_ir_representation(m_ir_program);
+}
 
+void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
+	compile_to_ir(source_code,verbose);
+
+	IRToLLVMIRConverter ir_to_llvm_converter(&m_ir_program);
 	auto jtmb = llvm::orc::JITTargetMachineBuilder::detectHost();
 	jtmb->setCodeGenOptLevel(llvm::CodeGenOptLevel::Aggressive);
 	auto target_machine = jtmb->createTargetMachine();
@@ -150,8 +155,37 @@ void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
 	}
 }
 
+void SupernovaCompiler::run_interpreter() {
+	
+	std::vector<TypeRef> arguments = {};
+	IRFunction *main_fn = m_ir_program.get_function("main", arguments);
+	if (!main_fn)
+		throw std::runtime_error("no main function found");
+
+	class IRSupernovaInterpreterListener : public IRInterpreterListener {
+	public:
+		void print_called(const std::string& v) override { std::cout << v << std::endl; }
+		void assertion_failed(size_t line_number,const std::string& error_msg) override { 
+			std::string msg = std::format("{} : {}", line_number, error_msg);
+			std::cerr << msg << std::endl;
+		}
+	};
+
+	std::vector<IROperand> fn_arguments{};
+	IRSupernovaInterpreterListener supernova_interpreter_listener;
+	Interpreter interpreter{ &m_ir_program,main_fn,fn_arguments };
+	interpreter.set_listener(&supernova_interpreter_listener);
+	
+	IRFunction* global_function = m_ir_program.get_function("_global_function", {});
+	if (!global_function)
+		throw std::runtime_error("no _global_function found");
+
+	interpreter.start(global_function);
+	interpreter.start(main_fn);
+}
+
 template <class T>
-    T SupernovaCompiler::get_function(const std::string& fn_name,const std::vector<TypeRef>& argument_types) {
+T SupernovaCompiler::get_function(const std::string& fn_name,const std::vector<TypeRef>& argument_types) {
     IRBaseFunction* fn = m_ir_program.get_function(fn_name,argument_types);
     std::string llvm_function_name;
 

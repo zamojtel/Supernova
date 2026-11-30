@@ -1,7 +1,6 @@
 
 Interpreter::Interpreter(IRProgram* p, IRFunction* fn, std::vector<IROperand>& fn_arguments) :m_ir_program{ p }, m_current_function{ fn }, m_fn_arguments{ fn_arguments } {
 	m_global_variables.resize(p->get_global_variables().size());
-	std::cout << m_ir_program->m_required_for_global_variables;
 	m_meomory_for_gl_variables.resize(m_ir_program->m_required_for_global_variables);
 }
 
@@ -39,7 +38,6 @@ uint8_t* Interpreter::get_operand_address(IROperand op,bool ignore_reference) {
 		if (variable->is_global()) {
 			size_t offset = variable->get_local_mem_offset();
 			uint8_t* result =  m_meomory_for_gl_variables.data() + offset;
-			std::cout << "Found value " << (int)(*result) << std::endl;
 			return result;
 		}
 		else {
@@ -336,7 +334,6 @@ void Interpreter::start(IRFunction* fn) {
 			}
 			else {
 				uint8_t* address = get_operand_address(op);
-				std::cout << "address to be printed: " << reinterpret_cast<void*>(address) << std::endl;
 				type = type.remove_reference();
 
 				IRBasicType basic_type = type.get_ir_basic_type();
@@ -398,7 +395,6 @@ void Interpreter::start(IRFunction* fn) {
 					uint8_t* passed_value_address = get_operand_address(arguments[i]);
 					TypeRef type = parameters[i]->get_data_type();
 					size_t size = type.get_size();
-					std::cout <<"Parameter address: " << * reinterpret_cast<void**>(passed_value_address) << std::endl;
 					uint8_t* argument_value_address = m_frames.back().m_memory_stack.data() + parameters[i]->get_local_mem_offset();
 					memcpy(argument_value_address,passed_value_address,size);
 					values_passed_to_func.push_back(argument_value_address);
@@ -471,10 +467,7 @@ void Interpreter::start(IRFunction* fn) {
 			uint8_t* result_addr = starting_address + offset;
 			uint8_t* result_slot = m_current_frame->m_memory_stack.data() + current_triple->get_local_mem_offset();
 			memcpy(result_slot,&result_addr,sizeof(result_addr));
-			char znak = **(reinterpret_cast<char**>(result_slot));
-			std::cout << znak << std::endl;
 
-			// WAZNE ZAPISUJEMY SZUFLADKÊ Z ADRESEM NIE SAM ADRES POLA, TO ZMIANA DO UJDENOLICENIA WSKANIKÓW
 			m_current_frame->m_triple_addresses[current_triple->get_global_index()] = result_slot;
 			break;
 		}
@@ -566,7 +559,6 @@ void Interpreter::start(IRFunction* fn) {
 			if (opt.has_value()) {
 				uint64_t result = opt.value();
 				void * allocated_memory = malloc(result);
-				std::cout << "Malloc allocated memory :" << (void*)allocated_memory << std::endl;
 				*reinterpret_cast<void**>(result_addr) = allocated_memory;
 				m_current_frame->m_triple_addresses[current_triple->get_global_index()] = result_addr;
 			}
@@ -581,7 +573,6 @@ void Interpreter::start(IRFunction* fn) {
 		}
 		case IROperation::REINTERPRET_CAST:{
 			uint8_t* op_2_addr = get_operand_address(current_triple->m_operands[1]);
-			// nothing to do here 
 			m_current_frame->m_triple_addresses[current_triple->get_global_index()] = op_2_addr;
 			break;
 		}
@@ -592,7 +583,6 @@ void Interpreter::start(IRFunction* fn) {
 			uint8_t* op_2_addr = get_operand_address(current_triple->m_operands[1]);
 			
 			if (op2.get_data_type().is_array()) {
-				// cast on array
 				IRArrayNode* ir_array_node = (IRArrayNode*) op2.get_data_type().get_data_type_node();
 				size_t count = ir_array_node->get_count();
 
@@ -614,10 +604,8 @@ void Interpreter::start(IRFunction* fn) {
 
 				m_current_frame->m_triple_addresses[current_triple->get_global_index()] = result_addr;
 			}
-			else {
-				// single cast
+			else
 				cast_operand(current_triple,op1,op2);
-			}
 
 			break;
 		}
