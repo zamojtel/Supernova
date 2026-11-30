@@ -1,0 +1,22 @@
+
+struct Sample {
+    int [4] values;
+};
+
+void normalize(Sample& s) {
+    // Scalar broadcasting + branchless SIMD select (clamp to [0, 100])
+    int [4] shifted = s.values + 10;
+    s.values = select(shifted < 0, 0, select(shifted > 100, 100, shifted));
+}
+
+int main() {
+    Sample s;
+    s.values[0] = -30;
+    s.values[1] = 15;
+    s.values[2] = 85;
+    s.values[3] = 140;
+
+    normalize(s);
+    print(s.values); // [0,25,95,100]
+    return 0;
+}
