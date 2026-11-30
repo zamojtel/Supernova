@@ -32,6 +32,8 @@ obj/
 # CMake / other
 CMakeFiles/
 CMakeCache.txt
+CMakeUserPresets.json
+out/
 
 # Test / temp
 *.tmp
