@@ -23,9 +23,6 @@ public:
 	}
 
 	operator bool() const {
-		// tu musi byc podmiana 
-		// !node bo teraz dziala tak ze jak node == nullptr to nullptr == nullptr i zwraca true
-		// warunek if(!node) bedzie prawdziwy
 		return m_ptr != nullptr;
 	}
 
@@ -80,7 +77,6 @@ public:
 			m_ptr->release();
 	}
 
-	//AssignmentNode
 	template <class U>
 	ReferencePtr<U> cast() const {
 		U *new_ptr = static_cast<U*>(m_ptr);

@@ -20,20 +20,12 @@
 #include <chrono>
 #include <random>
 #include <numbers>
-//#define ANTLR4CPP_STATIC
-//#pragma comment(lib,"antlr4-runtime.lib")
-
-//#define NOMINMAX
-//#define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <psapi.h>
 #undef ERROR
 #undef VOID
 #undef CONST
-
-
 #include <ParserRuleContext.h>
-
 #include "llvm/IR/LLVMContext.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/IRBuilder.h"
@@ -48,95 +40,8 @@
 #include <llvm/Support/TargetSelect.h>
 #include <llvm/Support/Error.h>
 #include <llvm/Passes/PassBuilder.h>
-
 #include <lua.hpp>
-//#pragma comment(lib, "lua.lib")
-
 #include "Includes.h"
-//
-//#pragma comment(lib, "LLVMCore.lib")
-//#pragma comment(lib, "LLVMExecutionEngine.lib")
-//#pragma comment(lib, "LLVMIRReader.lib")
-//#pragma comment(lib, "LLVMJITLink.lib")
-//#pragma comment(lib, "LLVMObject.lib")
-//#pragma comment(lib, "LLVMOrcDebugging.lib")
-//#pragma comment(lib, "LLVMOrcJIT.lib")
-//#pragma comment(lib, "LLVMOrcShared.lib")
-//#pragma comment(lib, "LLVMOrcTargetProcess.lib")
-//#pragma comment(lib, "LLVMPasses.lib")
-//#pragma comment(lib, "LLVMRuntimeDyld.lib")
-//#pragma comment(lib, "LLVMSupport.lib")
-//#pragma comment(lib, "LLVMTargetParser.lib")
-//#pragma comment(lib, "LLVMX86CodeGen.lib")
-//#pragma comment(lib, "LLVMX86AsmParser.lib")
-//#pragma comment(lib, "LLVMX86Desc.lib")
-//#pragma comment(lib, "LLVMX86Disassembler.lib")
-//#pragma comment(lib, "LLVMX86Info.lib")
-//#pragma comment(lib, "LLVMCoroutines.lib")
-//#pragma comment(lib, "LLVMHipStdPar.lib")
-//#pragma comment(lib, "LLVMipo.lib")
-//#pragma comment(lib, "LLVMFrontendOpenMP.lib")
-//#pragma comment(lib, "LLVMFrontendOffloading.lib")
-//#pragma comment(lib, "LLVMObjectYAML.lib")
-//#pragma comment(lib, "LLVMLinker.lib")
-//#pragma comment(lib, "LLVMVectorize.lib")
-//#pragma comment(lib, "LLVMWindowsDriver.lib")
-//#pragma comment(lib, "LLVMOption.lib")
-//#pragma comment(lib, "LLVMCFGuard.lib")
-//#pragma comment(lib, "LLVMGlobalISel.lib")
-//#pragma comment(lib, "LLVMIRPrinter.lib")
-//#pragma comment(lib, "LLVMInstrumentation.lib")
-//#pragma comment(lib, "LLVMAsmPrinter.lib")
-//#pragma comment(lib, "LLVMSelectionDAG.lib")
-//#pragma comment(lib, "LLVMCodeGen.lib")
-//#pragma comment(lib, "LLVMTarget.lib")
-//#pragma comment(lib, "LLVMObjCARCOpts.lib")
-//#pragma comment(lib, "LLVMScalarOpts.lib")
-//#pragma comment(lib, "LLVMAggressiveInstCombine.lib")
-//#pragma comment(lib, "LLVMInstCombine.lib")
-//#pragma comment(lib, "LLVMTransformUtils.lib")
-//#pragma comment(lib, "LLVMBitWriter.lib")
-//#pragma comment(lib, "LLVMAnalysis.lib")
-//#pragma comment(lib, "LLVMProfileData.lib")
-//#pragma comment(lib, "LLVMSymbolize.lib")
-//#pragma comment(lib, "LLVMDebugInfoGSYM.lib")
-//#pragma comment(lib, "LLVMDebugInfoDWARF.lib")
-//#pragma comment(lib, "LLVMDebugInfoPDB.lib")
-//#pragma comment(lib, "LLVMAsmParser.lib")
-//#pragma comment(lib, "LLVMBitReader.lib")
-//#pragma comment(lib, "LLVMRemarks.lib")
-//#pragma comment(lib, "LLVMBitstreamReader.lib")
-//#pragma comment(lib, "LLVMTextAPI.lib")
-//#pragma comment(lib, "LLVMDebugInfoCodeView.lib")
-//#pragma comment(lib, "LLVMDebugInfoMSF.lib")
-//#pragma comment(lib, "LLVMDebugInfoBTF.lib")
-//#pragma comment(lib, "LLVMCodeGenTypes.lib")
-//#pragma comment(lib, "LLVMMCParser.lib")
-//#pragma comment(lib, "LLVMMCDisassembler.lib")
-//#pragma comment(lib, "LLVMMC.lib")
-//#pragma comment(lib, "LLVMBinaryFormat.lib")
-//#pragma comment(lib, "LLVMDemangle.lib")
-//#pragma comment(lib, "psapi.lib")
-//#pragma comment(lib, "shell32.lib")
-//#pragma comment(lib, "ole32.lib")
-//#pragma comment(lib, "uuid.lib")
-//#pragma comment(lib, "advapi32.lib")
-//#pragma comment(lib, "ws2_32.lib")
-//#pragma comment(lib, "ntdll.lib")
-//#pragma comment(lib, "delayimp.lib")
-//#pragma comment(lib, "kernel32.lib")
-//#pragma comment(lib, "user32.lib")
-//#pragma comment(lib, "gdi32.lib")
-//#pragma comment(lib, "winspool.lib")
-//#pragma comment(lib, "oleaut32.lib")
-//#pragma comment(lib, "comdlg32.lib")
-//#pragma comment(lib, "zstd.lib")
-//
-//#ifdef _DEBUG
-//#pragma comment(lib, "zlibd.lib")
-//#else
-//#pragma comment(lib, "zlib.lib")
-//#endif
 
 class MyContextSuperClass : public antlr4::ParserRuleContext {
 public:
@@ -159,7 +64,6 @@ public:
 #include <Tree/IterativeParseTreeWalker.h>
 #include <tree/ErrorNode.h>
 
-// for printing 
 #include <llvm/MC/TargetRegistry.h>
 #include <llvm/Target/TargetMachine.h>
 #include <llvm/Target/TargetOptions.h>
@@ -169,12 +73,6 @@ public:
 #include "Includes.cpp"
 
 int main(int argc, char* argv[]) {
-	//const fs::path tests_path = argc > 1 ? fs::path{ argv[1] } : fs::path{ "tests" };
-
-	//if (!fs::is_directory(tests_path)) {
-	//	std::cout << "test directory not found: " << fs::absolute(tests_path) << '\n';
-	//	return 1;
-	//}
 
 	if (llvm::InitializeNativeTarget() || llvm::InitializeNativeTargetAsmPrinter()) {
 		std::cout << "failed to initialize LLVM native target\n";

@@ -30,7 +30,6 @@ IROperand IRFunction::get_operand() {
 
 void IRFunction::add_parameter(const std::string &name, const TypeRef& type) {
 	IRVariable* parameter = new IRLocalVariable{name,type,m_parameters.size()};
-	// its present in both vectors
 	m_parameters.push_back(parameter);
 	m_parameter_types.push_back(parameter->get_data_type());
 	m_variables.push_back(parameter);
@@ -45,7 +44,6 @@ IRVariable* IRFunction::add_variable(const std::string& name,const TypeRef& type
 bool IRFunction::is_inline() const { return m_is_inline; }
 
 void IRFunction::remove_blk(IRBasicBlock* blk) {
-	// First of all, we have to clean after removing the block
 	if (!blk)
 		throw std::runtime_error("block is nullptr");
 
@@ -56,9 +54,6 @@ void IRFunction::remove_blk(IRBasicBlock* blk) {
 }
 
 IRConstant* IRFunction::add_constant(const ConstantValue &c) {
-	// TODO sprawdzac czy juz nie ma tej samej stalej 
-	// zeby sie nie tarfialo 5 razy true, albo false
-	// tutaj poprawic 
 	IRDataTypeManager *dtm = m_ir_program->get_dtm_manager();
 	IRConstant* ir_constant = new IRConstant{m_constants.size(), c,dtm->get_basic_type_node(c.get_basic_type())};
 	m_constants.push_back(ir_constant);
@@ -67,9 +62,6 @@ IRConstant* IRFunction::add_constant(const ConstantValue &c) {
 }
 
 IRConstant* IRFunction::add_constant(const StringRef &str_ref) {
-	// TODO sprawdzac czy juz nie ma tej samej stalej 
-	// zeby sie nie tarfialo 5 razy true, albo false
-	// tutaj poprawic 
 	IRDataTypeManager *dtm = m_ir_program->get_dtm_manager();
 	TypeRef type = dtm->get_basic_type_node(IRBasicType::CHAR);
 	type = dtm->add_qualifiers(type,IRQualifiersNode::CONST);
@@ -234,7 +226,6 @@ void IRFunction::compute_dominator_sets() {
 	for (size_t i = 0; i < m_basic_blocks.size();i++)
 		m_basic_blocks[i]->m_dominators.clear();
 
-	// for the first one we put only itself as a dominator
 	m_basic_blocks[0]->m_dominators.insert(m_basic_blocks[0]);
 	for (size_t i = 1; i < m_basic_blocks.size();i++)
 		m_basic_blocks[i]->m_dominators.insert(m_basic_blocks.begin(),m_basic_blocks.end());
@@ -269,7 +260,6 @@ void IRFunction::compute_dominator_sets() {
 		m_basic_blocks[i]->m_idom = nullptr;
 	}
 
-	// to determine idom we search for a second greatest block  
 	for (int i = 1; i < m_basic_blocks.size(); i++) {
 		IRBasicBlock* idom = nullptr;
 		int second_largest_index = -1;
@@ -315,8 +305,6 @@ void IRFunction::compute_live_variables() {
 		m_basic_blocks[i]->m_live_out.clear();
 	}
 
-	// the entry block B0 for parameters 
-	// is treated as the place where parameters are defined
 	for (size_t i = 0; i < m_parameters.size(); i++)
 		m_basic_blocks[0]->m_def.insert(m_parameters[i]);
 
@@ -401,7 +389,6 @@ void IRFunction::compute_live_variables() {
 }
 
 void IRFunction::compute_phi_functions() {
-	// phi insertion 
 	for (IRBasicBlock* blk : m_basic_blocks)
 		blk->m_variable_has_phi.clear();
 
@@ -416,8 +403,6 @@ void IRFunction::compute_phi_functions() {
 			}
 		}
 
-		// X is currently processed block
-		// Y is an element from the dominance_froniter list of block X
 		while (!work_list.empty()) {
 			IRBasicBlock* X = work_list.front();
 			work_list.pop();
@@ -477,8 +462,8 @@ void IRFunction::collect_ssa_variable_candidates() {
 }
 
 void IRFunction::filter_addressable_variables() {
-	// there are 4 cases in which we remove the variable
-	// 1. We take the address of this variable anywhere in the code
+	// There are 4 cases in which we remove the variable
+	// 1. if the address of a variable is taken anywhere in the code
 	// 2. if the left operand is a reference example int& r = x;
 	// 3. if a reference is passed as a parameter
 	// 4. in cases of INC and DEC because both of them modify the variable in place
@@ -576,7 +561,6 @@ void IRFunction::rename_variables_in_block(IRBasicBlock* blk) {
 						if (m_ssa_variable_candidates.count(left_variable) > 0) {
 							m_ssa_variable_stacks[left_variable].push_back(triple->m_operands[1]);
 							pushed_variables.push_back(left_variable);
-							// removing triple
 							blk->remove_triple(triple);
 						}
 					}

@@ -1,5 +1,4 @@
 
-
 class ErrorTraits {
 public:
 	static std::string get_name(ErrorType type);

@@ -5,127 +5,21 @@ private:
 	std::variant<char,uint8_t, uint16_t, uint32_t, uint64_t, int8_t, int16_t, int32_t, int64_t, float, double,bool,StringRef> m_value;
 	uint64_t m_data;
 public:
-	ConstantValue() {}
-	// move to cpp file
-	ConstantValue(IRBasicType type, const void* address) : m_data_type{ type } {
-		switch (type)
-		{
-		case IRBasicType::CHAR: {
-			char value = *reinterpret_cast<const char*>(address);
-			m_value = value;
-			*reinterpret_cast<char*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::INT8: {
-			int8_t value = *reinterpret_cast<const int8_t*>(address);
-			m_value = value;
-			*reinterpret_cast<int8_t*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::INT16: {
-			int16_t value = *reinterpret_cast<const int16_t*>(address);
-			m_value = value;
-			*reinterpret_cast<int16_t*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::INT32:
-		{
-			int32_t value = *reinterpret_cast<const int32_t*>(address);
-			m_value = value;
-			*reinterpret_cast<int32_t*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::INT64:
-		{
-			int64_t value = *reinterpret_cast<const int64_t*>(address);
-			m_value = value;
-			*reinterpret_cast<int64_t*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::UINT8:
-		{
-			uint8_t value = *reinterpret_cast<const uint8_t*>(address);
-			m_value = value;
-			*reinterpret_cast<uint8_t*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::UINT16:
-		{
-			uint16_t value = *reinterpret_cast<const uint16_t*>(address);
-			m_value = value;
-			*reinterpret_cast<uint16_t*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::UINT32:
-		{
-			uint32_t value = *reinterpret_cast<const uint32_t*>(address);
-			m_value = value;
-			*reinterpret_cast<uint32_t*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::UINT64:
-		{
-			uint64_t value = *reinterpret_cast<const uint64_t*>(address);
-			m_value = value;
-			*reinterpret_cast<uint64_t*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::FLOAT:
-		{
-			float value = *reinterpret_cast<const float*>(address);
-			m_value = value;
-			*reinterpret_cast<float*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::DOUBLE:
-		{
-			double value = *reinterpret_cast<const double*>(address);
-			m_value = value;
-			*reinterpret_cast<double*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::STRING: {
-			const uint8_t* ptr;
-			memcpy(&ptr, address, sizeof(ptr));
-
-			m_value = StringRef{ ptr };
-			m_data = 0;
-			memcpy(&m_data, &ptr, sizeof(ptr));
-			break;
-		}
-		case IRBasicType::BOOL:
-		{
-			bool value = *reinterpret_cast<const bool*>(address);
-			m_value = value;
-			*reinterpret_cast<bool*>(&m_data) = value;
-			break;
-		}
-		case IRBasicType::VOID:
-			break;
-		case IRBasicType::NUMBER_OF_TYPES:
-			break;
-		default:
-			throw std::runtime_error("type is not allowed");
-			break;
-		}
-	}
-
-	ConstantValue(char v) :m_data_type{ IRBasicType::CHAR }, m_value{ v } { *reinterpret_cast<char*>(&m_data) = v; }
-	ConstantValue(uint8_t v) :m_data_type{ IRBasicType::UINT8 }, m_value{ v } { *reinterpret_cast<uint8_t*>(&m_data) = v; }
-	ConstantValue(uint16_t v) :m_data_type{ IRBasicType::UINT16 }, m_value{ v } { *reinterpret_cast<uint16_t*>(&m_data) = v; }
-	ConstantValue(uint32_t v) :m_data_type{ IRBasicType::UINT32 }, m_value{ v } { *reinterpret_cast<uint32_t*>(&m_data) = v; }
-	ConstantValue(uint64_t v) :m_data_type{ IRBasicType::UINT64 }, m_value{ v } { *reinterpret_cast<uint64_t*>(&m_data) = v; }
-	ConstantValue(int8_t v) :m_data_type{ IRBasicType::INT8 }, m_value{ v } { *reinterpret_cast<int8_t*>(&m_data) = v; }
-	ConstantValue(int16_t v) :m_data_type{ IRBasicType::INT16 }, m_value{ v } { *reinterpret_cast<int16_t*>(&m_data) = v; }
-	ConstantValue(int32_t v) :m_data_type{ IRBasicType::INT32 }, m_value{ v } { *reinterpret_cast<int32_t*>(&m_data) = v; }
-	ConstantValue(int64_t v) :m_data_type{ IRBasicType::INT64 }, m_value{ v } { *reinterpret_cast<int64_t*>(&m_data) = v; }
-	ConstantValue(float v) :m_data_type{ IRBasicType::FLOAT }, m_value{ v } { *reinterpret_cast<float*>(&m_data) = v; }
-	ConstantValue(double v) :m_data_type{ IRBasicType::DOUBLE }, m_value{ v } { *reinterpret_cast<double*>(&m_data) = v; }
-	ConstantValue(bool v) :m_data_type{ IRBasicType::BOOL }, m_value{ v } { *reinterpret_cast<bool*>(&m_data) = v; }
-	ConstantValue(StringRef v) : m_data_type{ IRBasicType::STRING }, m_value{ v }, m_data{0} { 
-		const uint8_t* ptr = v.get_pointer_address();
-		memcpy(&m_data, ptr, sizeof(ptr));
-	}
+	ConstantValue();
+	ConstantValue(IRBasicType type, const void* address);
+	ConstantValue(char v);
+	ConstantValue(uint8_t v);
+	ConstantValue(uint16_t v);
+	ConstantValue(uint32_t v);
+	ConstantValue(uint64_t v);
+	ConstantValue(int8_t v);
+	ConstantValue(int16_t v);
+	ConstantValue(int32_t v);
+	ConstantValue(int64_t v);
+	ConstantValue(float v);
+	ConstantValue(double v);
+	ConstantValue(bool v);
+	ConstantValue(StringRef v);
 
 	template <class T>
 	static ConstantValue from_optional(const std::optional<T> &v) 
@@ -175,6 +69,7 @@ public:
 		default:
 			break;
 		}
+		return std::nullopt;
 	}
 
 	template <class To>
@@ -216,6 +111,8 @@ public:
 		default:
 			break;
 		}
+
+		return std::nullopt;
 	}
 
 	template <class T>
@@ -228,26 +125,13 @@ public:
 		}
 	}
 
-	bool is_empty() const {
-		return m_data_type.has_value();
-	}
-
-	IRBasicType get_basic_type() const {
-		return m_data_type.value();
-	}
-
-	//ConstantValue ConstantValue::safe_convert(IRBasicType convert_to) const
-
+	bool is_empty() const;
+	IRBasicType get_basic_type() const;
 	ConstantValue safe_convert(IRBasicType convert_to) const;
-
 	ConstantValue unsafe_convert(IRBasicType convert_to) const;
-
-	// move to cpp 
 	std::string to_string() const;
-
 	uint8_t* get_address();
 };
-
 
 std::ostream& operator<<(std::ostream& o, const ConstantValue& val) {
 	o << val.to_string();

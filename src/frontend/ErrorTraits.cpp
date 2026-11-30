@@ -1,5 +1,4 @@
 
-
 std::string ErrorTraits::get_name(ErrorType type) {
 	switch (type)
 	{
@@ -47,6 +46,5 @@ std::string ErrorTraits::get_name(ErrorType type) {
 }
 
 ErrorType ErrorTraits::get_type(const std::string& type) {
-	// TODO modify later
 	return ErrorType{ 0 };
 }

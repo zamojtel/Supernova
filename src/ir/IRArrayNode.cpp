@@ -6,7 +6,6 @@ IRArrayNode::IRArrayNode(IRDataTypeManager* dtm, const TypeRef& ref, size_t s) :
 IRDataTypeNodeType IRArrayNode::get_node_type() const { return IRDataTypeNodeType::ARRAY; }
 
 size_t IRArrayNode::calculate_size() {
-	// DOKONCZYC #TUTAJ
 	try {
 		size_t element_size = m_element_type.get_size();
 		return element_size * m_count;

@@ -1,23 +1,4 @@
 
-// integers 
-// INT8, // 0
-// INT16, // 1 
-// INT32, // 2 
-// INT64, // 3
-// UINT8, // 4
-// UINT16, // 5
-// UINT32, // 6
-// UINT64, // 7
-// floating point values 
-// FLOAT, // 8
-// DOUBLE, // 9
-// boolean
-// BOOL, // 10
-// STRING // 11
-// ERROR, // 12
-// VOID, // 13
-
-// 0 it will hold the information about a single type of data
 struct IRDataTypeTraits {
 	int size;
 	static bool can_implicitly_convert(const TypeRef& from, const TypeRef& to);

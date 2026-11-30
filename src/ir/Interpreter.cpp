@@ -130,7 +130,6 @@ void Interpreter::start(IRFunction* fn) {
 
 			break;
 		}
-		// mutual block for all executor operations 
 		case IROperation::INC:
 		case IROperation::DEC:
 		case IROperation::ADD:
@@ -216,9 +215,6 @@ void Interpreter::start(IRFunction* fn) {
 			}
 
 			pop_frame();
-
-			// TODO: restore the callback after implementing safe return-value passing
-			// m_listener->function_call_end(out_fun,return_value_address);
 
 			break;
 		}
@@ -475,13 +471,11 @@ void Interpreter::start(IRFunction* fn) {
 			IROperand object = current_triple->m_operands[0];
 			IROperand member_field = current_triple->m_operands[1];
 
-			// the address of the object the member is accessed on 
 			uint8_t* base_object_address = get_operand_address(object);
 			IRMember* ir_member = member_field.get_member();
 			size_t member_offeset = ir_member->get_offset();
 			uint8_t* exact_field_address = base_object_address + member_offeset;
 
-			// under the triple address the exact_field_address is coppied
 			uint8_t* result_address = m_current_frame->m_memory_stack.data() + current_triple->get_local_mem_offset();
 
 			memcpy(result_address,&exact_field_address,sizeof(exact_field_address));

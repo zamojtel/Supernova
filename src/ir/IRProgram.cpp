@@ -1,6 +1,4 @@
 
-// For testing 
-// move somewhere else 
 extern "C" __declspec(dllexport) int function(int x) {
 	return x + 1;
 }
@@ -16,7 +14,6 @@ void print_string(const char * str) {
 }
 
 void print_char_array(const char* data,size_t count) {
-	
 	std::string message;
 	for (size_t i = 0; i < count && data[i] != '\0';i++)
 		message.push_back(data[i]);
@@ -262,27 +259,11 @@ size_t IRProgram::calculate_size_required_for_global_variables() {
 	return current_offset;
 }
 
-//IRFunction* IRProgram::get_function(const std::string& name, const std::vector<IROperand>& arguments) {
-//	for (const auto& [fn_name,functions]: m_functions ) {
-//		if (fn_name == name) {
-//			for (size_t i = 0; i < functions.size(); i++) {
-//				IRFunction* fn = functions[i];
-//				// reminder as for now parameters can only be variables it has to be changed later
-//				if (fn->compare_arguments(arguments))
-//					return fn;
-//			}
-//		}
-//	}
-//
-//	return nullptr;
-//}
-
 IRFunction* IRProgram::get_function(const std::string& name, const std::vector<TypeRef>& argument_types) {
 	for (const auto& [fn_name,functions]: m_functions ) {
 		if (fn_name == name) {
 			for (size_t i = 0; i < functions.size(); i++) {
 				IRFunction* fn = functions[i];
-				// reminder as for now parameters can only be variables it has to be changed later
 				if (fn->compare_arguments(argument_types))
 					return fn;
 			}

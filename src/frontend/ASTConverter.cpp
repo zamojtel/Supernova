@@ -137,11 +137,9 @@ IROperand ASTConverter::get_op(const ReferencePtr<AbstractSyntaxTreeNode> &node)
 }
 
 void ASTConverter::set_op(const ReferencePtr<AbstractSyntaxTreeNode>& node,const IROperand& op) {
-	// Pomyslec o setterze 
 	node->m_operand = op;
 }
 
-// Collects all function signatures and ...
 void ASTConverter::first_pass(const ReferencePtr<AbstractSyntaxTreeNode>& node) {
 	find_function_signatures(node);
 }
@@ -153,14 +151,12 @@ void ASTConverter::second_pass(const ReferencePtr<AbstractSyntaxTreeNode>& node)
 void ASTConverter::build_ir_data_type_from_ast(size_t line_number,const ReferencePtr<DataTypeNode>& dtn) {
 	auto list = dtn->get_modifier_list();
 
-	// if the type for this dtn is already built we return 
 	if (dtn->m_ir_data_type)
 		return;
 
 	TreeNodeType tree_node_type = dtn->get_fundamental_type()->get_tree_node_type();
 	TypeRef current_ref;
 
-	// UNIA, STRUCT, TABLICA
 	if (tree_node_type == TreeNodeType::IDENTIFIER) {
 		ReferencePtr<IdentifierNode> id_node = dtn->get_fundamental_type().cast<IdentifierNode>();
 		std::optional<IROperand> result = m_symbol_table.find_symbol(id_node->get_identifier());
@@ -247,7 +243,6 @@ void ASTConverter::find_function_signatures(const ReferencePtr<AbstractSyntaxTre
 		m_coder.set_basic_block(m_current_fn->get_basic_blk(0));
 		for (size_t i = 0; i < nodes->get_count(); i++) {
 			auto node = nodes->get_child(i);
-			// currently only functions are processed 
 			if (node->get_tree_node_type() != TreeNodeType::DECLARATION)
 				find_function_signatures(node);
 		}
@@ -310,20 +305,16 @@ void ASTConverter::find_function_signatures(const ReferencePtr<AbstractSyntaxTre
 				std::string msg = std::format("symbol {} is already used.",variable_name);
 				m_ast_converter_listener->error({ ErrorType::UNKNOWN_ERROR,current_node->get_line_number(),msg});
 			}
-			// something may be off here
 			IRGlobalVariable* variable = m_ir_program->add_variable(variable_name, dtn->m_ir_data_type);
-			// check here
 			m_symbol_table.add_symbol(variable_name,{variable});
-
 		}
+
 		break;
 	}
 	case TreeNodeType::DECLARATION_LIST_ITEM: {
-		ReferencePtr<DeclarationListItemNode> current_node = node.cast<DeclarationListItemNode>();
 
 		break;
 	}
-	// gather into one
 	case TreeNodeType::STRUCT: {
 		ReferencePtr<StructNode> current_node = node.cast<StructNode>();
 		ReferencePtr<IdentifierNode> identifier_node = current_node->get_identifier_node();
@@ -386,7 +377,6 @@ void ASTConverter::implicit_conversion(size_t line_number, const TypeRef& to,IRO
 	}
 
 	if (to_type.is_pointer()) {
-		// const moze byc przed pointerem trzeba rozpatrzec ten przypadek 
 		if (!IRDataTypeTraits::can_implicitly_convert_pointers(from.get_data_type(), to)) {
 			std::string msg = std::format(
 				"cannot implicitly convert from type {} to type {}",
@@ -403,7 +393,6 @@ void ASTConverter::implicit_conversion(size_t line_number, const TypeRef& to,IRO
 		return;
 	}
 
-	// a string is not allow to be implicitly converted to anything else
 	if (from_value.is_string() != to_value.is_string()) {
 		m_ast_converter_listener->error(
 			{
@@ -419,8 +408,6 @@ void ASTConverter::implicit_conversion(size_t line_number, const TypeRef& to,IRO
 		return;
 	}
 
-
-	// TODO write in a more concise way it should work for other types and pointers to them to structs etc.
 	if ((from.get_data_type().is_pointer() || from.get_data_type().is_composite()) && to.is_basic_data_type())
 	{
 		std::string msg = std::format(
@@ -511,7 +498,6 @@ void ASTConverter::handle_initialization_list(size_t line_number,IROperand targe
 	if (clean_type.is_composite()) {
 		IRCompositeTypeNode* composite_node = static_cast<IRCompositeTypeNode*>(clean_type.get_data_type_node());
 
-		// two cases
 		if (init_list_node->get_type() == TreeNodeType::NAMED_INITIALIZATION_LIST) {
 			ReferencePtr<ListNode<NamedListElementNode>> list = init_list_node.cast<NamedInitializationListNode>()->get_named_element_list();
 
@@ -800,7 +786,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		break;
 	}
 	case TreeNodeType::DATA_TYPE: {
-		// OK
 		break;
 	}
 	case TreeNodeType::STRING_LITERAL: {
@@ -825,12 +810,9 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		ReferencePtr<DataTypeNode> dtn = current_node->get_data_type_node();
 		build_ir_data_type_from_ast(current_node->get_line_number(),dtn);
 
-		//MyType type = { .flag =true ,.value = 123,stuff = 0.456}
-
 		if (m_current_fn) {
 			for (size_t i = 0; i < list->get_child_count(); i++) {
 				ReferencePtr<DeclarationListItemNode> current_item = list->get_element(i).cast<DeclarationListItemNode>();
-				//current_item->get_child(i);
 
 				std::string variable_name = current_item->get_indentifier_node()->get_identifier();
 				TypeRef type = dtn->m_ir_data_type;
@@ -848,7 +830,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 				if (expr_node.get_ptr() != nullptr) {
 					TreeNodeType type_node = expr_node->get_type();
 					if (type_node == TreeNodeType::NAMED_INITIALIZATION_LIST || type_node == TreeNodeType::UNNAMED_INITIALIZATION_LIST) {
-						// handle_initialization_list
 						handle_initialization_list(current_node->get_line_number(),variable,expr_node);
 					}
 					else {
@@ -857,7 +838,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 						int line_number = current_node->get_line_number();
 						implicit_conversion(current_node->get_line_number(),variable->get_data_type(), expr_op);
 
-						// for handling reference 
 						if (variable->get_data_type().is_reference()) {
 							if (variable->get_data_type().remove_reference().remove_qualifiers() != expr_op.get_data_type().remove_reference().remove_qualifiers()) {
 								std::string msg = std::format("can't assign value of different type to the reference variable from {} to {}",expr_op.get_data_type().to_string(), variable->get_data_type().to_string());
@@ -872,7 +852,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 							}
 						}
 
-						// for handling pointers
 						if (variable->get_data_type().is_pointer() && expr_op.get_data_type().is_pointer()) {
 
 							bool res1 = expr_op.get_data_type().remove_pointer().is_const();
@@ -895,11 +874,9 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 	}
 	case TreeNodeType::DECLARATION_LIST_ITEM: {
 		ReferencePtr<DeclarationListItemNode> current_node = node.cast<DeclarationListItemNode>();
-		// EMPTY
 		break;
 	}
 	case TreeNodeType::IF: {
-		// OK
 		ReferencePtr<IfNode> current_node = node.cast<IfNode>();
 
 		IRBasicBlock* stmt_blk = m_current_fn->add_basic_block("if_stmt");
@@ -921,8 +898,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 
 		m_coder.set_basic_block(stmt_blk);
 		post_order_traverse(current_node->m_stmt);
-		// TODO
-		// USUNAC jmp W PRZYPADKU IF które koñcz¹ siê return 
 		if (current_node->m_else_stmt) {
 			m_coder.set_basic_block(else_stmt_blk);
 			post_order_traverse(current_node->m_else_stmt);
@@ -955,8 +930,7 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		IRBasicBlock* condition_blk = m_current_fn->add_basic_block("Condition");
 		IRBasicBlock* while_blk = m_current_fn->add_basic_block("Body");
 		IRBasicBlock* after_while_blk = m_current_fn->add_basic_block("AfterWhile");
-		m_coder.add_triple(current_node->get_line_number(), IROperation::JMP, condition_blk); // 1
-
+		m_coder.add_triple(current_node->get_line_number(), IROperation::JMP, condition_blk);
 		m_coder.set_basic_block(condition_blk);
 
 		convert_control_flow_condition(current_node->get_condition(), while_blk, after_while_blk);
@@ -966,7 +940,7 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		m_condition_loop_blk.push_back(condition_blk);
 		m_coder.set_basic_block(while_blk);
 		post_order_traverse(current_node->get_block());
-		m_coder.add_triple(current_node->get_line_number(), IROperation::JMP, condition_blk); //1 
+		m_coder.add_triple(current_node->get_line_number(), IROperation::JMP, condition_blk);
 		m_after_loop_blk.pop_back();
 		m_condition_loop_blk.pop_back();
 
@@ -974,7 +948,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		break;
 	}
 	case TreeNodeType::DO_WHILE: {
-		// continue trzeba tutaj przemyslec 
 		ReferencePtr<DoWhileNode> current_node = node.cast<DoWhileNode>();
 		IRBasicBlock* do_while_blk = m_current_fn->add_basic_block("Body");
 		IRBasicBlock* condition_blk = m_current_fn->add_basic_block("do_while Condition");
@@ -994,7 +967,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 
 		break;
 	}
-	// #TODO remove lines with m_current_basic_block = ... 
 	case TreeNodeType::FOR: {
 		ReferencePtr<ForNode> current_node = node.cast<ForNode>();
 
@@ -1047,7 +1019,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		break;
 	}
 	case TreeNodeType::BLOCK: {
-		//OK
 		ReferencePtr<BlockNode> current_node = node.cast<BlockNode>();
 		for (size_t i = 0; i < current_node->get_child_count(); i++)
 			post_order_traverse(current_node->get_child(i));
@@ -1075,7 +1046,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 			post_order_traverse(node->get_child(i));
 		break;
 	}
-	// second_pass
 	case TreeNodeType::PROG: {
 		ReferencePtr<ProgNode> current_node = node.cast<ProgNode>();
 		m_current_fn = m_global_fn;
@@ -1127,7 +1097,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 					casted_composite_node_type->add_field(member_data_type_ref,field_name);
 				}
 
-				// struct or union are fully processed
 				try {
 					casted_composite_node_type->close();
 				}
@@ -1239,25 +1208,9 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		IRTriple *triple = m_coder.add_triple(current_node->get_line_number(),IROperation::ASSERT,op);
 		break;
 	}
-	//case TreeNodeType::MEMCPY: {
-	//	ReferencePtr<MemcpyNode> current_node = node.cast<MemcpyNode>();
-	//	post_order_traverse(current_node->get_destination());
-	//	post_order_traverse(current_node->get_source());
-	//	post_order_traverse(current_node->get_count());
-	//	
-	//	IROperand destination = get_op(current_node->get_destination());
-	//	IROperand source = get_op(current_node->get_source());
-	//	IROperand count = get_op(current_node->get_count());
-
-	//	IRTriple* triple = m_coder.add_triple(current_node->get_line_number(), IROperation::MEMCPY, destination, source, count);
-
-	//	set_op(current_node,triple);
-	//	break;
-	//}
 	case TreeNodeType::PRINT: {
 		ReferencePtr<PrintNode> current_node = node.cast<PrintNode>();
 		post_order_traverse(current_node->m_expr);
-		// only numeric types can be printed as for now 
 		IROperand op = get_op(current_node->m_expr);
 		
 		IRTriple* triple = m_coder.add_triple(current_node->get_line_number(),IROperation::PRINT,op);
@@ -1281,7 +1234,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 			IROperand expected_result_type = m_current_fn->get_return_type();
 			m_current_fn->get_return_type();
 
-			// TODO change the order of arguments 
 			implicit_conversion(current_node->get_line_number(),m_current_fn->get_return_type(),return_value);
 
 			IRTriple* triple = m_coder.add_triple(current_node->get_line_number(),IROperation::RETURN,return_value);
@@ -1319,7 +1271,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 	case TreeNodeType::INC: {
 		ReferencePtr<IncrementationNode> current_node = node.cast<IncrementationNode>();
 		post_order_traverse(current_node->get_expr_node());
-		// collect the old value 
 		IROperand expr_op = get_op(current_node->get_expr_node());
 		if (current_node->get_post_inc()) {
 			IRTriple* coppied_value_triple = m_coder.add_triple(current_node->get_line_number(), IROperation::COPY, expr_op);
@@ -1356,7 +1307,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 	}
 	case TreeNodeType::STRUCT: {
 		ReferencePtr<StructNode> current_node = node.cast<StructNode>();
-		
 		break;
 	}
 	case TreeNodeType::UNION: {
@@ -1423,18 +1373,13 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 				expr_op = c;
 				break;
 			}
-			// special case 
 			case IRBasicType::UINT32: {
 				uint32_t value = cv.get_value<uint32_t>();
 				if (value == int32_min_magnitude) {
 					ConstantValue min_value = ConstantValue(std::numeric_limits<int32_t>::min());
 					IRConstant* c = m_current_fn->add_constant(min_value);
-					//set_op(current_node,c);
 					expr_op = c;
-				/*	handled_as_constant = true;*/
 				}
-				// value greater than int_max
-				// followed by c# numeric literals convention
 				else {
 					ConstantValue new_cv = cv.unsafe_convert(IRBasicType::INT64);
 					int64_t value = cv.get_value<int64_t>();
@@ -1444,14 +1389,12 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 
 				break;
 			}
-			// special case 
 			case IRBasicType::UINT64: {
 				uint64_t value = cv.get_value<uint64_t>();
 				if (value == int64_min_magnitude) {
 					ConstantValue min_value = ConstantValue(std::numeric_limits<int64_t>::min());
 					IRConstant *c = m_current_fn->add_constant(min_value);
 					expr_op = c;
-					//handled_as_constant = true;
 				}
 				else {
 					std::string msg = std::format("value overflow");
@@ -1537,8 +1480,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 
 		post_order_traverse(array_name_expr);
 		post_order_traverse(index_expr);
-		// t[1] = 10; write 
-		// x = x + t[0]; read 
 		IROperand array_name_expr_op =  get_op(array_name_expr);
 		IROperand array_index_expr_op =  get_op(index_expr);
 
@@ -1571,10 +1512,8 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		break;
 	}
 }
-// special function for generating blocks of code for conditions
+
 void ASTConverter::convert_control_flow_condition(const ReferencePtr<AbstractSyntaxTreeNode>& condition, IRBasicBlock* true_blk, IRBasicBlock* false_blk) {
-	//schodzimi tutaj kiedy chcemy wygenerowac poprawny kod dla warunkow logicznych
-	// czyli odpowiednie skoki do blkow itd.
 
 	switch (condition.get_ptr()->get_tree_node_type())
 	{
@@ -1593,7 +1532,6 @@ void ASTConverter::convert_control_flow_condition(const ReferencePtr<AbstractSyn
 		break;
 	}
 	case TreeNodeType::BOOLEAN_NOT: {
-		// swaping blocks 
 		convert_control_flow_condition(condition.get_ptr()->get_child(0), false_blk, true_blk);
 		break;
 	}
@@ -1641,7 +1579,6 @@ void ASTConverter::convert(ASTConverterListener* listener) {
 	first_pass(m_prog);
 	second_pass(m_prog);
 	m_symbol_table.pop_layer();
-	//printer
 	auto& map = m_ir_program->get_functions();
 	for (auto& [key,fns] : map) {
 		for (auto&fn :fns) {
@@ -1653,10 +1590,6 @@ void ASTConverter::convert(ASTConverterListener* listener) {
 		}
 	}
 	
-	IRPrinter printer;
-
-
-	// TODO MOVE FROM HERE 
 	m_ir_program->calculate_memory_layout();
 
 	FunctionReturnChecker return_checker;
@@ -1666,6 +1599,4 @@ void ASTConverter::convert(ASTConverterListener* listener) {
 		m_coder.add_triple(0,IROperation::RETURN);
 	}
 
-	//std::cout << "Before expanding" << std::endl;
-	//printer.print_ir_representation(*m_ir_program);
 }

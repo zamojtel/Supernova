@@ -87,9 +87,6 @@ void TestSuites::run_language_tests(const fs::path& tests_path) {
 		"array_cast_1",
 		"array_cast_2",
 		"table_return_2",
-		// -------- works --------------
-		//"domination_frontiers_1"
-		// -------- broadcasting tests--------------
 		"array_operation_1",
 		"select_7",
 		"select_8",
@@ -98,9 +95,8 @@ void TestSuites::run_language_tests(const fs::path& tests_path) {
 		"broadcasting_1",
 		"broadcasting_2",
 		"broadcasting_3",
-		"broadcasting_4", // shorter vector than 7
-		"broadcasting_5", // shorter vector than 9
-		// ----------- select tests ------------------
+		"broadcasting_4",
+		"broadcasting_5",
 		"basic_select_1",
 		"basic_select_1_v2",
 		"basic_select_1_v3",

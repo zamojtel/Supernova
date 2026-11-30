@@ -1,16 +1,12 @@
 
 IRChecker::IRChecker(IRProgram* p) : m_ir_program{ p }, m_dtm{p->get_dtm_manager()} {}
 
-// TODO: NAPRAWIC ten check_triple();
 void IRChecker::check_function(IRFunction* fn) {
 	for (int i = 0; i < fn->m_basic_blocks.size(); i++) {
 		auto& triples = fn->m_basic_blocks[i]->get_all_triples();
-		//for (int j = 0; j < triples.size(); j++)
-			//check_triple(triples[j]);
 	}
 }
 
-// TODO CORRECT THIS CHECKER
 void IRChecker::check_triple(IRTriple* triple)
 {
 	IROperandType left_op_type = IROperandType::NO_OPERAND;
@@ -119,9 +115,6 @@ void IRChecker::check_triple(IRTriple* triple)
 	{
 		TypeRef type1 = op1->get_data_type().remove_reference();
 		TypeRef type2 = op2->get_data_type().remove_reference();
-		
-		// zrobic to bez iteratora 
-		// sprawdzic size wybrac wiekszy 
 
 		if (type1.is_array() || type2.is_array()) {
 			size_t arr1_size = type1.is_array() ? static_cast<IRArrayNode*>(type1.get_data_type_node())->m_count : 0;
@@ -277,7 +270,6 @@ void IRChecker::check_triple(IRTriple* triple)
 		TypeRef left_type = op1->get_data_type().remove_reference().remove_all_extents().remove_qualifiers();
 		TypeRef right_type = op2->get_data_type().remove_reference().remove_all_extents().remove_qualifiers();
 
-		// both type should be integers 
 		if (!left_type.is_integer() || !right_type.is_integer()) {
 			m_listener->add_error(
 				triple->m_line_number,
@@ -311,7 +303,6 @@ void IRChecker::check_triple(IRTriple* triple)
 		break;
 	}
 	case IROperation::ARRAY_TO_POINTER: {
-		// TODO add coditions
 		triple->m_data_type = op1->get_data_type();
 		break;
 	}
@@ -394,7 +385,6 @@ TypeRef IRChecker::check_arithmetic_operation_possible(IRTriple *triple) const {
 	if (r1.is_error() || r2.is_error())
 		return m_dtm->get_error();
 
-	// this is temporary 
 	auto t1 = r1.remove_reference().remove_qualifiers();
 	auto t2 = r2.remove_reference().remove_qualifiers();
 	if (t1.is_string() || t2.is_string()) {
@@ -439,7 +429,6 @@ TypeRef IRChecker::check_arithmetic_operation_possible(IRTriple *triple) const {
 			return m_dtm->get_error();
 	}
 
-	// dobra tutaj trzeba rozpatrzeæ CONST int [] arr;
 	if (r1.is_array() && r2.is_array()) {
 		std::vector<size_t> arr1_dimensions = r1.get_all_extents_size();
 		std::vector<size_t> arr2_dimensions = r2.get_all_extents_size();
@@ -451,24 +440,20 @@ TypeRef IRChecker::check_arithmetic_operation_possible(IRTriple *triple) const {
 			size_t min_size = std::max(arr1_size, arr2_size);
 			if (arr1_size >= arr2_size) {
 				if (max_size % min_size == 0)
-					// mozemy robic broadcasting
 					return r1.get_data_type_node();
 				else
-					// nie mozemy robic broadcastingu
 					return m_dtm->get_error();
 			}
 			else {
 				if (max_size % min_size == 0)
 					return r2.get_data_type_node();
 				else
-					// nie mozemy robic broadcastingu
 					return m_dtm->get_error();
 			}
 		}
 		else if (arr1_dimensions == arr2_dimensions) {
 			TypeRef array_content_ref1 = r1.remove_all_extents();
 			TypeRef array_content_ref2 = r2.remove_all_extents();
-			// DO PRZEMYSLENIA 
 			return r1.get_data_type_node();
 		}
 		else
@@ -517,7 +502,6 @@ void IRChecker::deduce_triple_data_type(IRTriple* triple) {
 		triple->m_data_type = op1->get_data_type();
 		return;
 	}
-	// OK!
 	case IROperation::LE:
 	case IROperation::LT:
 	case IROperation::GE:
@@ -541,7 +525,6 @@ void IRChecker::deduce_triple_data_type(IRTriple* triple) {
 	case IROperation::BITWISE_AND:
 	case IROperation::BITWISE_OR:
 	{
-		// here
 		if (!check_operand_types(*op1,*op2)) {
 			triple->m_data_type = m_dtm->get_error();
 			return;
@@ -552,30 +535,19 @@ void IRChecker::deduce_triple_data_type(IRTriple* triple) {
 		return;
 	}
 	case IROperation::RETURN: {
-		//triple->m_data_type = m_ir_program->get_dtm_manager()->get_error();
 		triple->m_data_type = m_dtm->get_error();
 		return;
 	}
-	case IROperation::CAST: {
-		//triple->m_data_type = op1->get_data_type();
+	case IROperation::CAST:
 		return;
-	}
-	case IROperation::REINTERPRET_CAST: {
-		//triple->m_data_type = op1->get_data_type();
+	case IROperation::REINTERPRET_CAST:
 		return;
-	}
-	case IROperation::INC: {
-		//triple->m_data_type = 
+	case IROperation::INC:
 		return;
-	}
-	case IROperation::DEC: {
-		
+	case IROperation::DEC:
 		return;
-	}
-	case IROperation::FUNCTION_CALL: {
-		
+	case IROperation::FUNCTION_CALL:
 		return;
-	}
 	default:
 		break;
 	}

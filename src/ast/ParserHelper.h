@@ -15,12 +15,6 @@ public:
 		UL
 	};
 
-	//uint8_t m_bit_mask;
-	// 0 NONE 
-	// 1 U
-	// 2 L
-	// 3 UL <-> LU
-
 	struct ParsedIntegerLiteral {
 		static constexpr unsigned int UNSIGNED_FLAG = 1;
 		static constexpr unsigned int LONG_FLAG = 2;
@@ -153,13 +147,10 @@ public:
 			}
 		}
 		catch (std::runtime_error &e) {
-			// sprawdzic w dokumentacji jak dzia³a strtoull
-			// zeby wychwycic kiedy dostaniemy wartoœæ spoza
 			throw std::runtime_error("numeric literal out of range");
 		}
 
 		ConstantValue cv;
-		// napisac to jakoœ krócej 
 		if (is_long && is_unsigned) {
 			cv = ConstantValue{converted_value};
 		}

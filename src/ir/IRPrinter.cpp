@@ -76,8 +76,6 @@ std::string IRPrinter::ir_operation_to_string(const IROperation op) const {
 		return "LEFT_SHIFT";
 	case IROperation::RIGHT_SHIFT:
 		return "RIGHT_SHIFT";
-	//case IROperation::MEMCPY:
-	//	return "MEMCPY";
 	case IROperation::ARRAY_TO_POINTER:
 		return "ARRAY_TO_POINTER";
 	case IROperation::WRITE_TO_POINTER:
@@ -119,7 +117,6 @@ void IRPrinter::print_ir_representation(IRProgram& p) {
 			std::cout << "============================" << std::endl;
 			std::cout << "Parameters: " << std::endl;
 			for (auto *param : fn->get_parameters())
-				//std::cout << IRDataTypeTraits::get_name(param->get_data_type()) << " " << param->get_variable_name() << " " << std::endl;
 				std::cout << param->get_data_type().to_string() << " " << param->get_variable_name() << " " << std::endl;
 			std::cout << "============================" << std::endl;
 
@@ -137,7 +134,6 @@ void IRPrinter::print_ir_representation(IRProgram& p) {
 }
 
 void IRPrinter::print_triple(IRTriple* triple) {
-	// TODO remove get_name(...)
 	std::string data_type_str = triple->get_data_type().to_string();
 	size_t gl_index = triple->get_global_index();
 	std::cout <<"T"<<gl_index << " : " << data_type_str << " T" << triple->m_index << " " << ir_operation_to_string(triple->m_operation) << " ";
@@ -221,7 +217,6 @@ void IRPrinter::print_operand(const IROperand& op) const {
 	}
 	case IROperandType::TRIPLE: {
 		IRTriple* triple = op.get_triple();
-		//std::cout << "T" << triple->m_index;
 		std::cout << "T" << triple->get_global_index();
 		break;
 	}
@@ -336,7 +331,6 @@ void IRPrinter::print_dominators(const IRFunction* fn) const {
 
 void IRPrinter::print_dominance_frontiers(const IRFunction* fn) const {
 	const std::vector<IRBasicBlock*> blks = fn->get_basic_blocks();
-	// TODO: correct printing
 	for (size_t i = 0; i < blks.size(); i++) {
 		std::cout << "===========================" << std::endl;
 		std::cout << "B_{" << i << "}" << std::endl;

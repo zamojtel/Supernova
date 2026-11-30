@@ -1,5 +1,4 @@
 
-// jak jest const IROperand &op to mozna przekazywac tymczasowe obiekty 
 void SymbolTable::add_symbol(const std::string &name,const IROperand& op) {
 	m_layers.back().add(name,op);
 }

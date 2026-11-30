@@ -29,9 +29,8 @@ void SupernovaCompiler::compile_to_ir(const std::string& source_code,bool verbos
 	parser.addErrorListener(&errorListener);
 
 	antlr4::tree::ParseTree* tree = parser.prog();
-	if (errorListener.m_syntax_error) {
-		throw std::runtime_error("error1 -------------");
-	}
+	if (errorListener.m_syntax_error)
+		throw std::runtime_error("syntax error");
 
 	ReferencePtr<ProgNode> prog = static_cast<MyContextSuperClass*>(tree)->m_node.cast<ProgNode>();
 
@@ -90,7 +89,7 @@ void SupernovaCompiler::compile_to_ir(const std::string& source_code,bool verbos
 	if (inliner.m_inline_instance_counter != 0 &&
 		inliner.m_inline_instance_counter - expansions_before < expected_inline_expansions) {
 		std::cout << "not all inline function calls were expanded\n";
-		throw std::runtime_error("error2 ----------- not all functions were inlined");
+		throw std::runtime_error("failed to inline all functions");
 	}
 
 	IRPrinter printer_new;
@@ -113,7 +112,7 @@ void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
 
 	if (!jit_result) {
 		llvm::errs() << llvm::toString(jit_result.takeError()) << '\n';
-		throw std::runtime_error("error 3 ---------- jit related");
+		throw std::runtime_error("failed to initialize LLJIT");
 	}
 
 	m_jit = std::move(*jit_result);
@@ -125,7 +124,6 @@ void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
 			module.setTargetTriple(m_jit->getTargetTriple().str());
 			bool broken = llvm::verifyModule(module, &llvm::errs());
 			if (!broken) {
-				// llvm optimization
 				llvm::LoopAnalysisManager LAM;
 				llvm::FunctionAnalysisManager FAM;
 				llvm::CGSCCAnalysisManager CGAM;
@@ -147,11 +145,11 @@ void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
 	);
 
 	if (invalid_module)
-		throw std::runtime_error("error 3 ----- invalid module ");
+		throw std::runtime_error("LLVM IR module verification failed");
 
 	if (auto error = m_jit->addIRModule(std::move(llvm_module))) {
 		llvm::errs() << llvm::toString(std::move(error)) << '\n';
-		throw std::runtime_error("error 4 ---- problem with adding module");
+		throw std::runtime_error("failed to add LLVM IR module to JIT");
 	}
 }
 

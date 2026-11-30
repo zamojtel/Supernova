@@ -2,17 +2,15 @@
 Test2::Test2(const std::string& formula, std::vector<double>& v) : m_formula{ formula }, m_input{v}, m_jit_output(v.size()), m_lua_output(v.size()) {
 	m_L = luaL_newstate();
 	luaL_openlibs(m_L);
-	// plus co robi co
+
 	int n = static_cast<int>(m_input.size());
-	// tworzymy tablicê o rozmiarze n (l¹duje na szczycie stosu: -1)
 	lua_createtable(m_L, n, 0);
 	for (int i = 0; i < n; ++i) {
-		lua_pushnumber(m_L, m_input[i]); // liczba wchodzi na -1, tablica przesuwa siê na -2
-		lua_rawseti(m_L, -2, i + 1);     // tablica[i + 1] = liczba (i zdejmuje liczbê ze stosu)
+		lua_pushnumber(m_L, m_input[i]);
+		lua_rawseti(m_L, -2, i + 1);
 	}
-	lua_setglobal(m_L, "input_arr");     // zapisuje tablice jako globalna "input_arr" i zdejmuje ze stosu
 
-	// tworzymy pusta tablicê na wyniki jako "output_arr"
+	lua_setglobal(m_L, "input_arr");
 	lua_createtable(m_L, n, 0);
 	lua_setglobal(m_L, "output_arr");
 }

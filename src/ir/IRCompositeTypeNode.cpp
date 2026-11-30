@@ -31,7 +31,6 @@ size_t IRCompositeTypeNode::calculate_size() {
 			TypeRef ref = member->get_data_type();
 			if (ref.has_size()) {
 				size_t size = ref.get_size();
-				// its zero because every field in the union starts at the same offset 
 				member->set_offset(0);
 				max_field_size = std::max(max_field_size,ref.get_size());
 			}
