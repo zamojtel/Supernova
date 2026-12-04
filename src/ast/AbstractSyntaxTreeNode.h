@@ -14,7 +14,7 @@ private:
 protected:
 	AbstractSyntaxTreeNode(TreeNodeType t) :m_index{get_next_index()}, m_type{t} {}
 public:
-	bool is_boolean_exprssion() const { 
+	bool is_boolean_operator() const {
 		return 
 			(m_type == TreeNodeType::AND) ||
 			(m_type == TreeNodeType::OR)  ||
