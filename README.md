@@ -106,7 +106,7 @@ The built executable is located at `build/Release/supernova.exe` (together with 
 If you modify `src/grammar/Grammar.g4`, regenerate the ANTLR4 C++ files (requires Java):
 
 ```powershell
-java -jar tools/antlr-4.13.2-complete.jar -Dlanguage=Cpp src/grammar/Grammar.g4 -o src/grammar/generated
+java -jar tools/antlr-4.13.2-complete.jar -Dlanguage=Cpp -Xexact-output-dir -o src/grammar/generated src/grammar/Grammar.g4
 ```
 
 ### Benchmark Reference DLLs
@@ -125,7 +125,7 @@ They are built from `src/benchmarks/ClangAOTBenchmarks.cpp` with Clang (`-O3 -ms
 │   ├── ast/         # Abstract Syntax Tree nodes
 │   ├── frontend/    # ANTLR4 listener, AST builder, and error reporting
 │   ├── ir/          # Custom IR, type system, pruned SSA conversion, inliner, and IR interpreter
-│   ├── codegen/     # IR to LLVM IR lowering, SIMD/broadcasting, and Windows x64 ABI handling
+│   ├── codegen/     # IR to LLVM IR translation, SIMD/broadcasting, and Windows x64 ABI handling
 │   ├── compiler/    # SupernovaCompiler embeddable JIT and interpreter facade
 │   ├── cli/         # Command-line interface (SupernovaCLI)
 │   ├── grammar/     # Grammar.g4 and generated ANTLR4 C++ lexer/parser

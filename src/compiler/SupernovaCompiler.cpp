@@ -185,28 +185,28 @@ void SupernovaCompiler::run_interpreter() {
 
 template <class T>
 T SupernovaCompiler::get_function(const std::string& fn_name,const std::vector<TypeRef>& argument_types) {
-    IRBaseFunction* fn = m_ir_program.get_function(fn_name,argument_types);
+	IRBaseFunction* fn = m_ir_program.get_function(fn_name,argument_types);
 	if (!fn) {
 		std::string err_msg = std::format("function not found {}",fn_name);
 		throw std::runtime_error(err_msg);
 	}
 
-    std::string llvm_function_name;
+	std::string llvm_function_name;
 
-    if (fn->is_internal())
-        llvm_function_name = FunctionNames::get_internal_name(fn_name);
-    else
-        throw std::runtime_error("external function cannot be provided");
+	if (fn->is_internal())
+		llvm_function_name = FunctionNames::get_internal_name(fn_name);
+	else
+		throw std::runtime_error("external function cannot be provided");
 
-    llvm::Expected<llvm::orc::ExecutorAddr> function = m_jit->lookup(llvm_function_name);
+	llvm::Expected<llvm::orc::ExecutorAddr> function = m_jit->lookup(llvm_function_name);
 	if (!function) {
 		llvm::errs() << llvm::toString(function.takeError()) << '\n';
 		std::string err_msg = std::format("failed to look up JIT symbol {}", llvm_function_name);
 		throw std::runtime_error(err_msg);
 	}
 
-    auto compiled_function = function->toPtr<T>();
-    return compiled_function;
+	auto compiled_function = function->toPtr<T>();
+	return compiled_function;
 }
 
 IRDataTypeManager* SupernovaCompiler::get_dtm() {
