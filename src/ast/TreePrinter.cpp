@@ -297,11 +297,6 @@ void TreePrinter::print_node(const ReferencePtr<AbstractSyntaxTreeNode>& node, i
 		std::cout << "DEC:  " << std::endl;
 		break;
 	}
-	case TreeNodeType::TYPE_MODIFIER: {
-		ReferencePtr<TypeModifierNode> mod_node = node.cast<TypeModifierNode>();
-		std::cout << "MOD: " << std::endl;
-		break;
-	}
 	case TreeNodeType::ARRAY: {
 		ReferencePtr<ArrayNode> arr_node = node.cast<ArrayNode>();
 		std::cout << "ARRAY: " << std::endl;

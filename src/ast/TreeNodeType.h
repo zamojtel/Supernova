@@ -1,4 +1,3 @@
-
 enum class TreeNodeType {
 	PROG,
 	DECLARATION,
@@ -14,7 +13,6 @@ enum class TreeNodeType {
 	CAST,
 	REINTERPRET_CAST,
 	BIN_OPERATION,
-	// logical operators
 	AND,
 	OR,
 	BOOLEAN_NOT,
@@ -34,7 +32,6 @@ enum class TreeNodeType {
 	FUNCTION_CALL,
 	PARAMETER,
 	QUALIFIER,
-	TYPE_MODIFIER,
 	ARRAY,
 	POINTER,
 	REFERENCE,
@@ -46,13 +43,8 @@ enum class TreeNodeType {
 	ASSERT,
 	PRINT,
 	PRINT_TYPE,
-	MALLOC,
-	MEMCPY,
-	FREE,
 	STRING_LITERAL,
 	CHAR,
-	// Composite Types
-	//COMPOSITE
 	STRUCT,
 	UNION,
 	UNNAMED_INITIALIZATION_LIST,

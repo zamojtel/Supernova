@@ -1,5 +1,5 @@
 
-// Generated from Grammar.g4 by ANTLR 4.13.2
+// Generated from src/grammar/Grammar.g4 by ANTLR 4.13.2
 
 #pragma once
 
@@ -28,7 +28,7 @@ public:
   };
 
   enum {
-    RuleWhile = 0, RuleDoWhile = 1, RuleFor = 2, RuleInitStatments = 3, 
+    RuleWhile = 0, RuleDoWhile = 1, RuleFor = 2, RuleInitStatements = 3, 
     RuleIf = 4, RuleProg = 5, RuleProgElement = 6, RuleFunction = 7, RuleFunctionParameters = 8, 
     RuleFunctionParameter = 9, RuleFunctionCall = 10, RuleArgumentList = 11, 
     RuleBlock = 12, RuleStmt = 13, RuleBlockDecl = 14, RuleMemberDecl = 15, 
@@ -64,7 +64,7 @@ public:
   class WhileContext;
   class DoWhileContext;
   class ForContext;
-  class InitStatmentsContext;
+  class InitStatementsContext;
   class IfContext;
   class ProgContext;
   class ProgElementContext;
@@ -136,13 +136,13 @@ public:
 
   class  ForContext : public MyContextSuperClass {
   public:
-    GrammarParser::InitStatmentsContext *initStatmentsContext = nullptr;
+    GrammarParser::InitStatementsContext *initStatementsContext = nullptr;
     GrammarParser::ExprContext *condition = nullptr;
     GrammarParser::ExprContext *exprContext = nullptr;
     GrammarParser::StmtContext *stmtContext = nullptr;
     ForContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    InitStatmentsContext *initStatments();
+    InitStatementsContext *initStatements();
     std::vector<ExprContext *> expr();
     ExprContext* expr(size_t i);
     StmtContext *stmt();
@@ -154,11 +154,11 @@ public:
 
   ForContext* for_();
 
-  class  InitStatmentsContext : public MyContextSuperClass {
+  class  InitStatementsContext : public MyContextSuperClass {
   public:
     GrammarParser::DeclarationContext *declarationContext = nullptr;
     GrammarParser::ExprContext *exprContext = nullptr;
-    InitStatmentsContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    InitStatementsContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
     DeclarationContext *declaration();
     ExprContext *expr();
@@ -168,7 +168,7 @@ public:
    
   };
 
-  InitStatmentsContext* initStatments();
+  InitStatementsContext* initStatements();
 
   class  IfContext : public MyContextSuperClass {
   public:

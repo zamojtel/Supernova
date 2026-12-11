@@ -42,11 +42,7 @@ class IRMember;
 
 
 #include "IRTriple.h"
-
-// IR Data Types:
-
 #include "IRArrayNode.h"
-
 #include "IRPointerNode.h"
 #include "IRQualifiersNode.h"
 #include "IRReferenceNode.h"
@@ -55,8 +51,6 @@ class IRMember;
 #include "IRBasicBlock.h"
 
 #include "IRInliner.h"
-
-// Checker Class
 #include "IRCheckerListener.h"
 #include "IRChecker.h"
 #include "IRErrorCollector.h"
@@ -64,11 +58,9 @@ class IRMember;
 #include "IRBaseFunction.h"
 #include "IRFunction.h"
 #include "IRProgram.h"
-
 #include "IRCoder.h"
 
 #include "IRInterpreterListener.h"
-#include "IRInterpreterForTests.h"
 #include "IRStackFrame.h"
 
 #include "IRUseSite.h"
@@ -82,4 +74,4 @@ class IRMember;
 
 #include "Interpreter.h"
 
-#endif IR_INCLUDES_H
+#endif // IR_INCLUDES_H

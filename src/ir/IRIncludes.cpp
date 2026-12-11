@@ -1,5 +1,5 @@
-#ifndef IR_H
-#define IR_H
+#ifndef IR_INCLUDES_CPP
+#define IR_INCLUDES_CPP
 
 #include "IRError.cpp"
 #include "IRConstant.cpp"
@@ -13,8 +13,6 @@
 #include "IRChecker.cpp"
 
 #include "IRErrorCollector.cpp"
-
-// IR Data Types representation:
 
 #include "TypeRef.cpp"
 #include "IRMember.cpp"
@@ -52,10 +50,9 @@
 #include "IROperationExecutor.cpp"
 
 #include "Interpreter.cpp"
-#include "IRInterpreterForTests.cpp"
 #include "IRStackFrame.cpp"
 
 #include "IRUsedObject.cpp"
 #include "IRUseSite.cpp"
 
-#endif IR_H
+#endif // IR_INCLUDES_CPP

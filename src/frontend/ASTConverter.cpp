@@ -109,13 +109,6 @@ IROperand ASTConverter::get_op(const ReferencePtr<AbstractSyntaxTreeNode> &node)
 	case TreeNodeType::BITWISE_NOT: {
 		break;
 	}
-	case TreeNodeType::MALLOC:
-	{
-		break;
-	}
-	case TreeNodeType::FREE: {
-		break;
-	}
 	case TreeNodeType::SIZE_OF:{
 		break;
 	}
@@ -1152,10 +1145,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		}
 		break;
 	}
-	case TreeNodeType::TYPE_MODIFIER: {
-		ReferencePtr<TypeModifierNode> current_node = node.cast<TypeModifierNode>();
-		break;
-	}
 	case TreeNodeType::PARAMETER: {
 		break;
 	}
@@ -1178,25 +1167,6 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		ConstantValue cv = { size };
 		IRConstant* constant = m_current_fn->add_constant(cv);
 		set_op(current_node, constant);
-
-		break;
-	}
-	case TreeNodeType::MALLOC: {
-		ReferencePtr<MallocNode> current_node = node.cast<MallocNode>();
-		post_order_traverse(current_node->m_expr);
-		IROperand expr = get_op(current_node->m_expr);
-
-		IRTriple* triple = m_coder.add_triple(current_node->get_line_number(),IROperation::MALLOC,expr);
-
-		set_op(current_node,triple);
-		break;
-	}
-	case TreeNodeType::FREE: {
-		ReferencePtr<FreeNode> current_node = node.cast<FreeNode>();
-		post_order_traverse(current_node->m_expr);
-
-		IROperand expr = get_op(current_node->m_expr);
-		m_coder.add_triple(current_node->get_line_number(), IROperation::FREE, expr);
 
 		break;
 	}

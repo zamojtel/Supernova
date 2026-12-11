@@ -10,9 +10,7 @@ private:
 		uint8_t m_mask;
 		bool operator==(const QualifierKey& other) const = default;
 	};
-	struct ReferenceKey {
-		IRDataTypeNode* m_data_node_type;
-	};
+
 	class ArrayKeyHasher {
 	public:
 		size_t operator()(const ArrayKey& a_k) const noexcept {
@@ -22,6 +20,7 @@ private:
 			return h1 ^ (h2 + 0x9e3779b97f4a7c15ULL + (h1 << 6) + (h1 >> 2));
 		}
 	};
+
 	class QualifierKeyHasher {
 	public:
 		size_t operator()(const QualifierKey& q_k) const noexcept {

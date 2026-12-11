@@ -1,5 +1,5 @@
 
-// Generated from Grammar.g4 by ANTLR 4.13.2
+// Generated from src/grammar/Grammar.g4 by ANTLR 4.13.2
 
 #pragma once
 
@@ -23,8 +23,8 @@ public:
   virtual void enterFor(GrammarParser::ForContext *ctx) = 0;
   virtual void exitFor(GrammarParser::ForContext *ctx) = 0;
 
-  virtual void enterInitStatments(GrammarParser::InitStatmentsContext *ctx) = 0;
-  virtual void exitInitStatments(GrammarParser::InitStatmentsContext *ctx) = 0;
+  virtual void enterInitStatements(GrammarParser::InitStatementsContext *ctx) = 0;
+  virtual void exitInitStatements(GrammarParser::InitStatementsContext *ctx) = 0;
 
   virtual void enterIf(GrammarParser::IfContext *ctx) = 0;
   virtual void exitIf(GrammarParser::IfContext *ctx) = 0;

@@ -66,7 +66,6 @@ void Interpreter::pop_frame() {
 }
 
 void Interpreter::cast_operand(IRTriple* current_triple, const IROperand& op1,const IROperand& op2) {
-	uint8_t* op_1_addr = get_operand_address(current_triple->m_operands[0]);
 	uint8_t* op_2_addr = get_operand_address(current_triple->m_operands[1]);
 
 	if (op1.get_data_type().is_basic_data_type()) {
@@ -574,7 +573,6 @@ void Interpreter::start(IRFunction* fn) {
 		case IROperation::CAST: {
 			IROperand op1 = current_triple->m_operands[0];
 			IROperand op2 = current_triple->m_operands[1];
-			uint8_t* op_1_addr = get_operand_address(current_triple->m_operands[0]);
 			uint8_t* op_2_addr = get_operand_address(current_triple->m_operands[1]);
 			
 			if (op2.get_data_type().is_array()) {
@@ -592,7 +590,7 @@ void Interpreter::start(IRFunction* fn) {
 					uint8_t* new_array_element_address = *result_array;
 					ConstantValue value{ element_type.get_ir_basic_type(),*array_iter};
 					ConstantValue casted_value = value.unsafe_convert(element_type_to.get_ir_basic_type());
-					memcpy(new_array_element_address,casted_value.get_address(),element_type.get_size());
+					memcpy(new_array_element_address,casted_value.get_address(),element_type_to.get_size());
 					array_iter.next();
 					result_array.next();
 				}
