@@ -1,26 +1,6 @@
 
 class ParserHelper {
 public:
-	enum class IntegerLiteralBase {
-		BINARY,
-		OCTAL,
-		HEXADECIMAL,
-		DECIMAL,
-	};
-
-	enum class IntegerLiteralSuffix {
-		None,
-		U,
-		L,
-		UL
-	};
-
-	struct ParsedIntegerLiteral {
-		static constexpr unsigned int UNSIGNED_FLAG = 1;
-		static constexpr unsigned int LONG_FLAG = 2;
-		unsigned long long m_value;
-		uint8_t m_suffix_bit_mask;
-	};
 
 	CharLiteralNode* parse_char_literal(std::string text) {
 		if (text.size() >= 2 && text.front() == '\'' && text.back() == '\'' ) {
@@ -92,68 +72,48 @@ public:
 		unsigned long long converted_value;
 		std::string prefix = cleaned_str.substr(0, 2);
 		size_t cleaned_str_size = cleaned_str.size();
-		uint8_t suffix_bit_mask = 0;
-		size_t suffix_len = 0;
 
 		if (cleaned_str_size > 1)
 		{
 			char last_letter = cleaned_str[cleaned_str_size - 1];
 			char next_to_last = cleaned_str[cleaned_str_size - 2];
-			bool unsigned_suffix = false;
-			bool long_suffix = false;
-			if (last_letter == 'u' || last_letter == 'U') {
+			if (last_letter == 'u' || last_letter == 'U')
 				is_unsigned = true;
-			}
-			else if (last_letter == 'l' || last_letter == 'L') {
+			else if (last_letter == 'l' || last_letter == 'L')
 				is_long = true;
-			}
 
 			if (next_to_last == 'u' || next_to_last == 'U') {
 				if (is_unsigned == true) {
-					throw std::runtime_error("error unsinged");
+					throw std::runtime_error("duplicate unsigned suffix in integer literal");
 				}
 				is_unsigned = true;
 			}
 			else if (next_to_last == 'l' || next_to_last == 'L') {
 				if (is_long == true) {
-					throw std::runtime_error("error long");
+					throw std::runtime_error("duplicate long suffix in integer literal");
 				}
 				is_long = true;
 			}
 
-			if (is_long)
-				suffix_bit_mask |= ParsedIntegerLiteral::LONG_FLAG;
-			if (is_unsigned)
-				suffix_bit_mask |= ParsedIntegerLiteral::UNSIGNED_FLAG;
 		}
 
-		IntegerLiteralBase base;
 		try {
-			if (prefix == "0b") {
-				converted_value = std::strtoull(cleaned_str.data() + 2, nullptr, 2);
-				base = IntegerLiteralBase::BINARY;
-			}
-			else if (prefix == "0o") {
-				converted_value = std::strtoull(cleaned_str.data() + 2, nullptr, 8);
-				base = IntegerLiteralBase::OCTAL;
-			}
-			else if (prefix == "0x") {
-				converted_value = std::strtoull(cleaned_str.data() + 2, nullptr, 16);
-				base = IntegerLiteralBase::HEXADECIMAL;
-			}
-			else {
-				converted_value = std::strtoull(cleaned_str.data(), nullptr, 10);
-				base = IntegerLiteralBase::DECIMAL;
-			}
+			if (prefix == "0b")
+				converted_value = std::stoull(cleaned_str.substr(2), nullptr, 2);
+			else if (prefix == "0o")
+				converted_value = std::stoull(cleaned_str.substr(2), nullptr, 8);
+			else if (prefix == "0x")
+				converted_value = std::stoull(cleaned_str.substr(2), nullptr, 16);
+			else
+				converted_value = std::stoull(cleaned_str, nullptr, 10);
 		}
-		catch (std::runtime_error &e) {
+		catch (const std::out_of_range&) {
 			throw std::runtime_error("numeric literal out of range");
 		}
 
 		ConstantValue cv;
-		if (is_long && is_unsigned) {
+		if (is_long && is_unsigned)
 			cv = ConstantValue{converted_value};
-		}
 		else if (is_long) {
 			if (converted_value <= std::numeric_limits<int64_t>::max()) {
 				int64_t casted_value = static_cast<int64_t>(converted_value);

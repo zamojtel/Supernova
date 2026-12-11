@@ -1,8 +1,6 @@
-
-
 class AndNode : public AbstractSyntaxTreeNode {
 private:
-	friend ASTConverter;
+	friend class ASTConverter;
 	ReferencePtr<AbstractSyntaxTreeNode> m_left;
 	ReferencePtr<AbstractSyntaxTreeNode> m_right;
 public:

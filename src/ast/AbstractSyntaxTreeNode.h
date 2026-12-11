@@ -12,7 +12,7 @@ private:
 	size_t m_line_number;
 	IROperand m_operand;
 protected:
-	AbstractSyntaxTreeNode(TreeNodeType t) :m_index{get_next_index()}, m_type{t} {}
+	AbstractSyntaxTreeNode(TreeNodeType t) :m_index{ get_next_index() }, m_type{ t }, m_line_number{0} {}
 public:
 	bool is_boolean_operator() const {
 		return 
@@ -29,7 +29,7 @@ public:
 			delete this;
 	}
 
-	TreeNodeType get_type() const { return m_type; };
+	TreeNodeType get_type() const { return m_type; }
 
 	void add_child(const ReferencePtr<AbstractSyntaxTreeNode> &node) {
 		if(node)
@@ -37,16 +37,15 @@ public:
 	}
 
 	size_t get_index() const { return m_index; }
-	int get_child_count() const { return m_children.size(); }
+	size_t get_child_count() const { return m_children.size(); }
 	const ReferencePtr<AbstractSyntaxTreeNode>& get_child(size_t index) {
-		if (index>m_children.size())
+		if (index>=m_children.size())
 			throw std::runtime_error("CHILD INDEX OUT OF RANGE");
 		return m_children[index];
 	}
 	
 	void set_line_number(size_t l_n) { m_line_number = l_n; }
 	size_t get_line_number() const { return m_line_number; }
-	TreeNodeType get_tree_node_type() const { return m_type; };
 
 	virtual ~AbstractSyntaxTreeNode() = default;
 };

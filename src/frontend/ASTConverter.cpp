@@ -147,7 +147,7 @@ void ASTConverter::build_ir_data_type_from_ast(size_t line_number,const Referenc
 	if (dtn->m_ir_data_type)
 		return;
 
-	TreeNodeType tree_node_type = dtn->get_fundamental_type()->get_tree_node_type();
+	TreeNodeType tree_node_type = dtn->get_fundamental_type()->get_type();
 	TypeRef current_ref;
 
 	if (tree_node_type == TreeNodeType::IDENTIFIER) {
@@ -236,7 +236,7 @@ void ASTConverter::find_function_signatures(const ReferencePtr<AbstractSyntaxTre
 		m_coder.set_basic_block(m_current_fn->get_basic_blk(0));
 		for (size_t i = 0; i < nodes->get_count(); i++) {
 			auto node = nodes->get_child(i);
-			if (node->get_tree_node_type() != TreeNodeType::DECLARATION)
+			if (node->get_type() != TreeNodeType::DECLARATION)
 				find_function_signatures(node);
 		}
 		break;
@@ -292,7 +292,7 @@ void ASTConverter::find_function_signatures(const ReferencePtr<AbstractSyntaxTre
 		for (size_t i = 0; i < list->get_child_count(); i++) {
 			ReferencePtr<DeclarationListItemNode> current_item = list->get_element(i).cast<DeclarationListItemNode>();
 
-			std::string variable_name = current_item->get_indentifier_node()->get_identifier();
+			std::string variable_name = current_item->get_identifier_node()->get_identifier();
 
 			if (!m_symbol_table.can_add(variable_name)) {
 				std::string msg = std::format("symbol {} is already used.",variable_name);
@@ -807,7 +807,7 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 			for (size_t i = 0; i < list->get_child_count(); i++) {
 				ReferencePtr<DeclarationListItemNode> current_item = list->get_element(i).cast<DeclarationListItemNode>();
 
-				std::string variable_name = current_item->get_indentifier_node()->get_identifier();
+				std::string variable_name = current_item->get_identifier_node()->get_identifier();
 				TypeRef type = dtn->m_ir_data_type;
 
 				if (!m_symbol_table.can_add(variable_name))
@@ -1046,7 +1046,7 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		m_coder.set_basic_block(m_current_fn->get_basic_blk(0));
 		for (size_t i = 0; i < nodes->get_count();i++) {
 			auto node = nodes->get_child(i);
-			if (node->get_tree_node_type() == TreeNodeType::DECLARATION)
+			if (node->get_type() == TreeNodeType::DECLARATION)
 			{
 				ReferencePtr<DeclarationNode> dcl_node = node.cast<DeclarationNode>();
 				ReferencePtr<ListNode<DeclarationListItemNode>> items = dcl_node->get_declarations();
@@ -1057,7 +1057,7 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 					ReferencePtr<DeclarationListItemNode> item = items->get_child(j).cast<DeclarationListItemNode>();
 
 					post_order_traverse(item->get_expr_node());
-					std::string variable_name = item->get_indentifier_node()->get_identifier();
+					std::string variable_name = item->get_identifier_node()->get_identifier();
 					IRGlobalVariable* variable = m_ir_program->add_variable(variable_name,dtm->m_ir_data_type);
 					m_symbol_table.add_symbol(variable_name,variable);
 
@@ -1074,7 +1074,7 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 					}
 				}
 			}
-			else if (node->get_tree_node_type() == TreeNodeType::STRUCT || node->get_tree_node_type() == TreeNodeType::UNION) {
+			else if (node->get_type() == TreeNodeType::STRUCT || node->get_type() == TreeNodeType::UNION) {
 				ReferencePtr<CompositeNode> composite_node = node.cast<CompositeNode>();
 				ReferencePtr<IdentifierNode> m_identifier = composite_node->get_identifier_node();
 				ReferencePtr<ListNode<MemberDeclarationNode>> declarations = composite_node->get_declarations();
@@ -1485,7 +1485,7 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 
 void ASTConverter::convert_control_flow_condition(const ReferencePtr<AbstractSyntaxTreeNode>& condition, IRBasicBlock* true_blk, IRBasicBlock* false_blk) {
 
-	switch (condition.get_ptr()->get_tree_node_type())
+	switch (condition.get_ptr()->get_type())
 	{
 	case TreeNodeType::AND: {
 		IRBasicBlock* new_true_blk = m_current_fn->add_basic_block();
