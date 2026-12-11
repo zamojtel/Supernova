@@ -164,7 +164,7 @@ size_t IRFunction::get_required_size() {
 	return m_total_size_required;
 }
 
-IRProgram* IRFunction::get_ir_prgram() { return m_ir_program; }
+IRProgram* IRFunction::get_ir_program() { return m_ir_program; }
 
 std::vector<TypeRef> IRFunction::get_paramater_type() { 
 	std::vector<TypeRef> paramater_types;

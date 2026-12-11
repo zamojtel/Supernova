@@ -1,7 +1,7 @@
 
 Interpreter::Interpreter(IRProgram* p, IRFunction* fn, std::vector<IROperand>& fn_arguments) :m_ir_program{ p }, m_current_function{ fn }, m_fn_arguments{ fn_arguments } {
 	m_global_variables.resize(p->get_global_variables().size());
-	m_meomory_for_gl_variables.resize(m_ir_program->m_required_for_global_variables);
+	m_memory_for_global_variables.resize(m_ir_program->m_required_for_global_variables);
 }
 
 void Interpreter::set_listener(IRInterpreterListener* l) {
@@ -14,9 +14,6 @@ uint8_t* Interpreter::get_operand_address(IROperand op,bool ignore_reference) {
 	{
 	case IROperandType::CONSTANT:{
 		return op.get_constant()->get_address();
-	}
-	case IROperandType::MEMBER: {
-		break;
 	}
 	case IROperandType::TRIPLE: {
 		IRTriple *t = op.get_triple();
@@ -37,7 +34,7 @@ uint8_t* Interpreter::get_operand_address(IROperand op,bool ignore_reference) {
 
 		if (variable->is_global()) {
 			size_t offset = variable->get_local_mem_offset();
-			uint8_t* result =  m_meomory_for_gl_variables.data() + offset;
+			uint8_t* result =  m_memory_for_global_variables.data() + offset;
 			return result;
 		}
 		else {
@@ -48,7 +45,6 @@ uint8_t* Interpreter::get_operand_address(IROperand op,bool ignore_reference) {
 	}
 	default:
 		throw std::runtime_error("unsupported operand type");
-		break;
 	}
 }
 
@@ -178,7 +174,7 @@ void Interpreter::start(IRFunction* fn) {
 		case IROperation::ASSERT: {
 			ConstantValue cv = get_operand_value(current_triple->m_operands[0]);
 			if (cv.get_value<bool>())
-				m_listener->assertion_succeded();
+				m_listener->assertion_succeeded();
 			else
 				m_listener->assertion_failed(current_triple->m_line_number, "assertion failed");
 			break;
@@ -440,7 +436,7 @@ void Interpreter::start(IRFunction* fn) {
 				starting_address = *reinterpret_cast<uint8_t**>(starting_address);
 			}
 			else
-				throw std::runtime_error("unkown type");
+				throw std::runtime_error("unknown type");
 
 			size_t size_of_element = type.get_size();
 
@@ -473,8 +469,8 @@ void Interpreter::start(IRFunction* fn) {
 
 			uint8_t* base_object_address = get_operand_address(object);
 			IRMember* ir_member = member_field.get_member();
-			size_t member_offeset = ir_member->get_offset();
-			uint8_t* exact_field_address = base_object_address + member_offeset;
+			size_t member_offset = ir_member->get_offset();
+			uint8_t* exact_field_address = base_object_address + member_offset;
 
 			uint8_t* result_address = m_current_frame->m_memory_stack.data() + current_triple->get_local_mem_offset();
 

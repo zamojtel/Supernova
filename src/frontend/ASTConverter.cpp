@@ -123,8 +123,7 @@ IROperand ASTConverter::get_op(const ReferencePtr<AbstractSyntaxTreeNode> &node)
 	case TreeNodeType::AND:
 		break;
 	default:
-		throw std::runtime_error("unkown tree node type");
-		break;
+		throw std::runtime_error("unknown tree node type");
 	}
 	return node->m_operand;
 }
@@ -745,12 +744,12 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 		else if(!left_numeric_type.is_string() && !right_numeric_type.is_string() &&
 				!left_numeric_type.is_error()  && !right_numeric_type.is_error()) 
 		{
-			bool invalid_singed_uint64 =
+			bool invalid_signed_uint64 =
 				(left_numeric_type.is_integer() && left_numeric_type.is_signed() && right_numeric_type.is_integer() && right_numeric_type.get_ir_basic_type() == IRBasicType::UINT64)
 				||
 				(right_numeric_type.is_integer() && right_numeric_type.is_signed() && left_numeric_type.is_integer() && left_numeric_type.get_ir_basic_type() == IRBasicType::UINT64);
 
-			if (invalid_singed_uint64)
+			if (invalid_signed_uint64)
 				m_ast_converter_listener->error({ ErrorType::INVALID_OPERAND_TYPE,current_node->get_line_number(),"cannot apply binary operator to signed integer and uint64"});
 			else {
 				bool result = 

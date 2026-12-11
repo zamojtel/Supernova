@@ -4,7 +4,7 @@ FunctionReturnChecker::FunctionReturnChecker() {}
 std::vector<IRBasicBlock*> FunctionReturnChecker::check_all_paths(IRFunction* fn) {
 	TypeRef return_type = fn->get_return_type();
 	std::vector<IRBasicBlock*> blks_without_terminator_stmts;
-	IRProgram* p = fn->get_ir_prgram();
+	IRProgram* p = fn->get_ir_program();
 	auto dtm = p->get_dtm_manager();
 	IRCoder coder(p);
 

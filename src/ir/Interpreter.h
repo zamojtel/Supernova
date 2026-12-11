@@ -7,7 +7,7 @@ private:
 	std::vector<ConstantValue> m_global_variables;
 	IRInterpreterListener* m_listener = nullptr;
 	std::list<IRStackFrame> m_frames;
-	std::vector<uint8_t> m_meomory_for_gl_variables;
+	std::vector<uint8_t> m_memory_for_global_variables;
 	IRStackFrame* m_current_frame = nullptr;
 	IROperationExecutor m_operation_executor;
 public:
@@ -19,7 +19,6 @@ public:
 	void set_listener(IRInterpreterListener *l);
 	uint8_t* get_operand_address(IROperand op, bool ignore_reference = false);
 	void cast_operand(IRTriple* current_triple, const IROperand& op1, const IROperand& op2);
-	//void cast_operand(IRTriple* current_triple, const IROperand& op1, uint8_t* op_2_address, const TypeRef& type_2);
 	template <class To>
 	std::optional<To> convert_value_to(ConstantValue& v) const;
 };

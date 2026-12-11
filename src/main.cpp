@@ -74,7 +74,7 @@ public:
 int main(int argc, char* argv[]) {
 
 	if (llvm::InitializeNativeTarget() || llvm::InitializeNativeTargetAsmPrinter()) {
-		std::cout << "failed to initialize LLVM native target\n";
+		std::cerr << "failed to initialize LLVM native target\n";
 		return 1;
 	}
 

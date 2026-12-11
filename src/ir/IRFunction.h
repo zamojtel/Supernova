@@ -45,10 +45,9 @@ public:
 	void set_name(const std::string& name);
 	const std::string& get_name();
 	const std::vector<IRVariable*>& get_parameters() const;
-	//bool compare_arguments(const std::vector<IROperand> &arguments);
 	size_t get_required_size();
 	const std::string& get_identifier() const;
-	IRProgram* get_ir_prgram();
+	IRProgram* get_ir_program();
 	bool is_inline() const;
 	void remove_blk(IRBasicBlock* blk);
 	std::vector<TypeRef> get_paramater_type();

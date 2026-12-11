@@ -131,7 +131,7 @@ void IRInliner::expand_function_call(IRTriple* function_call) {
 		}
 	}
 
-	IRCoder coder{ ctx.m_caller->get_ir_prgram() };
+	IRCoder coder{ ctx.m_caller->get_ir_program() };
 	coder.set_position_after(ctx.m_call);
 
 	int counter = 0;
@@ -163,9 +163,7 @@ void IRInliner::expand_function_call(IRTriple* function_call) {
 		}
 	}
 
-	// for copy functions
 	auto blks = ctx.m_callee->get_basic_blocks();
-	// loop that copies basic blocks
 	for (size_t i = 0; i < blks.size(); i++) {
 		auto block_to_be_copied = blks[i];
 
@@ -231,6 +229,6 @@ void IRInliner::expand_function_call(IRTriple* function_call) {
 	active_depth--;
 	ctx.m_caller->reindex_triples();
 
-	IRProgram* ir_program = ctx.m_caller->get_ir_prgram();
+	IRProgram* ir_program = ctx.m_caller->get_ir_program();
 	ir_program->calculate_size_required_for_fn(ctx.m_caller);
 }

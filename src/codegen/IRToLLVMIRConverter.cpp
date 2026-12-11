@@ -2,7 +2,6 @@
 void IRToLLVMIRConverter::create_llvm_basic_blocks(IRFunction *current_fn) {
 	m_llvm_basic_blocks.clear();
 	const std::vector<IRBasicBlock*>& blks = current_fn->get_basic_blocks();
-	m_llvm_basic_blocks.clear();
 	m_llvm_block_map.clear();
 	for (size_t i = 0; i < blks.size();i++) {
 		std::string block_name = blks[i]->get_basic_blk_name();
@@ -153,8 +152,6 @@ llvm::Type* IRToLLVMIRConverter::get_llvm_type(const TypeRef& type) const {
 			return union_node->get_cached_llvm_type();
 
 		size_t union_size = union_node->calculate_size();
-
-		// table allocation for the largest field in the union
 		llvm::Type* byte_type = llvm::Type::getInt8Ty(*m_context);
 		llvm::ArrayType* array_type = llvm::ArrayType::get(byte_type, union_size);
 
@@ -197,7 +194,6 @@ llvm::Type* IRToLLVMIRConverter::get_llvm_type(IRBasicType type) const {
 		return llvm::Type::getVoidTy(*m_context);
 	default:
 		throw std::runtime_error("no suitable data type");
-		break;
 	}
 }
 

@@ -159,7 +159,7 @@ PrintMessageCollector& Tester:: get_message_collector() {
     return m_print_msg_collector;
 }
 
-bool Tester::compare_test_ouput(const fs::path& source_file,const std::vector<std::string>& actual_outputs,const std::vector<std::string>& expected_outputs) {
+bool Tester::compare_test_output(const fs::path& source_file,const std::vector<std::string>& actual_outputs,const std::vector<std::string>& expected_outputs) {
     if (actual_outputs.size() != expected_outputs.size()) {
         std::cout << "Number of actual outputs differs from expected outputs" << std::endl;
         return false;
@@ -285,7 +285,7 @@ bool Tester::run_single_test(const fs::path& source_file, const fs::path& expect
         inliner.expand_functions(main_fn);
 
     if (!is_error_test) 
-        ir_program.convert_to_ssa();;
+        ir_program.convert_to_ssa();
 
     printer.print_dominators(main_fn);
     std::cout << std::endl;
@@ -329,9 +329,6 @@ bool Tester::run_single_test(const fs::path& source_file, const fs::path& expect
                 module.setDataLayout(jit->getDataLayout());
                 module.setTargetTriple(jit->getTargetTriple().str());
                 bool broken = llvm::verifyModule(module, &llvm::errs());
-                if (!broken) {
-                    //print_module_assembly(module);
-                }
                 return broken;
             }
         );
@@ -370,7 +367,7 @@ bool Tester::run_single_test(const fs::path& source_file, const fs::path& expect
         PrintMessageCollector print_message_printer = Tester::get_message_collector();
         const std::vector<std::string> actual_outputs = print_message_printer.get_messages();
 
-        return compare_test_ouput(source_file,actual_outputs,expected_outputs);
+        return compare_test_output(source_file,actual_outputs,expected_outputs);
     }
     else {
         if (is_error_test) {
@@ -402,17 +399,15 @@ bool Tester::run_single_test(const fs::path& source_file, const fs::path& expect
                 stream >> output_error_type_str;
                 ErrorType output_error_type = m_error_name_to_error_type.at(output_error_type_str);
 
-                int expeceted_line_number = actual_errors[i].get_line_number();
+                int expected_line_number = actual_errors[i].get_line_number();
                 ErrorType expected_error_type = actual_errors[i].get_error_type();
 
-                if (output_line_number != expeceted_line_number || output_error_type != expected_error_type) {
+                if (output_line_number != expected_line_number || output_error_type != expected_error_type) {
                     std::cout << "wrong result at the line :" << (i + 1) << "\n";
                     std::cout << "expected :" << actual_errors[i].get_message() << "\n";
-                    std::cout << "at the line: " << expeceted_line_number << "\n";
+                    std::cout << "at the line: " << expected_line_number << "\n";
                     std::cout << "received :" << output_error_type_str << "\n";
                     std::cout << "at the line: " << output_line_number << "\n";
-
-                    system("pause");
                     return false;
                 }
             }
@@ -427,7 +422,7 @@ bool Tester::run_single_test(const fs::path& source_file, const fs::path& expect
             interpreter.start(global_function);
             interpreter.start(main_fn);
             auto& actual_outputs = test_listener.get_messages();
-            return compare_test_ouput(source_file, actual_outputs, expected_outputs);
+            return compare_test_output(source_file, actual_outputs, expected_outputs);
         }
     }
 

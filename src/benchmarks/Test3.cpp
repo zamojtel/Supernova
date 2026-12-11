@@ -104,11 +104,11 @@ std::string Test3::generate_specialized_code() {
 void Test3::reset_state() {
 	for (size_t i = 0; i < m_filters.size();i++)
 		m_filters[i].reset();
-	std::fill(m_state.begin(), m_state.end(), 0);
+	std::fill(m_state.begin(), m_state.end(), 0.0f);
 }
 
 void Test3::clear_jit_outputs() {
-	std::fill(m_jit_output_signal.begin(),m_jit_output_signal.end(),0);
+	std::fill(m_jit_output_signal.begin(),m_jit_output_signal.end(), 0.0f);
 }
 
 void Test3::set_sparse_bands() {

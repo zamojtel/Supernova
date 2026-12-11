@@ -2,36 +2,23 @@
 
 class TestInterpreterListener : public IRInterpreterListener {
 private:
-	size_t m_assertions_falied;
-	size_t m_assertions_succeded;
+	size_t m_assertions_failed;
+	size_t m_assertions_succeeded;
 	std::vector<std::string> m_printed_messages;
 	std::vector<bool> m_results;
 public:
-	TestInterpreterListener() : m_assertions_falied{ 0 }, m_assertions_succeded{ 0 } {}
-
-	void assertion_failed(size_t line_number, const std::string& error_msg) {
-		m_assertions_falied++;
+	TestInterpreterListener() : m_assertions_failed{ 0 }, m_assertions_succeeded{ 0 } {}
+	void assertion_failed(size_t line_number, const std::string& error_msg) override {
+		m_assertions_failed++;
 		std::string msg = std::format("{}: {}", line_number, error_msg);
 		std::cout << msg << std::endl;
 	}
-
-	void assertion_succeded() {
-		m_assertions_succeded++;
-	}
-
-	std::vector<bool>& get_results() {
-		return m_results;
-	}
-
-	void print_called(const std::string& v) override {
-		m_printed_messages.push_back(v);
-	}
-
-	// no need for now
+	void assertion_succeeded() override { m_assertions_succeeded++; }
+	std::vector<bool>& get_results() { return m_results; }
+	void print_called(const std::string& v) override { m_printed_messages.push_back(v); }
 	void function_call_start(const std::vector<ConstantValue>& args, IRFunction* fn) override {}
 	void function_call_end(IRFunction* fn, const ConstantValue& val) override {}
-
-	size_t get_number_of_assertions_falied() { return m_assertions_falied; }
+	size_t get_number_of_assertions_failed() { return m_assertions_failed; }
 	std::vector<std::string>& get_messages() { return m_printed_messages; }
 };
 
@@ -55,5 +42,5 @@ public:
 	void run_all_tests(const std::vector<std::string>& test_names, const std::vector<std::string>& test_error_names);
 	static std::string read_entire_file(const fs::path& file_path);
 	static PrintMessageCollector& get_message_collector();
-	bool compare_test_ouput(const fs::path& source_file, const std::vector<std::string>& actual_outputs, const std::vector<std::string>& expected_outputs);
+	bool compare_test_output(const fs::path& source_file, const std::vector<std::string>& actual_outputs, const std::vector<std::string>& expected_outputs);
 };

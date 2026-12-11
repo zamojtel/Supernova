@@ -3,7 +3,7 @@ IRTriple::IRTriple(IRBasicBlock* block, size_t line_number, size_t global_index,
 
 size_t IRTriple::get_local_index() { return m_index; }
 
-size_t IRTriple::get_global_index() { return m_global_index; };
+size_t IRTriple::get_global_index() { return m_global_index; }
 
 const TypeRef& IRTriple::get_data_type() const { return m_data_type; }
 

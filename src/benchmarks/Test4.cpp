@@ -28,7 +28,7 @@ Test4::Test4(int width, int height, float thresh, float spill_limit, float gain)
 		m_bg_b[i] = rng.pick_from_a_to_b(0.0f, 1.0f);
 	}
 }
-//static void chroma_key(float* fg_r, float* fg_g, float* fg_b, float* bg_r, float* bg_g, float* bg_b, float* out_r, float* out_g, float* out_b, int num_pixels, float thresh, float spill_limit, float gain);
+
 void Test4::run() {
 	BenchmarkAlgorithms::chroma_key(m_fg_r.data(),m_fg_g.data(),m_fg_b.data(),m_bg_r.data(),m_bg_g.data(),m_bg_b.data(),m_out_r.data(),m_out_g.data(),m_out_b.data(),m_num_pixels,m_thresh,m_spill_limit,m_gain);
 }

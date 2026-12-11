@@ -1,7 +1,5 @@
-
 class ASTConverter {
 public:
-	// class resposnible for writing triples to basic blks
 	IRCoder m_coder;
 	SymbolTable m_symbol_table;
 	ReferencePtr<ProgNode> m_prog;
@@ -15,19 +13,14 @@ public:
 	
 	ASTConverterListener * m_ast_converter_listener;
 	ASTConverter(const ReferencePtr<ProgNode>& p, IRProgram* i_p,IRDataTypeManager* dtm);
-	// collects signatures
 	void first_pass(const ReferencePtr<AbstractSyntaxTreeNode>& node);
-	// it does everything else
 	void second_pass(const ReferencePtr<AbstractSyntaxTreeNode>& node);
-
 	void find_function_signatures(const ReferencePtr<AbstractSyntaxTreeNode>& node);
 	bool prepare_for_binary_operation_integer_unsigned_types(size_t line_number, IRBasicType to, IROperand& left, IROperand& right); 
 	bool prepare_for_binary_operation_signed_types(size_t line_number, IRBasicType to, IROperand& left, IROperand& right);
 	void cast_if_necessary(size_t line_number, IRBasicType to, IROperand& operand);
 	void post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode>& node);
 	void convert(ASTConverterListener *listener);
-
-	//void implicit_conversion(const IROperand& left, IROperand& right, size_t line_number);
 	void implicit_conversion(size_t line_number, const TypeRef& to, IROperand& right);
 	ConstantValue try_implicite_conversion(IRBasicType type, const ConstantValue& cv);
 

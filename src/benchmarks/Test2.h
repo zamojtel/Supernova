@@ -25,8 +25,3 @@ public:
 	void fetch_lua_array_output();
 	void clear_outputs();
 };
-//const char* code = R"(
-//    function fun(x)
-//        return x * 2
-//    end
-//)";

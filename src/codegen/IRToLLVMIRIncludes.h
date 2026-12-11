@@ -4,4 +4,4 @@
 
 #include "IRToLLVMIRConverter.h"
 
-#endif IR_TO_LLVM_IR_CONVERTER_INCLUDES_H
+#endif // IR_TO_LLVM_IR_CONVERTER_INCLUDES_H

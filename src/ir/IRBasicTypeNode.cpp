@@ -1,7 +1,7 @@
 
 IRBasicTypeNode::IRBasicTypeNode(IRDataTypeManager* dtm,IRBasicType t) : IRDataTypeNode{dtm}, m_ir_data_type { t } {
 	size_t size = 0;
-	// size given in bytes
+
 	switch (t)
 	{
 	case IRBasicType::CHAR:
@@ -40,4 +40,4 @@ IRBasicTypeNode::IRBasicTypeNode(IRDataTypeManager* dtm,IRBasicType t) : IRDataT
 	set_size(size);
 }
 
-IRDataTypeNodeType IRBasicTypeNode::get_node_type() const { return IRDataTypeNodeType::BASIC_TYPE; };
+IRDataTypeNodeType IRBasicTypeNode::get_node_type() const { return IRDataTypeNodeType::BASIC_TYPE; }
