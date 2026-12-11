@@ -113,11 +113,6 @@ IRProgram::IRProgram() : m_checker{ this }, m_current_fn_index{0} {
 			m_dtm.get_uint64()
 		},
 		[](void** args, void* result_address) {
-			const char * str = *((const char**) args[1]);
-			uint64_t size = *((uint64_t *) args[2]);
-			std::cout << str << std::endl;
-			std::cout << size << std::endl;
-
 			*reinterpret_cast<void**>(result_address) = std::memcpy(
 				*reinterpret_cast<void**>(args[0]),
 				*reinterpret_cast<const void**>(args[1]),

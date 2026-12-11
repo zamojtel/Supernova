@@ -81,7 +81,7 @@ void TreePrinter::print_node(const ReferencePtr<AbstractSyntaxTreeNode>& node, i
 	}
 	case TreeNodeType::BIN_OPERATION: {
 		ReferencePtr<BinaryOperatorNode> casted_node = node.cast<BinaryOperatorNode>();
-		std::cout << "BINARY_OPERATION: " << get_binary_operator_symbol(casted_node->m_op) << std::endl;
+		std::cout << "BINARY_OPERATION: " << get_binary_operator_symbol(casted_node->get_operation_type()) << std::endl;
 		break;
 	}
 	case TreeNodeType::BOOLEAN_NOT: {

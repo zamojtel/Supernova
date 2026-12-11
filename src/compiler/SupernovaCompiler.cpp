@@ -80,23 +80,17 @@ void SupernovaCompiler::compile_to_ir(const std::string& source_code,bool verbos
 		throw std::runtime_error("compilation failed");
 	}
 
-
 	IRInliner inliner;
-	size_t expected_inline_expansions = 0;
-
-	const size_t expansions_before = inliner.m_inline_instance_counter;
-
-	if (inliner.m_inline_instance_counter != 0 &&
-		inliner.m_inline_instance_counter - expansions_before < expected_inline_expansions) {
-		std::cout << "not all inline function calls were expanded\n";
-		throw std::runtime_error("failed to inline all functions");
+	for (const auto& [name,fns] : m_ir_program.get_functions()) {
+		for (IRFunction *fn : fns) {
+			if (!fn->is_inline())
+				inliner.expand_functions(fn);
+		}
 	}
-
-	IRPrinter printer_new;
 
 	m_ir_program.convert_to_ssa();
 	if (m_verbose)
-		printer_new.print_ir_representation(m_ir_program);
+		printer.print_ir_representation(m_ir_program);
 }
 
 void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
@@ -104,12 +98,19 @@ void SupernovaCompiler::compile(const std::string& source_code,bool verbose) {
 
 	IRToLLVMIRConverter ir_to_llvm_converter(&m_ir_program);
 	auto jtmb = llvm::orc::JITTargetMachineBuilder::detectHost();
+	if (!jtmb) {
+		llvm::errs() << llvm::toString(jtmb.takeError()) << '\n';
+		throw std::runtime_error("failed to detect host target");
+	}
 	jtmb->setCodeGenOptLevel(llvm::CodeGenOptLevel::Aggressive);
+
 	auto target_machine = jtmb->createTargetMachine();
-	auto jit_result = llvm::orc::LLJITBuilder().setJITTargetMachineBuilder(std::move(*jtmb))
-		.create();
+	if (!target_machine) {
+		llvm::errs() << llvm::toString(target_machine.takeError()) << '\n';
+		throw std::runtime_error("failed to create target machine");
+	}
 
-
+	auto jit_result = llvm::orc::LLJITBuilder().setJITTargetMachineBuilder(std::move(*jtmb)).create();
 	if (!jit_result) {
 		llvm::errs() << llvm::toString(jit_result.takeError()) << '\n';
 		throw std::runtime_error("failed to initialize LLJIT");
@@ -185,6 +186,11 @@ void SupernovaCompiler::run_interpreter() {
 template <class T>
 T SupernovaCompiler::get_function(const std::string& fn_name,const std::vector<TypeRef>& argument_types) {
     IRBaseFunction* fn = m_ir_program.get_function(fn_name,argument_types);
+	if (!fn) {
+		std::string err_msg = std::format("function not found {}",fn_name);
+		throw std::runtime_error(err_msg);
+	}
+
     std::string llvm_function_name;
 
     if (fn->is_internal())
@@ -193,6 +199,12 @@ T SupernovaCompiler::get_function(const std::string& fn_name,const std::vector<T
         throw std::runtime_error("external function cannot be provided");
 
     llvm::Expected<llvm::orc::ExecutorAddr> function = m_jit->lookup(llvm_function_name);
+	if (!function) {
+		llvm::errs() << llvm::toString(function.takeError()) << '\n';
+		std::string err_msg = std::format("failed to look up JIT symbol {}", llvm_function_name);
+		throw std::runtime_error(err_msg);
+	}
+
     auto compiled_function = function->toPtr<T>();
     return compiled_function;
 }

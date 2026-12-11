@@ -42,12 +42,8 @@ void IRInliner::expand_functions(IRFunction * main) {
 	for (IRBasicBlock* blk : blks) {
 		std::vector<IRTriple*> all_triples = blk->get_all_triples();
 		for (IRTriple* t : all_triples) {
-			if (t->m_operation == IROperation::FUNCTION_CALL) {
-				if (t->m_operands[0].get_function()->get_name() == "square") {
-					int x = 123;
-				}
+			if (t->m_operation == IROperation::FUNCTION_CALL)
 				expand_function_call(t);
-			}
 		}
 	}
 }

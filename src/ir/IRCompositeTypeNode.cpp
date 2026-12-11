@@ -9,6 +9,14 @@ std::string IRCompositeTypeNode::get_name() const {
 	return m_name;
 }
 
+llvm::StructType* IRCompositeTypeNode::get_cached_llvm_type() const {
+	return m_cached_llvm_type;
+}
+
+void IRCompositeTypeNode::set_cached_llvm_type(llvm::StructType* llvm_type) {
+	m_cached_llvm_type = llvm_type;
+}
+
 size_t IRCompositeTypeNode::calculate_size() {
 	size_t total_size = 0;
 	IRDataTypeNodeType type_node = get_node_type();
@@ -32,7 +40,7 @@ size_t IRCompositeTypeNode::calculate_size() {
 			if (ref.has_size()) {
 				size_t size = ref.get_size();
 				member->set_offset(0);
-				max_field_size = std::max(max_field_size,ref.get_size());
+				max_field_size = std::max(max_field_size,size);
 			}
 			else
 				throw std::runtime_error("field size is not set");

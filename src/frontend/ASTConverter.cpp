@@ -726,11 +726,11 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 	}
 	case TreeNodeType::BIN_OPERATION: {
 		ReferencePtr<BinaryOperatorNode> current_node = node.cast<BinaryOperatorNode>();
-		post_order_traverse(current_node->m_left);
-		post_order_traverse(current_node->m_right);
+		post_order_traverse(current_node->get_left());
+		post_order_traverse(current_node->get_right());
 
-		IROperand left = get_op(current_node->m_left);
-		IROperand right = get_op(current_node->m_right);
+		IROperand left = get_op(current_node->get_left());
+		IROperand right = get_op(current_node->get_right());
 		TypeRef left_numeric_type = left.get_data_type().remove_reference().remove_qualifiers();
 		TypeRef right_numeric_type = right.get_data_type().remove_reference().remove_qualifiers();
 		IROperation operation = ast_op_to_ir_op(current_node->get_operation_type());
@@ -1350,41 +1350,41 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 			{
 			case IRBasicType::INT32: {
 				int32_t value = cv.get_value<int32_t>();
-				IRConstant* c =m_current_fn->add_constant(-value);
-				expr_op = c;
+				IRConstant* constant =m_current_fn->add_constant(-value);
+				expr_op = constant;
 				break;
 			}
 			case IRBasicType::FLOAT: {
 				float value = cv.get_value<float>();
-				IRConstant* c = m_current_fn->add_constant(-value);
-				expr_op = c;
+				IRConstant* constant = m_current_fn->add_constant(-value);
+				expr_op = constant;
 				break;
 			}
 			case IRBasicType::DOUBLE: {
 				double value = cv.get_value<double>();
-				IRConstant* c = m_current_fn->add_constant(-value);
-				expr_op = c;
+				IRConstant* constant = m_current_fn->add_constant(-value);
+				expr_op = constant;
 				break;
 			}
 			case IRBasicType::INT64:
 			{
 				int64_t value = cv.get_value<int64_t>();
-				IRConstant* c = m_current_fn->add_constant(-value);
-				expr_op = c;
+				IRConstant* constant = m_current_fn->add_constant(-value);
+				expr_op = constant;
 				break;
 			}
 			case IRBasicType::UINT32: {
 				uint32_t value = cv.get_value<uint32_t>();
 				if (value == int32_min_magnitude) {
 					ConstantValue min_value = ConstantValue(std::numeric_limits<int32_t>::min());
-					IRConstant* c = m_current_fn->add_constant(min_value);
-					expr_op = c;
+					IRConstant* constant = m_current_fn->add_constant(min_value);
+					expr_op = constant;
 				}
 				else {
 					ConstantValue new_cv = cv.unsafe_convert(IRBasicType::INT64);
-					int64_t value = cv.get_value<int64_t>();
-					IRConstant* c = m_current_fn->add_constant(-value);
-					expr_op = c;
+					int64_t converted_value = new_cv.get_value<int64_t>();
+					IRConstant* constant = m_current_fn->add_constant(-converted_value);
+					expr_op = constant;
 				}
 
 				break;
@@ -1393,8 +1393,8 @@ void ASTConverter::post_order_traverse(const ReferencePtr<AbstractSyntaxTreeNode
 				uint64_t value = cv.get_value<uint64_t>();
 				if (value == int64_min_magnitude) {
 					ConstantValue min_value = ConstantValue(std::numeric_limits<int64_t>::min());
-					IRConstant *c = m_current_fn->add_constant(min_value);
-					expr_op = c;
+					IRConstant * constant = m_current_fn->add_constant(min_value);
+					expr_op = constant;
 				}
 				else {
 					std::string msg = std::format("value overflow");

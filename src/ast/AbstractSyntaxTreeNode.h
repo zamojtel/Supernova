@@ -28,7 +28,7 @@ public:
 		if (m_ref_count == 0)
 			delete this;
 	}
-	
+
 	TreeNodeType get_type() const { return m_type; };
 
 	void add_child(const ReferencePtr<AbstractSyntaxTreeNode> &node) {
