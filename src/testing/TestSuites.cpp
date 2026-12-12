@@ -166,9 +166,11 @@ void TestSuites::run_language_tests(const fs::path& tests_path) {
 		TestMode::JIT_OUTPUT
 	);
 
-	interpreter_tester.run_all_tests(test_names, test_errors);
-	jit_tester.run_all_tests(test_names, {});
+	bool interpreter_ok = interpreter_tester.run_all_tests(test_names, test_errors);
+	bool jit_ok = jit_tester.run_all_tests(test_names, {});
 
+	if (!interpreter_ok || !jit_ok)
+		throw std::runtime_error("language tests failed");
 }
 
 void TestSuites::run_supernova_jit_tests(const fs::path& tests_path) {

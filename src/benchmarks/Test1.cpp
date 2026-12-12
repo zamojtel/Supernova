@@ -1,3 +1,4 @@
+#include <cmath>
 
 void Test1::apply_mask(const float* in,float * out,int row,int col,int width,int height,const float* kernel, int k) {
 	int center_row = k;
@@ -41,6 +42,11 @@ bool Test1::verify_results() const {
 	float epsilon = 1e-4f;
 	bool same = true;
 	for (size_t i = 0; i < m_height*m_width;i++) {
+		if (!std::isfinite(m_red_output_canal[i]) || !std::isfinite(m_jit_red_out_canal[i]) ||
+		    !std::isfinite(m_green_output_canal[i]) || !std::isfinite(m_jit_green_out_canal[i]) ||
+		    !std::isfinite(m_blue_output_canal[i]) || !std::isfinite(m_jit_blue_out_canal[i]))
+			return false;
+
 		float diff_red = std::abs(m_red_output_canal[i] - m_jit_red_out_canal[i]);
 		float diff_blue = std::abs(m_blue_output_canal[i] - m_jit_blue_out_canal[i]);
 		float diff_green = std::abs(m_green_output_canal[i] - m_jit_green_out_canal[i]);

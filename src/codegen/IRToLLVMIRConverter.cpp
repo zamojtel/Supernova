@@ -623,43 +623,62 @@ void IRToLLVMIRConverter::convert_function(IRFunction* current_fn) {
 			}
 			case IROperation::ADD:
 			case IROperation::MUL:
-			case IROperation::SUB: {
+			case IROperation::SUB:
+			case IROperation::DIV:
+			case IROperation::MOD:
+			{
+				const TypeRef result_type = triple->get_data_type().remove_reference().remove_qualifiers();
+				const TypeRef value_type = result_type.remove_array().remove_reference().remove_qualifiers();
+				const bool integer = value_type.is_integer();
+
+				using BinaryOp = llvm::Instruction::BinaryOps;
+				BinaryOp op_code;
+
+				switch (triple->get_ir_operation()) {
+				case IROperation::ADD: {
+					op_code = integer ? BinaryOp::Add : BinaryOp::FAdd;
+					break;
+				}
+				case IROperation::SUB: {
+					op_code = integer ? BinaryOp::Sub : BinaryOp::FSub;
+					break;
+				}
+				case IROperation::MUL: {
+					op_code = integer ? BinaryOp::Mul : BinaryOp::FMul;
+					break;
+				}
+				case IROperation::DIV: {
+					op_code = BinaryOp::FDiv;
+					if (integer)
+						op_code = value_type.is_signed() ? BinaryOp::SDiv : BinaryOp::UDiv;
+					break;
+				}
+				case IROperation::MOD: {
+					if (!integer)
+						throw std::runtime_error("modulo requires integer operands");
+					op_code = value_type.is_signed() ? BinaryOp::SRem : BinaryOp::URem;
+					break;
+				}
+				default:
+					throw std::runtime_error("unsupported arithmetic operation");
+				}
+
+				if (!result_type.is_array()) {
+					convert_arithmetic_operation(op_code, triple);
+					break;
+				}
+
 				const TypeRef left_type = triple->m_operands[0].get_data_type().remove_reference().remove_qualifiers();
 				const TypeRef right_type = triple->m_operands[1].get_data_type().remove_reference().remove_qualifiers();
 
-				if (left_type.is_array() || right_type.is_array()) {
-					const TypeRef res_type = triple->get_data_type().remove_reference().remove_qualifiers();
-					size_t result_count = static_cast<IRArrayNode*>(res_type.get_data_type_node())->get_count();
-					size_t left_count = left_type.is_array() ? static_cast<IRArrayNode*>(left_type.get_data_type_node())->get_count() : 1;
-					size_t right_count = right_type.is_array() ? static_cast<IRArrayNode*>(right_type.get_data_type_node())->get_count() : 1;
-					llvm::Value* left_val = get_operand_value(triple->m_operands[0]);
-					llvm::Value* right_val = get_operand_value(triple->m_operands[1]);
+				const size_t result_count = static_cast<IRArrayNode*>(result_type.get_data_type_node())->get_count();
+				const size_t left_count = left_type.is_array() ? static_cast<IRArrayNode*>(left_type.get_data_type_node())->get_count() : 1;
+				const size_t right_count = right_type.is_array() ? static_cast<IRArrayNode*>(right_type.get_data_type_node())->get_count() : 1;
 
-					left_val = expand_vector(left_val, left_type, left_count,result_count);
-					right_val = expand_vector(right_val, right_type, right_count,result_count);
-					
-					const TypeRef element_type = res_type.remove_array().remove_reference().remove_qualifiers();
-					bool integer = element_type.is_integer();
-					auto op_code = integer ? llvm::Instruction::BinaryOps::Add : llvm::Instruction::BinaryOps::FAdd;
-					if (triple->get_ir_operation() == IROperation::SUB)
-						op_code = integer ? llvm::Instruction::BinaryOps::Sub : llvm::Instruction::BinaryOps::FSub;
-					if (triple->get_ir_operation() == IROperation::MUL)
-						op_code = integer ? llvm::Instruction::BinaryOps::Mul : llvm::Instruction::BinaryOps::FMul;
+				llvm::Value* left = expand_vector(get_operand_value(triple->m_operands[0]),left_type, left_count, result_count);
+				llvm::Value* right = expand_vector(get_operand_value(triple->m_operands[1]),right_type, right_count, result_count);
 
-					m_triple_values[triple->get_global_index()] = m_builder->CreateBinOp(op_code, left_val, right_val);
-				}
-				else {
-					auto type = triple->get_data_type();
-					bool integer = type.is_integer();
-
-					auto op_code = integer ? llvm::Instruction::BinaryOps::Add : llvm::Instruction::BinaryOps::FAdd;
-					if (triple->get_ir_operation() == IROperation::SUB)
-						op_code = integer ? llvm::Instruction::BinaryOps::Sub : llvm::Instruction::BinaryOps::FSub;
-					if (triple->get_ir_operation() == IROperation::MUL)
-						op_code = integer ? llvm::Instruction::BinaryOps::Mul : llvm::Instruction::BinaryOps::FMul;
-
-					convert_arithmetic_operation(op_code, triple);
-				}
+				m_triple_values[triple->get_global_index()] = m_builder->CreateBinOp(op_code, left, right);
 				break;
 			}
 			case IROperation::SELECT: {
@@ -1145,35 +1164,6 @@ void IRToLLVMIRConverter::convert_function(IRFunction* current_fn) {
 
 				m_builder->CreateStore(new_value,ptr);
 				m_triple_values[triple->get_global_index()] = new_value;
-
-				break;
-			}
-			case IROperation::DIV: {
-				llvm::Value* left = get_operand_value(triple->m_operands[0]);
-				llvm::Value* right = get_operand_value(triple->m_operands[1]);
-				
-				if (left->getType()->isFloatingPointTy())
-					m_triple_values[triple->get_global_index()] = m_builder->CreateFDiv(left,right);
-				else {
-					if (triple->m_data_type.is_signed())
-						m_triple_values[triple->get_global_index()] = m_builder->CreateSDiv(left,right);
-					else
-						m_triple_values[triple->get_global_index()] = m_builder->CreateUDiv(left, right);
-				}
-				break;
-			}
-			case IROperation::MOD: {
-				llvm::Value* left = get_operand_value(triple->m_operands[0]);
-				llvm::Value* right = get_operand_value(triple->m_operands[1]);
-				
-				if (left->getType()->isFloatingPointTy())
-					m_triple_values[triple->get_global_index()] = m_builder->CreateFRem(left, right);
-				else {
-					if (triple->m_data_type.is_signed())
-						m_triple_values[triple->get_global_index()] = m_builder->CreateSRem(left, right);
-					else
-						m_triple_values[triple->get_global_index()] = m_builder->CreateURem(left, right);
-				}
 
 				break;
 			}

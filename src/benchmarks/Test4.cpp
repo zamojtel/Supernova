@@ -1,3 +1,4 @@
+#include <cmath>
 
 Test4::Test4(int width, int height, float thresh, float spill_limit, float gain) :m_width{ width }, m_height{ height }, m_thresh{ thresh }, m_spill_limit{ spill_limit }, m_num_pixels{ width * height }, m_gain{gain} {
 	assert(m_num_pixels%8==0);
@@ -84,6 +85,11 @@ void Test4::clear_jit_output() {
 bool Test4::verify_results() const {
 	float epsilon = 1e-5f;
 	for (size_t i = 0; i < m_num_pixels;i++) {
+		if (!std::isfinite(m_out_r[i]) || !std::isfinite(m_jit_out_r[i]) ||
+		    !std::isfinite(m_out_g[i]) || !std::isfinite(m_jit_out_g[i]) ||
+		    !std::isfinite(m_out_b[i]) || !std::isfinite(m_jit_out_b[i]))
+			return false;
+
 		if (std::abs(m_out_r[i] - m_jit_out_r[i]) > epsilon)
 			return false;
 

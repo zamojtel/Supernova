@@ -7,3 +7,4 @@ int main(){
 }
 #------------------
 4 IMPLICIT_CAST_NOT_ALLOWED
+4 TYPE_MISMATCH

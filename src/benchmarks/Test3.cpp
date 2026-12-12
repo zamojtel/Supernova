@@ -1,3 +1,4 @@
+#include <cmath>
 
 Test3::Test3(int n) : m_n{ n }, m_filters(n) {}
 
@@ -123,6 +124,9 @@ void Test3::set_sparse_bands() {
 bool Test3::verify_results() const {
 	float epsilon = 1e-3f;
 	for (size_t i = 0; i < m_signal.size();i++) {
+		if (!std::isfinite(m_output_signal[i]) || !std::isfinite(m_jit_output_signal[i]))
+			return false;
+
 		if (std::abs(m_output_signal[i] - m_jit_output_signal[i]) > epsilon)
 			return false;
 	}
