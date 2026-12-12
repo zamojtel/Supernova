@@ -164,7 +164,6 @@ void TreePrinter::print_node(const ReferencePtr<AbstractSyntaxTreeNode>& node, i
 		default:
 			break;
 		}
-
 		break;
 	}
 	case TreeNodeType::BASIC_TYPE: {
@@ -333,7 +332,6 @@ void TreePrinter::print_node(const ReferencePtr<AbstractSyntaxTreeNode>& node, i
 			else if (mask & IRQualifiersNode::VOLATILE)
 				std::cout << "VOLATILE " << std::endl;
 		}
-
 		break;
 	}
 	case TreeNodeType::STRUCT: {
@@ -390,7 +388,6 @@ void TreePrinter::print_node(const ReferencePtr<AbstractSyntaxTreeNode>& node, i
 	}
 	default:
 		throw std::runtime_error("unknown tree node type");
-		break;
 	}
 }
 

@@ -8,8 +8,6 @@
 #include "BenchmarkAlgorithms.h"
 #include "BenchmarkAlgorithms.cpp"
 
-// how we'll get functions from ddl with
-// GetProcAddress(dll, "bubble_sort_aot")
 extern "C" {
 	__declspec(dllexport) void bubble_sort_aot(int* arr, int n) {
 		BenchmarkAlgorithms::bubble_sort2(arr,n);

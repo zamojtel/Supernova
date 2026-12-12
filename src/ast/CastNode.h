@@ -1,3 +1,4 @@
+
 class CastNode : public AbstractSyntaxTreeNode {
 private:
 	ReferencePtr<DataTypeNode> m_data_type_node;

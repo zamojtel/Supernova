@@ -94,7 +94,6 @@ bool Test2::verify_results() {
 	return true;
 }
 
-
 void Test2::run_formula_array_test(MapArrayFn fn) {
 	fn(m_input.data(),m_jit_output.data(),static_cast<int>(m_input.size()));
 }

@@ -1,5 +1,4 @@
 
-
 IRFunction* IRBasicBlock::get_function() const {
 	return m_current_function;
 }
@@ -34,7 +33,6 @@ void IRBasicBlock::remove_triple(IRTriple* triple) {
 }
 
 void IRBasicBlock::add_successor(IRBasicBlock* blk) {
-	// check later if it can be simplified
 	if (m_successors.count(blk)>0 && blk->m_predecessors.count(this)>0) {
 		m_successors.at(blk)++;
 		blk->m_predecessors.at(this)++;

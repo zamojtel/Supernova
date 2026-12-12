@@ -1,3 +1,4 @@
+
 class BooleanNotNode : public AbstractSyntaxTreeNode {
 private:
 	friend class ASTConverter;

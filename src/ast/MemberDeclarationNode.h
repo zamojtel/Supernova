@@ -8,7 +8,6 @@ public:
 		add_child(m_data_type_node);
 		add_child(m_name);
 	}
-
 	DataTypeNode* get_data_type_node() { return m_data_type_node.get_ptr(); }
 	ReferencePtr<IdentifierNode> get_identifier() { return m_name.get_ptr(); }
 };

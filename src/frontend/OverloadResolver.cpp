@@ -69,7 +69,6 @@ std::vector<IRBaseFunction*> OverloadResolver::find_matching_functions(size_t li
 	}
 }
 
-// for modules we consider that there might be more than one exact match  
 bool OverloadResolver::is_better(const IRBaseFunction *fn_1,const IRBaseFunction* fn_2,const std::vector<IROperand>& arguments) {
 	const std::vector<TypeRef>& parameters_fn_1 = fn_1->get_parameter_types();
 	const std::vector<TypeRef>& parameters_fn_2 = fn_2->get_parameter_types();
@@ -83,10 +82,8 @@ bool OverloadResolver::is_better(const IRBaseFunction *fn_1,const IRBaseFunction
 		if (T_1 == arg.get_data_type()) {
 			if (T_2!=arg.get_data_type())
 				better_at_one_position = true;
-			// if there are equivalent then we just go further
 		}
 		else if (T_2 == arg.get_data_type()) {
-			// fn_2 is better at this position
 			return false;
 		}
 		else {
@@ -95,7 +92,6 @@ bool OverloadResolver::is_better(const IRBaseFunction *fn_1,const IRBaseFunction
 				if (!IRDataTypeTraits::can_implicitly_convert(T_2, T_1)) {
 					better_at_one_position = true;
 				}
-				// else there are equivalent 
 			}
 			else {
 				if (IRDataTypeTraits::can_implicitly_convert(T_2, T_1))
@@ -133,9 +129,8 @@ OverloadMatch OverloadResolver::run(size_t line_number,const std::string& fn_nam
 			}
 		}
 
-		if (ith_better_than_others) {
+		if (ith_better_than_others)
 			return OverloadMatch{ MatchStatus::RESOLVED,matching_fns[i] };
-		}
 	}
 
 	return { MatchStatus::AMBIGUOUS, nullptr };

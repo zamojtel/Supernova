@@ -1,3 +1,4 @@
+
 class CompositeNode : public AbstractSyntaxTreeNode {
 private:
 	ReferencePtr<IdentifierNode> m_identifier;

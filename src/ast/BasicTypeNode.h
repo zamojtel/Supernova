@@ -1,3 +1,4 @@
+
 class BasicTypeNode : public AbstractSyntaxTreeNode {
 private:
 	friend class TreePrinter;

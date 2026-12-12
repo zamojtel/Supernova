@@ -172,7 +172,7 @@ void BenchmarkSuite::run_convolution_2d(const fs::path& tests_path) {
 	if (!test.verify_results())
 		std::cout << "Wrong results " << std::endl;
 	test.clear_jit_outputs();
-	// works with 
+
 	m_benchmarker.run_benchmark("Suite1_Conv2D_Sparse", "conv2d_sparse_Supernova_Unspec", unspec_conv_dense_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.convolve_jit(conv_dense); });
 	if (!test.verify_results()) 
 		std::cout << "Wrong results " << std::endl;

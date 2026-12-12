@@ -137,5 +137,4 @@ int SupernovaCLI::run(int argc, char* argv[]) {
 		print_usage();
 		return 1;
 	}
-
 }

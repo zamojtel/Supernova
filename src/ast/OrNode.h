@@ -1,3 +1,4 @@
+
 class OrNode : public AbstractSyntaxTreeNode {
 private:
 	friend class ASTConverter;

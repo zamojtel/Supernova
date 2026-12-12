@@ -3,7 +3,6 @@ class BenchmarkSuite {
 private:
 	static constexpr int WARMUP_RUNS = 5;
 	static constexpr int MEASURED_RUNS = 31;
-
 	template <typename Fn>
 	Fn load_dll_fn(HMODULE dll, const char* name) {
 		if (!dll)
@@ -15,7 +14,6 @@ private:
 
 		return reinterpret_cast<Fn>(raw_addr);
 	}
-
 public:
 	Benchmarker m_benchmarker;
 	HMODULE m_clang_sse2_dll = nullptr;

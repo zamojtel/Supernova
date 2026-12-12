@@ -1,3 +1,4 @@
+
 class DecrementationNode : public AbstractSyntaxTreeNode {
 private:
 	ReferencePtr<AbstractSyntaxTreeNode> m_expr;

@@ -1,3 +1,4 @@
+
 class StructNode : public CompositeNode {
 private:
 public:

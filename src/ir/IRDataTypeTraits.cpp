@@ -1,21 +1,4 @@
 
-std::array<const IRDataTypeTraits,(size_t)IRBasicType::NUMBER_OF_TYPES> ir_data_type_traits{
-	{
-		IRDataTypeTraits{ 1 }, // 0 
-		IRDataTypeTraits{ 2 }, // 1 
-		IRDataTypeTraits{ 4 }, // 2 
-		IRDataTypeTraits{ 8 }, // 3
-		IRDataTypeTraits{ 1 }, // 4
-		IRDataTypeTraits{ 2 }, // 5 
-		IRDataTypeTraits{ 4 }, // 6
-		IRDataTypeTraits{ 8 }, // 7 
-		IRDataTypeTraits{ 4 }, // 8 FLOAT
-		IRDataTypeTraits{ 8 }, // 9 DOUBLE
-		IRDataTypeTraits{ 1 }, // 10 BOOL UNKNOWN
-		IRDataTypeTraits{ 0 }, // 11 ERROR KNOWN
-	}
-};
-
 bool IRDataTypeTraits::can_implicitly_convert(const TypeRef& from,const TypeRef& to) {
 	
 	if (from.remove_reference().remove_qualifiers().is_array())
@@ -139,7 +122,6 @@ bool IRDataTypeTraits::can_explicitly_convert(const IROperand& op,const TypeRef&
 		return true;
 	}
 
-	// for now we forbid to cast string to anything else
 	if (from_value.is_string() || to_value.is_string())
 		return false;
 

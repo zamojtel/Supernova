@@ -1,6 +1,5 @@
 
 struct IRDataTypeTraits {
-	int size;
 	static bool can_implicitly_convert(const TypeRef& from, const TypeRef& to);
 	static bool can_implicitly_convert_pointers(const TypeRef& from, const TypeRef& to);
 	static bool can_implicitly_convert_basic_types(IRBasicType from, IRBasicType to);
@@ -15,5 +14,3 @@ struct IRDataTypeTraits {
 
 	static std::string get_name(const IRBasicType type);
 };
-
-extern std::array<const IRDataTypeTraits,(size_t)IRBasicType::NUMBER_OF_TYPES> ir_data_type_traits;
