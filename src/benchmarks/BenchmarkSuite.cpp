@@ -127,20 +127,19 @@ void BenchmarkSuite::run_convolution_2d(const fs::path& tests_path) {
 	test.clear_jit_outputs();
 	m_benchmarker.run_benchmark("Suite1_Conv2D_Dense", "conv2d_dense_Clang_SSE2", 0.0, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.convolve_jit(conv_sse2); });
 	if (!test.verify_results())
-		std::cout << "Wrong results " << std::endl;
+		throw std::runtime_error("benchmark verification failed: conv2d_dense_Clang_SSE2");
 	test.clear_jit_outputs();
 	m_benchmarker.run_benchmark("Suite1_Conv2D_Dense", "conv2d_dense_Clang_AVX2", 0.0, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.convolve_jit(conv_avx2); });
 	if (!test.verify_results())
-		std::cout << "Wrong results " << std::endl;
+		throw std::runtime_error("benchmark verification failed: conv2d_dense_Clang_AVX2");
 	test.clear_jit_outputs();
 	m_benchmarker.run_benchmark("Suite1_Conv2D_Dense", "conv2d_dense_Supernova_Unspec", unspec_conv_dense_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.convolve_jit(conv_dense); });
-	if (!test.verify_results()) {
-		std::cout << "Wrong results " << std::endl;
-	}
+	if (!test.verify_results())
+		throw std::runtime_error("benchmark verification failed: conv2d_dense_Supernova_Unspec");
 	test.clear_jit_outputs();
 	m_benchmarker.run_benchmark("Suite1_Conv2D_Dense", "conv2d_dense_Supernova_Spec", spec_conv_dense_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.convolve_specialized_jit(spec_conv_dense); });
 	if (!test.verify_results())
-		std::cout << "Wrong results " << std::endl;
+		throw std::runtime_error("benchmark verification failed: conv2d_dense_Supernova_Spec");
 	test.clear_jit_outputs();
 
 	test.set_sparse_kernel();
@@ -166,20 +165,20 @@ void BenchmarkSuite::run_convolution_2d(const fs::path& tests_path) {
 	test.clear_jit_outputs();
 	m_benchmarker.run_benchmark("Suite1_Conv2D_Sparse", "conv2d_sparse_Clang_SSE2", 0.0, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.convolve_jit(conv_sse2); });
 	if (!test.verify_results())
-		std::cout << "Wrong results " << std::endl;
+		throw std::runtime_error("benchmark verification failed: conv2d_sparse_Clang_SSE2");
 	test.clear_jit_outputs();
 	m_benchmarker.run_benchmark("Suite1_Conv2D_Sparse", "conv2d_sparse_Clang_AVX2", 0.0, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.convolve_jit(conv_avx2); });
 	if (!test.verify_results())
-		std::cout << "Wrong results " << std::endl;
+		throw std::runtime_error("benchmark verification failed: conv2d_sparse_Clang_AVX2");
 	test.clear_jit_outputs();
 
 	m_benchmarker.run_benchmark("Suite1_Conv2D_Sparse", "conv2d_sparse_Supernova_Unspec", unspec_conv_dense_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.convolve_jit(conv_dense); });
-	if (!test.verify_results()) 
-		std::cout << "Wrong results " << std::endl;
+	if (!test.verify_results())
+		throw std::runtime_error("benchmark verification failed: conv2d_sparse_Supernova_Unspec");
 	test.clear_jit_outputs();
 	m_benchmarker.run_benchmark("Suite1_Conv2D_Sparse", "conv2d_sparse_Supernova_Spec", spec_conv_sparse_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.convolve_specialized_jit(spec_conv_sparse); });
 	if (!test.verify_results())
-		std::cout << "Wrong results " << std::endl;
+		throw std::runtime_error("benchmark verification failed: conv2d_sparse_Supernova_Spec");
 	test.clear_jit_outputs();
 }
 
@@ -217,16 +216,16 @@ void BenchmarkSuite::run_formula(const fs::path& tests_path) {
 
 	m_benchmarker.run_benchmark("Suite2_Formula", "formula_Supernova_JIT", spec_supernova_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test2.run_formula_test(formula_fn); });
 	m_benchmarker.run_benchmark("Suite2_Formula", "formula_Lua", lua_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test2.run_lua_test(); });
-	if (!test2.verify_results()) 
-		std::cout << "Wrong results" << std::endl;
+	if (!test2.verify_results())
+		throw std::runtime_error("benchmark verification failed: formula (Supernova vs Lua)");
 	
 	test2.clear_outputs();
 	m_benchmarker.run_benchmark("Suite2_Formula", "formula_array_Supernova_JIT", spec_supernova_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test2.run_formula_array_test(map_array_fn); });
 	m_benchmarker.run_benchmark("Suite2_Formula", "formula_array_Lua", lua_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test2.run_lua_array_test(); });
 	test2.fetch_lua_array_output();
 	
-	if(!test2.verify_results())
-		std::cout << "Wrong results" << std::endl;
+	if (!test2.verify_results())
+		throw std::runtime_error("benchmark verification failed: formula_array (Supernova vs Lua)");
 
 }
 
@@ -268,23 +267,23 @@ void BenchmarkSuite::run_biquad_iir(const fs::path& tests_path) {
 	m_benchmarker.run_benchmark("Suite3_Biquad_Dense", "biquad_dense_MSVC", 0, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run(); }, reset);
 
 	m_benchmarker.run_benchmark("Suite3_Biquad_Dense", "biquad_dense_Supernova_Unspec", dense_biquad_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run_jit(biquad_unspec); }, reset);
-	if (!test.verify_results()) 
-		std::cout << "Wrong results\n";
+	if (!test.verify_results())
+		throw std::runtime_error("benchmark verification failed: biquad_dense_Supernova_Unspec");
 	test.clear_jit_outputs();
 
 	m_benchmarker.run_benchmark("Suite3_Biquad_Dense", "biquad_dense_Supernova_Spec", compile_spec_dense_biquad_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run_specialized_jit(spec_dense_biquad_fn); }, reset);
-	if (!test.verify_results()) 
-		std::cout << "Wrong results\n";
+	if (!test.verify_results())
+		throw std::runtime_error("benchmark verification failed: biquad_dense_Supernova_Spec");
 	test.clear_jit_outputs();
 
 	m_benchmarker.run_benchmark("Suite3_Biquad_Dense", "biquad_dense_Clang_SSE2",0, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run_jit(biquad_sse2); }, reset);
 	if (!test.verify_results())
-		std::cout << "Wrong results\n";
+		throw std::runtime_error("benchmark verification failed: biquad_dense_Clang_SSE2");
 	test.clear_jit_outputs();
 
 	m_benchmarker.run_benchmark("Suite3_Biquad_Dense", "biquad_dense_Clang_AVX2",0, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run_jit(biquad_avx2); }, reset);
 	if (!test.verify_results())
-		std::cout << "Wrong results\n";
+		throw std::runtime_error("benchmark verification failed: biquad_dense_Clang_AVX2");
 	test.clear_jit_outputs();
 
 	test.set_sparse_bands();
@@ -303,22 +302,22 @@ void BenchmarkSuite::run_biquad_iir(const fs::path& tests_path) {
 
 	m_benchmarker.run_benchmark("Suite3_Biquad_Sparse", "biquad_sparse_Supernova_Unspec", dense_biquad_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run_jit(biquad_unspec); }, reset);
 	if (!test.verify_results())
-		std::cout << "Wrong results\n";
+		throw std::runtime_error("benchmark verification failed: biquad_sparse_Supernova_Unspec");
 	test.clear_jit_outputs();
 
 	m_benchmarker.run_benchmark("Suite3_Biquad_Sparse", "biquad_sparse_Supernova_Spec", compile_spec_sparse_biquad_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run_specialized_jit(spec_sparse_biquad_fn); }, reset);
 	if (!test.verify_results())
-		std::cout << "Wrong results\n";
+		throw std::runtime_error("benchmark verification failed: biquad_sparse_Supernova_Spec");
 	test.clear_jit_outputs();
 
 	m_benchmarker.run_benchmark("Suite3_Biquad_Sparse", "biquad_Sparse_Clang_SSE2", 0, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run_jit(biquad_sse2); }, reset);
 	if (!test.verify_results())
-		std::cout << "Wrong results\n";
+		throw std::runtime_error("benchmark verification failed: biquad_Sparse_Clang_SSE2");
 	test.clear_jit_outputs();
 
 	m_benchmarker.run_benchmark("Suite3_Biquad_Sparse", "biquad_Sparse_Clang_AVX2", 0, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run_jit(biquad_avx2); }, reset);
 	if (!test.verify_results())
-		std::cout << "Wrong results\n";
+		throw std::runtime_error("benchmark verification failed: biquad_Sparse_Clang_AVX2");
 	test.clear_jit_outputs();
 
 }
@@ -380,22 +379,22 @@ void BenchmarkSuite::run_chroma_key_simd(const fs::path& tests_path) {
 
 	m_benchmarker.run_benchmark("Suite4_Chroma_Key","chroma_key_Unspec", chroma_key_compile_ms,WARMUP_RUNS,MEASURED_RUNS, [&]() { test.run_simd_jit(chroma_key_unspec); });
 	if (!test.verify_results())
-		std::cout << "Wrong results\n";
+		throw std::runtime_error("benchmark verification failed: chroma_key_Unspec");
 	test.clear_jit_output();
 
 	m_benchmarker.run_benchmark("Suite4_Chroma_Key", "chroma_key_Supernova_Spec", spec_chroma_key_compile_ms, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run_specialized_jit(chroma_key_spec); });
 	if (!test.verify_results())
-		std::cout << "Wrong results\n";
+		throw std::runtime_error("benchmark verification failed: chroma_key_Supernova_Spec");
 	test.clear_jit_output();
 
 	m_benchmarker.run_benchmark("Suite4_Chroma_Key", "chroma_key_Clang_SSE2", 0, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run_aot(chroma_key_sse2); });
 	if (!test.verify_results())
-		std::cout << "Wrong results\n";
+		throw std::runtime_error("benchmark verification failed: chroma_key_Clang_SSE2");
 	test.clear_jit_output();
 
 	m_benchmarker.run_benchmark("Suite4_Chroma_Key", "chroma_key_Clang_AVX2", 0, WARMUP_RUNS, MEASURED_RUNS, [&]() { test.run_aot(chroma_key_avx2); });
 	if (!test.verify_results())
-		std::cout << "Wrong results\n";
+		throw std::runtime_error("benchmark verification failed: chroma_key_Clang_AVX2");
 	test.clear_jit_output();
 }
 

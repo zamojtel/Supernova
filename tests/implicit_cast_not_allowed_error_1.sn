@@ -1,6 +1,6 @@
 int main(){
-	int64 a = -8;
-	float e = a;
+	float a = 8.5f;
+	int64 e = a;
 
 	return 0;
 }

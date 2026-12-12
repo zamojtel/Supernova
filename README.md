@@ -111,8 +111,15 @@ java -jar tools/antlr-4.13.2-complete.jar -Dlanguage=Cpp -Xexact-output-dir -o s
 
 ### Benchmark Reference DLLs
 
-When running `--benchmarks`, the benchmark suite loads `ClangAOT_SSE2.dll` and `ClangAOT_AVX2.dll` from the working directory.
-They are built from `src/benchmarks/ClangAOTBenchmarks.cpp` with Clang (`-O3 -msse2` and `-O3 -mavx2`).
+When running `--benchmarks`, the benchmark suite loads `ClangAOT_SSE2.dll` and `ClangAOT_AVX2.dll` from the current working directory.
+Build both reference libraries from `src/benchmarks/ClangAOTBenchmarks.cpp` using Clang 18 (tested with Clang 18.1.6):
+
+```powershell
+clang++ -shared -O3 -std=c++20 -mno-avx -msse2 src/benchmarks/ClangAOTBenchmarks.cpp -o ClangAOT_SSE2.dll
+clang++ -shared -O3 -std=c++20 -mavx2 -mfma src/benchmarks/ClangAOTBenchmarks.cpp -o ClangAOT_AVX2.dll
+```
+
+Note: `benchmark_results.csv` tracked in this repository comes from a sample control run. The full measurement tables analyzed in the thesis are reported in Chapter 6 of the thesis document.
 
 ## Repository Structure
 

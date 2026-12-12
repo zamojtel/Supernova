@@ -87,15 +87,15 @@ std::vector<std::string> Tester::read_expected_lines(const fs::path& file_path) 
 	return lines;
 }
 
-void Tester::run_all_tests(const std::vector<std::string>& test_names,const std::vector<std::string>& test_error_names) {
+bool Tester::run_all_tests(const std::vector<std::string>& test_names,const std::vector<std::string>& test_error_names) {
 	if (!fs::exists(m_source_dir)) {
 		std::cout << "source directory does not exit\n";
-		return;
+		return false;
 	}
 
 	if (!fs::exists(m_expected_dir)) {
 		std::cout << "expected outputs directory does not exit\n";
-		return;
+		return false;
 	}
 
 	size_t tests_passed = 0;
@@ -151,6 +151,8 @@ void Tester::run_all_tests(const std::vector<std::string>& test_names,const std:
 	std::cout << "Wrap up: " << std::endl;
 	std::cout << "Number of error tests passed: " << error_tests_passed << std::endl;
 	std::cout << "Number of error tests failed: " << error_tests_failed << std::endl;
+
+	return tests_failed == 0 && error_tests_failed == 0;
 }
 
 PrintMessageCollector Tester::m_print_msg_collector;

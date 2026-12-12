@@ -1,3 +1,4 @@
+#include <cmath>
 
 Test2::Test2(const std::string& formula, std::vector<double>& v) : m_formula{ formula }, m_input{v}, m_jit_output(v.size()), m_lua_output(v.size()) {
 	m_L = luaL_newstate();
@@ -87,6 +88,9 @@ const std::string& Test2::get_formula() const {
 
 bool Test2::verify_results() {
 	for (size_t i = 0; i < m_jit_output.size();i++) {
+		if (!std::isfinite(m_jit_output[i]) || !std::isfinite(m_lua_output[i]))
+			return false;
+
 		if (std::abs(m_jit_output[i] - m_lua_output[i]) > 1e-9)
 			return false;
 	}
