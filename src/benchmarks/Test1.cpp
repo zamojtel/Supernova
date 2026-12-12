@@ -94,7 +94,6 @@ Test1::Test1(int width, int height, int kernel_size) : m_width{ width }, m_heigh
 	}
 }
 
-// sepcialized version of the code
 std::string Test1::generate_specialized_code() const {
 	int k = m_kernel_size / 2;
 	int row_limit = m_height - k;
@@ -102,7 +101,6 @@ std::string Test1::generate_specialized_code() const {
 	std::string kernel_ops;
 	int kernel_pos = 0;
 
-	// calculating 
 	for (int row_pos = -k; row_pos <= k; row_pos++) {
 		for (int col_pos = -k; col_pos <= k;col_pos++) {
 			float w = m_kernel[kernel_pos++];

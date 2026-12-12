@@ -19,7 +19,6 @@ enum class IROperation {
 	LE,
 	EQ,
 	NEQ,
-	// Copy helps mostly with post incrementation
 	COPY,
 	INC,
 	DEC,
@@ -32,15 +31,13 @@ enum class IROperation {
 	RIGHT_SHIFT,
 	MALLOC,
 	FREE,
-	JC, // jump if condition
-	JMP, // unconditional jump
-	// ARRAY ACCESS
+	JC,
+	JMP,
 	ADDRESS_OF,
 	DEREFERENCE,
 	WRITE_TO_POINTER,
 	ARRAY_ACCESS,
 	MEMBER_ACCESS,
-	//MEMCPY,
 	ASSERT,
 	PRINT,
 	PRINT_TYPE,

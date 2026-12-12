@@ -1,3 +1,4 @@
+
 class UnionNode : public CompositeNode {
 private:
 public:

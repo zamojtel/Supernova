@@ -15,7 +15,6 @@ public:
 		add_child(m_parameters);
 		add_child(m_block);
 	}
-
 	ReferencePtr<DataTypeNode> get_data_type_node() const { return m_data_type.get_ptr(); }
 	ReferencePtr<IdentifierNode> get_identifier_node() const { return m_identifier.get_ptr(); }
 	ReferencePtr<BlockNode> get_block_node() const { return m_block.get_ptr(); }

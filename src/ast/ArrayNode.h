@@ -1,5 +1,4 @@
 
-
 class ArrayNode : public AbstractSyntaxTreeNode {
 private:
 	ReferencePtr<AbstractSyntaxTreeNode> m_expr;

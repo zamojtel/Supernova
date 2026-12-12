@@ -1,3 +1,4 @@
+
 class BinaryOperatorNode : public AbstractSyntaxTreeNode {
 private:
 	friend class TreePrinter;

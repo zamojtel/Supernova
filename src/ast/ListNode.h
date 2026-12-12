@@ -1,5 +1,4 @@
 
-
 template <class T> 
 class ListNode : public AbstractSyntaxTreeNode {
 private:
@@ -11,13 +10,10 @@ public:
 		m_list.push_back(node);
 		add_child(node);
 	}
-
 	size_t get_count() {
 		return m_list.size();
 	}
-
 	ReferencePtr<T> get_element(size_t index) {
 		return m_list[index];
 	}
-
 };

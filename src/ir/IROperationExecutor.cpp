@@ -488,7 +488,7 @@ void IROperationExecutor::exec_shift_operation(const IROperation operation, uint
 }
 
 template <class T>
-bool IROperationExecutor::execute_cmp_operation(T v1, T v2, IROperation operation) { // ok
+bool IROperationExecutor::execute_cmp_operation(T v1, T v2, IROperation operation) {
 	switch (operation)
 	{
 	case IROperation::GT:

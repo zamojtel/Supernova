@@ -4,7 +4,6 @@ IRUnreachableBlockFinder::IRUnreachableBlockFinder(IRFunction* fn) : m_current_f
 std::vector<IRBasicBlock*> IRUnreachableBlockFinder::find_unreachable_blocks() {
 	std::vector<IRBasicBlock*> unreachable_blks;
 	IRBasicBlock* s = m_current_fn->get_basic_blk(0);
-	//auto all_blks
 	auto& all_blks = m_current_fn->get_basic_blocks();
 	int n = all_blks.size();
 	std::queue<IRBasicBlock*> q;

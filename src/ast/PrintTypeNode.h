@@ -1,5 +1,4 @@
 
-
 class PrintTypeNode :public AbstractSyntaxTreeNode {
 private:
 public:

@@ -1,3 +1,4 @@
+
 class CharLiteralNode : public AbstractSyntaxTreeNode {
 private:
 	char m_char_literal;

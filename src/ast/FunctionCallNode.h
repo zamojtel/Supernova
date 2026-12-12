@@ -1,3 +1,4 @@
+
 class FunctionCallNode : public AbstractSyntaxTreeNode {
 private:
 	ReferencePtr<IdentifierNode> m_identifier;

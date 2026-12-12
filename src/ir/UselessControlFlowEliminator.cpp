@@ -1,10 +1,8 @@
 
-
 UselessControlFlowEliminator::UselessControlFlowEliminator(IRFunction* fn) : m_current_fn{fn} {}
 
 void UselessControlFlowEliminator::run() {
 	bool change = true;
-	//m_current_fn
 	while (change) {
 		change = false;
 		bool res1 = fold_redundant_branch(m_current_fn);
@@ -22,7 +20,7 @@ bool UselessControlFlowEliminator::fold_redundant_branch(IRFunction* fn) {
 		const std::vector<IRTriple*>& all_triples = blk->get_all_triples();
 		if (all_triples.size() > 0 && all_triples.back()->get_ir_operation() == IROperation::JC) {
 			IRTriple* triple = all_triples.back();
-			// jc condition blk1 blk2
+
 			if (triple->m_operands[1].get_basic_block() == triple->m_operands[2].get_basic_block()) {
 				triple->set_data(IROperation::JMP, { triple->m_operands[1] });
 				change = true;

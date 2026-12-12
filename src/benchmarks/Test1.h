@@ -31,5 +31,4 @@ public:
 	void set_sparse_kernel();
 	void convolve_specialized_jit(SpecConvFn fn);
 	void clear_jit_outputs();
-	// x * 2 + 1 - 5 * x 
 };

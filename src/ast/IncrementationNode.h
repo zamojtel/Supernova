@@ -1,3 +1,4 @@
+
 class IncrementationNode :public AbstractSyntaxTreeNode {
 private:
 	ReferencePtr<AbstractSyntaxTreeNode> m_expr;

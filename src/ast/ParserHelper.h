@@ -1,7 +1,6 @@
 
 class ParserHelper {
 public:
-
 	CharLiteralNode* parse_char_literal(std::string text) {
 		if (text.size() >= 2 && text.front() == '\'' && text.back() == '\'' ) {
 			text.erase(0, 1);
@@ -55,8 +54,6 @@ public:
 
 		return new StringLiteralNode{ processed_string};
 	}
-
-
 
 	ConstantNode* parse_integer_literal(const std::string& str) {
 		std::string cleaned_str;
@@ -152,7 +149,6 @@ public:
 				cv = ConstantValue{ casted_value };
 			}
 		}
-
 		return new ConstantNode{ cv };
 	}
 };

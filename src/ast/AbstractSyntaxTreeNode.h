@@ -1,3 +1,4 @@
+
 class AbstractSyntaxTreeNode {
 private:
 	friend class ASTConverter;

@@ -1,3 +1,4 @@
+
 class FunctionParameterNode : public AbstractSyntaxTreeNode {
 private:
 	ReferencePtr<DataTypeNode> m_data_type;
@@ -7,7 +8,6 @@ public:
 		add_child(m_data_type);
 		add_child(m_identifier);
 	}
-
 	ReferencePtr<DataTypeNode> get_data_type_node() const { return m_data_type.get_ptr(); }
 	ReferencePtr<IdentifierNode> get_identifier_node() const { return m_identifier.get_ptr(); }
 };
