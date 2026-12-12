@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.20)
 project(Supernova LANGUAGES CXX)
 
@@ -85,8 +84,11 @@ endif()
 
 add_executable(supernova src/main.cpp)
 
-target_include_directories(supernova PRIVATE 
+target_include_directories(supernova PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
+)
+
+target_include_directories(supernova SYSTEM PRIVATE
     ${LLVM_INCLUDE_DIRS}
 )
 
@@ -111,5 +113,6 @@ if(MSVC)
     target_compile_options(supernova PRIVATE
         /bigobj
         $<$<CONFIG:Release>:/arch:AVX2>
+        /external:W0
     )
 endif()

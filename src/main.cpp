@@ -20,6 +20,7 @@
 #include <chrono>
 #include <random>
 #include <numbers>
+#include <string_view>
 #include <windows.h>
 #include <psapi.h>
 #undef ERROR
@@ -46,11 +47,9 @@
 class MyContextSuperClass : public antlr4::ParserRuleContext {
 public:
 	ReferencePtr<AbstractSyntaxTreeNode> m_node;
-	MyContextSuperClass() = default;
 	MyContextSuperClass(ParserRuleContext* parent, size_t invoking_state) : ParserRuleContext{ parent,invoking_state } {}
 };
 
-#include <string_view>
 #include "grammar/generated/GrammarBaseListener.h"
 #include "grammar/generated/GrammarLexer.h"
 #include "grammar/generated/GrammarListener.h"
@@ -75,7 +74,7 @@ public:
 int main(int argc, char* argv[]) {
 
 	if (llvm::InitializeNativeTarget() || llvm::InitializeNativeTargetAsmPrinter()) {
-		std::cout << "failed to initialize LLVM native target\n";
+		std::cerr << "failed to initialize LLVM native target\n";
 		return 1;
 	}
 

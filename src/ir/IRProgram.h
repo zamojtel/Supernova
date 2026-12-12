@@ -19,10 +19,8 @@ public:
 	const std::unordered_map<std::string,std::vector<IRFunction*>>& get_functions() const;
 	const std::unordered_map<std::string,std::vector<IRExternalFunction*>>& get_external_functions() const;
 	std::vector<IRBaseFunction*> get_functions_with_name(const std::string& name) const;
-	//IRFunction* get_function(const std::string &name,const std::vector<IROperand> &arguments);
 	IRFunction* get_function(const std::string &name,const std::vector<TypeRef> &argument_types);
 	IRExternalFunction* get_external_function(const std::string& name, const std::vector<TypeRef>& arguments);
-	//IRExternalFunction* get_external_function(const std::string &name,const std::vector<IROperand> &arguments);
 	IRGlobalVariable* add_variable(const std::string& name,const TypeRef& type);
 	IRGlobalVariable* get_variable(const std::string& name);
 	void calculate_required_size_for_all_fns();

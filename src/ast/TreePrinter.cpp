@@ -18,7 +18,7 @@ std::string TreePrinter::get_binary_operator_symbol(OperationType op) {
 		return "%";
 	}
 	case OperationType::GT: {
-		return ">=";
+		return ">";
 	}
 	case OperationType::GE: {
 		return ">=";
@@ -61,13 +61,16 @@ void TreePrinter::print_node(const ReferencePtr<AbstractSyntaxTreeNode>& node, i
 	switch (type)
 	{
 	case TreeNodeType::PROG: {
-		ReferencePtr<FunctionNode> casted_node = node.cast<FunctionNode>();
 		std::cout << "PROG: " << std::endl;
 		break;
 	}
 	case TreeNodeType::DECLARATION: {
 		ReferencePtr<DeclarationNode> casted_node = node.cast<DeclarationNode>();
 		std::cout << "DECLARATION: " << std::endl;
+		break;
+	}
+	case TreeNodeType::DECLARATION_LIST_ITEM: {
+		std::cout << "DECLARATION_LIST_ITEM: " << std::endl;
 		break;
 	}
 	case TreeNodeType::ASSIGNMENT: {
@@ -81,7 +84,7 @@ void TreePrinter::print_node(const ReferencePtr<AbstractSyntaxTreeNode>& node, i
 	}
 	case TreeNodeType::BIN_OPERATION: {
 		ReferencePtr<BinaryOperatorNode> casted_node = node.cast<BinaryOperatorNode>();
-		std::cout << "BINARY_OPERATION: " << get_binary_operator_symbol(casted_node->m_op) << std::endl;
+		std::cout << "BINARY_OPERATION: " << get_binary_operator_symbol(casted_node->get_operation_type()) << std::endl;
 		break;
 	}
 	case TreeNodeType::BOOLEAN_NOT: {
@@ -95,7 +98,6 @@ void TreePrinter::print_node(const ReferencePtr<AbstractSyntaxTreeNode>& node, i
 		break;
 	}
 	case TreeNodeType::OR: {
-		ReferencePtr<AndNode> and_node = node.cast<AndNode>();
 		std::cout << "OR: " << std::endl;
 		break;
 	}
@@ -297,11 +299,6 @@ void TreePrinter::print_node(const ReferencePtr<AbstractSyntaxTreeNode>& node, i
 		std::cout << "DEC:  " << std::endl;
 		break;
 	}
-	case TreeNodeType::TYPE_MODIFIER: {
-		ReferencePtr<TypeModifierNode> mod_node = node.cast<TypeModifierNode>();
-		std::cout << "MOD: " << std::endl;
-		break;
-	}
 	case TreeNodeType::ARRAY: {
 		ReferencePtr<ArrayNode> arr_node = node.cast<ArrayNode>();
 		std::cout << "ARRAY: " << std::endl;
@@ -324,13 +321,18 @@ void TreePrinter::print_node(const ReferencePtr<AbstractSyntaxTreeNode>& node, i
 	}
 	case TreeNodeType::QUALIFIER: {
 		ReferencePtr<QualifierNode> qualifier_node = node.cast<QualifierNode>();
-
-		if (qualifier_node->get_mask() & IRQualifiersNode::CONST)
-			std::cout << "CONST " << std::endl;
-		else if (qualifier_node->get_mask() & IRQualifiersNode::VOLATILE)
-			std::cout << "VOLATILE " << std::endl;
-		else if (qualifier_node->get_mask() & (IRQualifiersNode::CONST | IRQualifiersNode::VOLATILE))
+		uint8_t mask = qualifier_node->get_mask();
+		if (
+			(mask & (IRQualifiersNode::CONST | IRQualifiersNode::VOLATILE)) ==
+			(IRQualifiersNode::CONST | IRQualifiersNode::VOLATILE)
+		){
 			std::cout << "CONST VOLATILE " << std::endl;
+		}else {
+			if (mask & IRQualifiersNode::CONST)
+				std::cout << "CONST " << std::endl;
+			else if (mask & IRQualifiersNode::VOLATILE)
+				std::cout << "VOLATILE " << std::endl;
+		}
 
 		break;
 	}

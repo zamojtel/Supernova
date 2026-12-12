@@ -6,4 +6,4 @@
 #include "SymbolTable.cpp"
 #include "ASTConverter.cpp"
 
-#endif AST_CONVERTER_CPP
+#endif // AST_CONVERTER_CPP

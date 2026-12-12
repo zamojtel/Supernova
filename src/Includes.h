@@ -10,13 +10,10 @@
 #include "compiler/ReferencePtr.h"
 #include "compiler/FunctionNames.h"
 
-#include "compiler/DataType.h"
-
 #include "compiler/StringLayout.h"
 #include "compiler/StringRef.h"
 #include "compiler/StringStorage.h"
 #include "compiler/StringLiteralPool.h"
-#include "testing/StringTests.h"
 
 #include "frontend/ErrorType.h"
 #include "ir/IRIncludes.h"
@@ -40,8 +37,6 @@
 #include "ast/ArrayNode.h"
 #include "ast/ArrayAccessNode.h"
 #include "ast/PointerNode.h"
-
-#include "ast/TypeModifierNode.h"
 #include "ast/DataTypeNode.h"
 #include "ast/SizeOfNode.h"
 
@@ -91,11 +86,8 @@
 #include "ast/SelectNode.h"
 #include "ast/BitwiseNotNode.h"
 #include "ast/UnaryMinusNode.h"
-#include "ast/MallocNode.h"
-#include "ast/FreeNode.h"
 #include "ast/StringLiteralNode.h"
 #include "ast/CharLiteralNode.h"
-#include "ast/MemcpyNode.h"
 
 #include "ir/IRPrinter.h"
 #include "ir/IRDataTypeTraits.h"
@@ -103,14 +95,12 @@
 #include "codegen/IRToLLVMIRIncludes.h"
 
 #include "frontend/Error.h"
-#include "frontend/ErrorList.h"
 #include "frontend/ErrorTraits.h"
 
 #include "testing/PrintListener.h"
 #include "testing/PrintMessageCollector.h"
 #include "ast/ParserHelper.h"
 #include "ir/UselessControlFlowEliminator.h"
-#include "frontend/CandidateComparison.h"
 #include "frontend/OverloadMatch.h"
 #include "frontend/OverloadResolver.h"
 #include "ir/IRExternalFunction.h"
@@ -131,4 +121,4 @@
 #include "benchmarks/BenchmarkSuite.h"
 #include "cli/SupernovaCLI.h"
 
-#endif INCLUDES_H
+#endif // INCLUDES_H

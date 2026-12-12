@@ -6,7 +6,7 @@ protected:
 	CompositeNode(TreeNodeType type, const ReferencePtr<IdentifierNode>& id, const ReferencePtr<ListNode<MemberDeclarationNode>>& decls) : AbstractSyntaxTreeNode{ type }, m_identifier{id}, m_declarations{ decls } {
 		add_child(m_identifier);
 		add_child(m_declarations);
-	};
+	}
 public:
 	ReferencePtr<IdentifierNode>  get_identifier_node() const { return m_identifier.get_ptr(); }
 	ReferencePtr<ListNode<MemberDeclarationNode>> get_declarations() const { return m_declarations.get_ptr(); }

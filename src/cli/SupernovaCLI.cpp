@@ -124,7 +124,7 @@ int SupernovaCLI::run(int argc, char* argv[]) {
 			else if (flag == "--verbose")
 				is_verbose_flag = true;
 			else {
-				std::cerr << "unkown flag" << std::endl;
+				std::cerr << "unknown flag" << std::endl;
 				print_usage();
 				return 1;
 			}

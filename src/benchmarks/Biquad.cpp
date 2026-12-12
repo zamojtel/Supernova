@@ -27,19 +27,12 @@ void Biquad::reset() {
 
 void Biquad::generate_random_coef() {
 	RandomNumberGenerator generator;
-	//float angle = generator.pick_from_a_to_b(1/100.0f,99/100.0f)*std::numbers::pi_v<float>;
-	//float radius = generator.pick_from_a_to_b(1/100.0f,99/100.0f);
 	float angle = generator.pick_from_a_to_b(0.15f, 0.85f)*std::numbers::pi_v<float>;
 	float radius = generator.pick_from_a_to_b(0.30f,0.75f);
 	float real = radius * std::cos(angle);
 	float img = radius * std::sin(angle);
 	m_a1 = -2 * real;
 	m_a2 = real * real + img * img;
-	// verify if it generates values correctly
-	//m_b0 = generator.pick_from_a_to_b(0, 1.0);
-	//m_b1 = generator.pick_from_a_to_b(0, 1.0);
-	//m_b2 = generator.pick_from_a_to_b(0, 1.0);
-	// to keep the amplitude after 8 filters always between [-1,1]
 	m_b0 = generator.pick_from_a_to_b(-0.5f,0.5f) * (1.0f - m_a2) * 0.5f;
 	m_b1 = generator.pick_from_a_to_b(-0.5f, 0.5f) * (1.0f - m_a2) * 0.5f;
 	m_b2 = generator.pick_from_a_to_b(-0.5f, 0.5f) * (1.0f - m_a2) * 0.5f;

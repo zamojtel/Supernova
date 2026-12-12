@@ -9,7 +9,7 @@ private:
 	bool m_inline;
 	IRFunction* m_fn_ptr;
 public:
-	FunctionNode(bool in, const ReferencePtr<DataTypeNode>& dn, const ReferencePtr<IdentifierNode>& id, const ReferencePtr<ListNode<FunctionParameterNode>>& n_l, const ReferencePtr<BlockNode>& block) : AbstractSyntaxTreeNode{ TreeNodeType::FUNCTION }, m_inline{in}, m_data_type{ dn }, m_identifier{ id }, m_parameters{ n_l }, m_block{ block } {
+	FunctionNode(bool in, const ReferencePtr<DataTypeNode>& dn, const ReferencePtr<IdentifierNode>& id, const ReferencePtr<ListNode<FunctionParameterNode>>& n_l, const ReferencePtr<BlockNode>& block) : AbstractSyntaxTreeNode{ TreeNodeType::FUNCTION }, m_data_type{ dn }, m_identifier{ id }, m_parameters{ n_l }, m_block{ block }, m_inline{ in }, m_fn_ptr{nullptr} {
 		add_child(m_data_type);
 		add_child(m_identifier);
 		add_child(m_parameters);

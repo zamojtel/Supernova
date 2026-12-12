@@ -46,7 +46,7 @@ IRBaseFunction* IROperand::get_base_function() const {
 	throw std::runtime_error("operand is not a function");
 }
 
-IRMember* IROperand::get_member() const { return std::get<IRMember*>(m_value); };
+IRMember* IROperand::get_member() const { return std::get<IRMember*>(m_value); }
 
 IRBasicBlock* IROperand::get_basic_block() const { 
 	return std::get<IRBasicBlock*>(m_value);

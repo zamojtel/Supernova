@@ -2,7 +2,6 @@
 void IRToLLVMIRConverter::create_llvm_basic_blocks(IRFunction *current_fn) {
 	m_llvm_basic_blocks.clear();
 	const std::vector<IRBasicBlock*>& blks = current_fn->get_basic_blocks();
-	m_llvm_basic_blocks.clear();
 	m_llvm_block_map.clear();
 	for (size_t i = 0; i < blks.size();i++) {
 		std::string block_name = blks[i]->get_basic_blk_name();
@@ -108,7 +107,6 @@ llvm::Value* IRToLLVMIRConverter::auto_cast(llvm::Value* src,llvm::Type* dstTy,b
 	return m_builder->CreateCast(op, src, dstTy);
 }
 
-//it uses the one below
 llvm::Type* IRToLLVMIRConverter::get_llvm_type(const TypeRef& type) const {
 	if (type.is_reference())
 		return llvm::PointerType::get(*m_context,0);
@@ -132,8 +130,8 @@ llvm::Type* IRToLLVMIRConverter::get_llvm_type(const TypeRef& type) const {
 	if (normalized_type.is_struct()) {
 		IRStruct* struct_node = static_cast<IRStruct*>(normalized_type.get_data_type_node());
 		
-		if (struct_node->m_cached_llvm_type)
-			return struct_node->m_cached_llvm_type;
+		if (struct_node->get_cached_llvm_type())
+			return struct_node->get_cached_llvm_type();
 
 		const std::vector<IRMember*> members = struct_node->get_members();
 		std::vector<llvm::Type*> llvm_field_types;
@@ -141,28 +139,26 @@ llvm::Type* IRToLLVMIRConverter::get_llvm_type(const TypeRef& type) const {
 		for (size_t i = 0; i < members.size();i++)
 			llvm_field_types.push_back(get_llvm_type(members[i]->get_data_type()));
 		
-		if (!struct_node->m_cached_llvm_type)
-			struct_node->m_cached_llvm_type = llvm::StructType::create(*m_context,llvm_field_types,struct_node->get_name());
+		if (!struct_node->get_cached_llvm_type())
+			struct_node->set_cached_llvm_type(llvm::StructType::create(*m_context, llvm_field_types, struct_node->get_name()));
 
-		return struct_node->m_cached_llvm_type;
+		return struct_node->get_cached_llvm_type();
 	}
 
 	if (normalized_type.is_union()) {
 		IRUnion* union_node = static_cast<IRUnion*>(normalized_type.get_data_type_node());
 
-		if (union_node->m_cached_llvm_type)
-			return union_node->m_cached_llvm_type;
+		if (union_node->get_cached_llvm_type())
+			return union_node->get_cached_llvm_type();
 
 		size_t union_size = union_node->calculate_size();
-
-		// table allocation for the largest field in the union
 		llvm::Type* byte_type = llvm::Type::getInt8Ty(*m_context);
 		llvm::ArrayType* array_type = llvm::ArrayType::get(byte_type, union_size);
 
 		std::vector<llvm::Type*> llvm_field_types = { array_type };
-		union_node->m_cached_llvm_type = llvm::StructType::create(*m_context,llvm_field_types,union_node->get_name());
+		union_node->set_cached_llvm_type(llvm::StructType::create(*m_context, llvm_field_types, union_node->get_name()));
 
-		return union_node->m_cached_llvm_type;
+		return union_node->get_cached_llvm_type();
 	}
 
 	return get_llvm_type(normalized_type.get_ir_basic_type());
@@ -198,7 +194,6 @@ llvm::Type* IRToLLVMIRConverter::get_llvm_type(IRBasicType type) const {
 		return llvm::Type::getVoidTy(*m_context);
 	default:
 		throw std::runtime_error("no suitable data type");
-		break;
 	}
 }
 

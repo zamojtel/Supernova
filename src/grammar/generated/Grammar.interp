@@ -164,7 +164,7 @@ rule names:
 while
 doWhile
 for
-initStatments
+initStatements
 if
 prog
 progElement

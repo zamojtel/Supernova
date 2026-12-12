@@ -1,4 +1,3 @@
-
 #ifndef AST_CONVERTER_H
 #define AST_CONVERTER_H
 
@@ -8,4 +7,4 @@
 #include "ASTConverterListener.h"
 #include "ASTConverter.h"
 
-#endif AST_CONVERTER_H
+#endif // AST_CONVERTER_H

@@ -127,7 +127,4 @@ void IROptimizer::run(IRFunction* fn) {
 		}
 
 	} while (changed);
-
-	//std::cout << "Representation after removing triples " << std::endl;
-	//printer.print_ir_representation(*fn->get_ir_prgram());
 }

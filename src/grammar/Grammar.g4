@@ -7,8 +7,8 @@ contextSuperClass = MyContextSuperClass;
 	ParserHelper* m_parser_helper;
 }
 
-while: 
-	    'while' '(' expr ')' stmt {
+while:
+		'while' '(' expr ')' stmt {
 			$ctx->m_node = new WhileNode{$expr.ctx->m_node,$stmt.ctx->m_node};
 		}
 	;
@@ -20,8 +20,8 @@ doWhile:
 	;
 
 for:
-		'for' '(' initStatments ';' (condition = expr) ';' expr ')' stmt {
-			ReferencePtr<AbstractSyntaxTreeNode> declarations_or_exprs = $initStatments.ctx->m_node;
+		'for' '(' initStatements ';' (condition = expr) ';' expr ')' stmt {
+			ReferencePtr<AbstractSyntaxTreeNode> declarations_or_exprs = $initStatements.ctx->m_node;
 			ReferencePtr<AbstractSyntaxTreeNode> cond = $condition.ctx->m_node;
 			ReferencePtr<AbstractSyntaxTreeNode> expr = $expr.ctx->m_node;
 			ReferencePtr<AbstractSyntaxTreeNode> stmt = $stmt.ctx->m_node;
@@ -30,7 +30,7 @@ for:
 		}
 	;
 
-initStatments:
+initStatements:
 			declaration {
 				$ctx->m_node = $declaration.ctx->m_node;
 			}
@@ -115,13 +115,13 @@ functionCall:
 	;
 
 argumentList:
-		 arguments+=expr (',' arguments+=expr)* {
+		arguments+=expr (',' arguments+=expr)* {
 			ReferencePtr<ListNode<AbstractSyntaxTreeNode>> list = new ListNode<AbstractSyntaxTreeNode>{};
 			for(auto *arg : $arguments){
 				list->add(arg->m_node);
 			}
 			$ctx->m_node = list;
-		 }
+		}
 	;
 
 block:
@@ -172,14 +172,7 @@ stmt:
 		| 'print_type' '(' expr ')' ';' {
 				$ctx->m_node = new PrintTypeNode{$expr.ctx->m_node};
 			}
-		// | 'memcpy' '(' e1 = expr',' e2 = expr ',' e3 = expr ')' ';' {
-		//		$ctx->m_node = new MemcpyNode{
-		//			$e1.ctx->m_node,
-		//			$e2.ctx->m_node,
-		//			$e3.ctx->m_node,
-		//		};
-		//	}
-		| expr ';'{
+		| expr ';' {
 				$ctx->m_node = $expr.ctx->m_node;
 		}
 	;
@@ -317,8 +310,7 @@ initializationList:
 					$ctx->m_node = $namedInitializationList.ctx->m_node;
 			}
 		;
-				//_localctx->m_node = new NamedInitializaitonListNode{antlrcpp::downCast<NamedInitializationListContext *>(_localctx)->namedListElementsContext->m_node};
-                  //  //NamedInitializationListNode
+
 unnamedInitializationList:
 			'{' unnamedListElements? '}' {
 				if($unnamedListElements.ctx)
@@ -520,12 +512,6 @@ expr:
 	|	select {
 			$ctx->m_node = $select.ctx->m_node;
 		}
-	//| 'malloc' '(' e=expr ')' {
-	//		$ctx->m_node = new MallocNode($e.ctx->m_node);
-	//	}
-	//| 'free' '(' e=expr ')' {
-	//		$ctx->m_node = new FreeNode($e.ctx->m_node);
-	//	}
 	| string_literal{ $ctx->m_node = $string_literal.ctx->m_node; }
 	| char_literal{ $ctx->m_node = $char_literal.ctx->m_node; }
 	;

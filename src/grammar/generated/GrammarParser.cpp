@@ -1,5 +1,5 @@
 
-// Generated from Grammar.g4 by ANTLR 4.13.2
+// Generated from src/grammar/Grammar.g4 by ANTLR 4.13.2
 
 
 #include "GrammarListener.h"
@@ -52,7 +52,7 @@ void grammarParserInitialize() {
 #endif
   auto staticData = std::make_unique<GrammarParserStaticData>(
     std::vector<std::string>{
-      "while", "doWhile", "for", "initStatments", "if", "prog", "progElement", 
+      "while", "doWhile", "for", "initStatements", "if", "prog", "progElement", 
       "function", "functionParameters", "functionParameter", "functionCall", 
       "argumentList", "block", "stmt", "blockDecl", "memberDecl", "declaration", 
       "declarationListItem", "structDecl", "unionDecl", "fundamentalType", 
@@ -497,8 +497,8 @@ GrammarParser::ForContext::ForContext(ParserRuleContext *parent, size_t invoking
   : MyContextSuperClass(parent, invokingState) {
 }
 
-GrammarParser::InitStatmentsContext* GrammarParser::ForContext::initStatments() {
-  return getRuleContext<GrammarParser::InitStatmentsContext>(0);
+GrammarParser::InitStatementsContext* GrammarParser::ForContext::initStatements() {
+  return getRuleContext<GrammarParser::InitStatementsContext>(0);
 }
 
 std::vector<GrammarParser::ExprContext *> GrammarParser::ForContext::expr() {
@@ -548,7 +548,7 @@ GrammarParser::ForContext* GrammarParser::for_() {
     setState(97);
     match(GrammarParser::T__1);
     setState(98);
-    antlrcpp::downCast<ForContext *>(_localctx)->initStatmentsContext = initStatments();
+    antlrcpp::downCast<ForContext *>(_localctx)->initStatementsContext = initStatements();
     setState(99);
     match(GrammarParser::T__4);
 
@@ -563,7 +563,7 @@ GrammarParser::ForContext* GrammarParser::for_() {
     setState(104);
     antlrcpp::downCast<ForContext *>(_localctx)->stmtContext = stmt();
 
-    			ReferencePtr<AbstractSyntaxTreeNode> declarations_or_exprs = antlrcpp::downCast<ForContext *>(_localctx)->initStatmentsContext->m_node;
+    			ReferencePtr<AbstractSyntaxTreeNode> declarations_or_exprs = antlrcpp::downCast<ForContext *>(_localctx)->initStatementsContext->m_node;
     			ReferencePtr<AbstractSyntaxTreeNode> cond = antlrcpp::downCast<ForContext *>(_localctx)->condition->m_node;
     			ReferencePtr<AbstractSyntaxTreeNode> expr = antlrcpp::downCast<ForContext *>(_localctx)->exprContext->m_node;
     			ReferencePtr<AbstractSyntaxTreeNode> stmt = antlrcpp::downCast<ForContext *>(_localctx)->stmtContext->m_node;
@@ -581,40 +581,40 @@ GrammarParser::ForContext* GrammarParser::for_() {
   return _localctx;
 }
 
-//----------------- InitStatmentsContext ------------------------------------------------------------------
+//----------------- InitStatementsContext ------------------------------------------------------------------
 
-GrammarParser::InitStatmentsContext::InitStatmentsContext(ParserRuleContext *parent, size_t invokingState)
+GrammarParser::InitStatementsContext::InitStatementsContext(ParserRuleContext *parent, size_t invokingState)
   : MyContextSuperClass(parent, invokingState) {
 }
 
-GrammarParser::DeclarationContext* GrammarParser::InitStatmentsContext::declaration() {
+GrammarParser::DeclarationContext* GrammarParser::InitStatementsContext::declaration() {
   return getRuleContext<GrammarParser::DeclarationContext>(0);
 }
 
-GrammarParser::ExprContext* GrammarParser::InitStatmentsContext::expr() {
+GrammarParser::ExprContext* GrammarParser::InitStatementsContext::expr() {
   return getRuleContext<GrammarParser::ExprContext>(0);
 }
 
 
-size_t GrammarParser::InitStatmentsContext::getRuleIndex() const {
-  return GrammarParser::RuleInitStatments;
+size_t GrammarParser::InitStatementsContext::getRuleIndex() const {
+  return GrammarParser::RuleInitStatements;
 }
 
-void GrammarParser::InitStatmentsContext::enterRule(tree::ParseTreeListener *listener) {
+void GrammarParser::InitStatementsContext::enterRule(tree::ParseTreeListener *listener) {
   auto parserListener = dynamic_cast<GrammarListener *>(listener);
   if (parserListener != nullptr)
-    parserListener->enterInitStatments(this);
+    parserListener->enterInitStatements(this);
 }
 
-void GrammarParser::InitStatmentsContext::exitRule(tree::ParseTreeListener *listener) {
+void GrammarParser::InitStatementsContext::exitRule(tree::ParseTreeListener *listener) {
   auto parserListener = dynamic_cast<GrammarListener *>(listener);
   if (parserListener != nullptr)
-    parserListener->exitInitStatments(this);
+    parserListener->exitInitStatements(this);
 }
 
-GrammarParser::InitStatmentsContext* GrammarParser::initStatments() {
-  InitStatmentsContext *_localctx = _tracker.createInstance<InitStatmentsContext>(_ctx, getState());
-  enterRule(_localctx, 6, GrammarParser::RuleInitStatments);
+GrammarParser::InitStatementsContext* GrammarParser::initStatements() {
+  InitStatementsContext *_localctx = _tracker.createInstance<InitStatementsContext>(_ctx, getState());
+  enterRule(_localctx, 6, GrammarParser::RuleInitStatements);
 
 #if __cplusplus > 201703L
   auto onExit = finally([=, this] {
@@ -630,9 +630,9 @@ GrammarParser::InitStatmentsContext* GrammarParser::initStatments() {
     case 1: {
       enterOuterAlt(_localctx, 1);
       setState(107);
-      antlrcpp::downCast<InitStatmentsContext *>(_localctx)->declarationContext = declaration();
+      antlrcpp::downCast<InitStatementsContext *>(_localctx)->declarationContext = declaration();
 
-      				_localctx->m_node = antlrcpp::downCast<InitStatmentsContext *>(_localctx)->declarationContext->m_node;
+      				_localctx->m_node = antlrcpp::downCast<InitStatementsContext *>(_localctx)->declarationContext->m_node;
       			
       break;
     }
@@ -640,9 +640,9 @@ GrammarParser::InitStatmentsContext* GrammarParser::initStatments() {
     case 2: {
       enterOuterAlt(_localctx, 2);
       setState(110);
-      antlrcpp::downCast<InitStatmentsContext *>(_localctx)->exprContext = expr(0);
+      antlrcpp::downCast<InitStatementsContext *>(_localctx)->exprContext = expr(0);
 
-      				_localctx->m_node = antlrcpp::downCast<InitStatmentsContext *>(_localctx)->exprContext->m_node;
+      				_localctx->m_node = antlrcpp::downCast<InitStatementsContext *>(_localctx)->exprContext->m_node;
       			
       break;
     }
@@ -1330,7 +1330,7 @@ GrammarParser::ArgumentListContext* GrammarParser::argumentList() {
     				list->add(arg->m_node);
     			}
     			_localctx->m_node = list;
-    		 
+    		
    
   }
   catch (RecognitionException &e) {

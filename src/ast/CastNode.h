@@ -1,7 +1,5 @@
-
-
 class CastNode : public AbstractSyntaxTreeNode {
-public:
+private:
 	ReferencePtr<DataTypeNode> m_data_type_node;
 	ReferencePtr<AbstractSyntaxTreeNode> m_expr_node;
 public:
@@ -9,7 +7,6 @@ public:
 		add_child(m_data_type_node);
 		add_child(m_expr_node);
 	}
-
 	DataTypeNode* get_data_type_node() { return m_data_type_node.get_ptr(); }
 	AbstractSyntaxTreeNode* get_expr_node() { return m_expr_node.get_ptr(); }
 };
